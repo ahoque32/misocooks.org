@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 400" stroke-linecap="round" stroke-linejoin="round">
+  <title>A stack of illustrated recipe cards showing fluffy pancakes</title>
+  <defs>
+    <path id="star" d="M-20 0Q-3-3 0-21Q3-3 20 0Q3 3 0 21Q-3 3-20 0"/>
+    <g id="pancake">
+      <rect x="-90" y="-2" width="180" height="26" rx="13" fill="#ed8e26"/>
+      <rect x="-90" y="-4" width="180" height="22" rx="11" fill="#ffd351"/>
+    </g>
+    <linearGradient id="shine" x2="1" y2="1"><stop stop-color="#94fff8"/><stop offset="1" stop-color="#498ffe"/></linearGradient>
+  </defs>
+  <style>@media(prefers-reduced-motion:no-preference){#front{animation:bob 3s ease-in-out infinite alternate}#stars{animation:sparkle 1.6s ease-in-out infinite alternate}}@keyframes bob{to{transform:translateY(-9px)}}@keyframes sparkle{to{opacity:.42}}</style>
+  <g id="stars">
+    <use href="#star" x="54" y="109" fill="#8efbff"/>
+    <use href="#star" x="330" y="42" fill="#b19aff"/>
+    <use href="#star" x="415" y="222" fill="#8efbff"/>
+    <use href="#star" x="87" y="326" fill="#ffcf42"/>
+    <path d="M396 119V145M383 132H409M41 250V266M33 258H49M335 343V363M325 353H345" stroke="#fff" stroke-width="6"/>
+  </g>
+  <g transform="rotate(14 222 200)">
+    <rect x="113" y="61" width="241" height="278" rx="32" fill="#7045e5"/>
+    <rect x="117" y="52" width="239" height="278" rx="32" fill="#ac8fff"/>
+  </g>
+  <g id="front">
+    <g transform="rotate(-10 212 205)">
+      <rect x="85" y="75" width="260" height="276" rx="32" fill="#519bff"/>
+      <rect x="85" y="63" width="260" height="276" rx="32" fill="white"/>
+      <rect x="99" y="77" width="232" height="203" rx="21" fill="url(#shine)"/>
+      <ellipse cx="215" cy="237" rx="105" ry="28" fill="#5199de"/>
+      <ellipse cx="215" cy="229" rx="105" ry="28" fill="white"/>
+      <g transform="translate(215 201)">
+        <use href="#pancake" x="3"/><use href="#pancake" x="-4" y="-22"/><use href="#pancake" y="-44"/>
+        <ellipse cy="-42" rx="88" ry="24" fill="#ffb438"/>
+        <path d="M-64-47Q-41-65 25-60T63-37V-12Q52 0 43-12V-24Q40-35 31-27T14-26Q8-37-34-29V-17Q-44-6-53-17V-30Q-79-37-64-47" fill="#bc6123"/>
+        <path d="m-20-53 34-12 25 12-33 14-26-9" stroke="#ffe557" stroke-width="6" fill="#fff697"/>
+        <circle cx="-23" cy="-9" r="6" fill="#472956"/><circle cx="21" cy="-9" r="6" fill="#472956"/>
+        <path d="M-9-5Q-2 8 7-5" fill="none" stroke="#472956" stroke-width="5"/>
+      </g>
+      <path d="M126 309H226" stroke="#badffc" stroke-width="13"/>
+      <path d="M285 306l8 8 16-18" stroke="#58cc35" fill="none" stroke-width="9"/>
+      <use href="#star" x="291" y="119" fill="white"/>
+    </g>
+  </g>
+</svg>

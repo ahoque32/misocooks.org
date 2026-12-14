@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 400" stroke-linecap="round" stroke-linejoin="round">
+  <title>A bowl of noodles with your favorite toppings</title>
+  <style>@media(prefers-reduced-motion:no-preference){#toppings{animation:bob 2s ease-in-out infinite alternate}}@keyframes bob{to{transform:translateY(-13px) rotate(2deg)} }</style>
+  <ellipse cx="218" cy="351" rx="139" ry="14" fill="#eff4f8"/>
+  <path d="M290 200 358 45M303 207 397 63" stroke="#bc793b" stroke-width="13"/>
+  <ellipse cx="224" cy="195" rx="155" ry="54" fill="#138aca"/>
+  <ellipse cx="224" cy="201" rx="147" ry="49" fill="#ffbb59"/>
+  <g fill="none" stroke="#fff2af" stroke-width="10">
+    <path d="M108 223Q89 170 151 188T234 189T301 203Q325 229 347 198"/>
+    <path d="M81 209Q103 163 164 174T234 175T305 180T359 196"/>
+    <path d="M99 204Q113 237 170 205T255 203T301 227"/>
+  </g>
+  <g id="toppings">
+    <path d="M244 140Q201 119 208 71Q260 73 244 140" fill="#57c33a"/>
+    <path d="M244 140Q241 94 297 103Q284 156 244 140" fill="#87d64c"/>
+    <ellipse cx="133" cy="131" rx="45" ry="35" transform="rotate(26 133 131)" fill="#ffc96f"/>
+    <ellipse cx="130" cy="124" rx="44" ry="34" transform="rotate(26 130 124)" fill="#fff0d5"/>
+    <circle cx="140" cy="129" r="21" fill="#ffaf17"/><path d="M131 122Q136 117 140 117" stroke="#ffe46b" stroke-width="6" fill="none"/>
+    <g stroke="#63cc72" stroke-width="9" fill="none"><ellipse cx="190" cy="142" rx="14" ry="8"/><ellipse cx="187" cy="83" rx="14" ry="8" transform="rotate(-32 187 83)"/></g>
+    <path d="M292 37Q310 13 325 32T297 78Q249 60 257 39T292 37" fill="#ff5772"/>
+  </g>
+  <path d="M69 195Q89 288 168 319L179 345Q218 359 270 345L282 319Q359 282 379 195Q226 269 69 195" fill="#239bde"/>
+  <path d="M69 195Q89 289 168 319Q308 348 354 205Q226 270 69 195" fill="#44bcfb"/>
+  <path d="M174 263v6m83-6v6" stroke="#16415d" stroke-width="13"/>
+  <path d="M203 276Q217 295 232 276" stroke="#16415d" stroke-width="8" fill="none"/>
+  <path d="M146 278h11m116 0h11" stroke="#ff9b9e" stroke-width="9"/>
+</svg>

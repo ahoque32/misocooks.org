@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 400" stroke-linecap="round" stroke-linejoin="round">
+ <title>Pasta on the stove with a running timer</title>
+ <style>@media(prefers-reduced-motion:no-preference){#steam{animation:steam 2s ease-out infinite}#hand{animation:timer 12s linear infinite;transform-origin:319px 119px}}@keyframes steam{from{transform:translateY(10px);opacity:0}40%{opacity:1}to{transform:translateY(-20px);opacity:0}}@keyframes timer{to{transform:rotate(360deg)}}</style>
+ <ellipse cx="225" cy="359" rx="185" ry="14" fill="#eaf2f4"/>
+ <rect x="66" y="298" width="331" height="63" rx="24" fill="#5391bd"/>
+ <rect x="66" y="296" width="328" height="54" rx="21" fill="#91d3f6"/>
+ <g fill="#416b98"><circle cx="112" cy="323" r="16"/><circle cx="347" cy="323" r="16"/></g>
+ <path d="M112 312V319M347 312V319" stroke="#b8edff" stroke-width="6"/>
+ <g fill="#ffce2b"><path d="M124 288Q119 274 146 246Q149 262 167 257Q209 285 224 260Q238 245 244 237Q274 278 290 255Q338 284 327 296H127Z"/><path d="M149 296Q149 268 177 282L196 266 227 279 260 261 279 285 308 276 316 296Z" fill="#ff8d2c"/></g>
+ <path d="M113 297H348" stroke="#325477" stroke-width="12"/>
+ <path d="M101 193H63Q41 193 50 209Q56 227 96 230M330 198H379Q392 202 378 215Q369 227 327 231" fill="none" stroke="#d84431" stroke-width="15"/>
+ <path d="M90 159H346V224Q346 280 292 280H146Q90 280 90 224Z" fill="#e74633"/>
+ <path d="M90 160H325V221Q325 270 280 270H148Q90 270 90 220Z" fill="#ff684c"/>
+ <ellipse cx="219" cy="161" rx="136" ry="29" fill="#fa4a31"/><ellipse cx="219" cy="161" rx="122" ry="20" fill="#b9392d"/>
+ <path d="M120 171Q147 138 177 161T236 163T309 166" stroke="#ffd447" stroke-width="14" fill="none"/>
+ <path d="M157 199v6m90-6v6" stroke="#4e343f" stroke-width="14"/><path d="M184 216Q203 243 222 216Z" fill="#4e343f" stroke="#4e343f" stroke-width="7"/>
+ <path d="M141 222H153M255 222H267" stroke="#ffa48e" stroke-width="10"/>
+ <g id="steam" stroke="#d4e9f1" stroke-width="11" fill="none"><path d="M93 136C121 115 79 107 97 85M133 113C149 91 115 77 137 54M206 116C218 95 188 84 206 67"/></g>
+ <path d="m124 80 65 89" stroke="#c47a38" stroke-width="12"/><ellipse cx="123" cy="76" rx="19" ry="30" transform="rotate(-36 123 76)" fill="#e99c48"/>
+ <path d="M319 52V33M308 31H330" stroke="#8353d5" stroke-width="16"/>
+ <circle cx="323" cy="123" r="75" fill="#8853d9"/><circle cx="319" cy="119" r="72" fill="#ae7aff"/><circle cx="319" cy="119" r="57" fill="#fff"/>
+ <path d="M319 71V76M319 162V167M270 119H275M363 119H368" stroke="#bfa1ef" stroke-width="7"/>
+ <path d="M319 119 292 101" stroke="#543f76" stroke-width="9"/><path id="hand" d="M319 119V83" stroke="#ff5a3c" stroke-width="7"/><circle cx="319" cy="119" r="8" fill="#543f76"/>
+</svg>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fffaf1">
+  <meta name="theme-color" content="#ffffff">
   <title>Miso · Your chef cat in Mise</title>
   <meta name="description" content="Meet Miso, the chef cat in Mise. Turn the ingredients in your fridge into a personal recipe and cook along one step at a time.">
   <link rel="canonical" href="https://misocooks.org/">
@@ -17,101 +17,190 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/miso.png">
   <link rel="apple-touch-icon" href="assets/miso.png">
-  <link rel="preload" href="assets/fredoka.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/nunito.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="preview.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="landing.js"></script>
+  <script defer src="preview.js?v=2"></script>
 </head>
-<body>
-  <svg hidden xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<body class="mise-landing" id="top">
+  <svg width="0" height="0" hidden xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
     <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.5 2"/></symbol>
     <symbol id="serves" viewBox="0 0 24 24"><path d="M4 15a8 8 0 0 1 16 0M2 16h20M5 20h14M12 7V4m-1.5 0h3"/></symbol>
   </svg>
-  <header class="wrap">
-    <a class="brand" href="./" aria-label="Miso home"><span class="logo"><img src="assets/miso.png" alt=""></span>Miso</a>
-    <nav aria-label="Main">
-      <a class="section-link" href="#how">How it works</a>
-      <a class="section-link" href="#faq">FAQ</a>
-      <a class="web" href="https://mise.renderwiseai.com/">Open web app <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-    </nav>
+  <a class="skip" href="#recipes"><span data-text="skip">Skip to recipes</span></a>
+  <header>
+    <div class="mise-width">
+      <a href="#top" class="brand-link" data-label="first" aria-label="Mise home"><span class="mise-wordmark" aria-hidden="true">
+      <svg viewBox="0 0 58 58" aria-hidden="true">
+        <g transform="rotate(-14 29 29)" fill="currentColor">
+          <path d="M8 34 10 14 24 24Q29 22 34 24L48 14 50 34Q56 53 29 55T8 34" />
+          <path d="M21 21V14C13 14 13 3 23 5Q29-3 35 5C45 3 45 14 37 14V21Z" />
+          <path d="m8 37-6-1m6 6-6 2m48-7 6-1m-6 6 6 2" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M19 35v2m20-2v2m-14 6q2 3 4 0 2 3 4 0" fill="none" stroke="white" stroke-width="3.7" stroke-linecap="round"/>
+        </g>
+      </svg>
+      mise<span>.</span>
+    </span></a>
+      <label class="mise-language" hidden>
+        <span><span data-text="language">Site language</span>: <span id="current">English</span></span> <i></i>
+        <select data-label="language" aria-label="Site language">
+          <option value="en" lang="en">English</option>
+          <option value="es" lang="es">Español</option>
+          <option value="fr" lang="fr">Français</option>
+        </select>
+      </label>
+      <a class="mise-cta compact" href="https://mise.renderwiseai.com/first?start=1" hidden><span data-text="start">Get started</span></a>
+    </div>
   </header>
   <main>
-    <section class="hero wrap" aria-labelledby="title">
-      <div class="intro">
-        <h1 id="title">Dinner’s better<br>with <em>Miso.<svg viewBox="0 0 228 25" aria-hidden="true"><path fill="currentColor" d="M3 20Q72-7 200 7Q227 10 225 16Q224 21 219 20Q113 5 11 25Q4 26 3 20Z"/></svg></em></h1>
-        <p>Meet the chef cat in <strong>Mise</strong>. Tell Miso what’s in your fridge and get a recipe made for you, one step at a time.</p>
-        <div class="stores">
-          <a class="apple" href="https://apps.apple.com/app/id6843461683" aria-label="Download Mise on the App Store"><img src="assets/app-store.svg" width="120" height="40" alt="Download on the App Store"></a>
-          <a class="google" href="https://play.google.com/store/apps/details?id=com.renderwise.mise" aria-label="Get Mise on Google Play"><img src="assets/google-play.png" width="646" height="250" alt="Get it on Google Play"></a>
+    <div class="mise-hero mise-width">
+      <div class="mise-stage">
+        <img src="assets/cook.svg" width="440" height="430" alt="Miso" fetchpriority="high">
+      </div>
+      <div class="mise-pitch">
+        <h1 data-text="title">The fun, easy way to cook with what you have!</h1>
+        <div class="mise-actions">
+          <small data-text="appLanguage" hidden></small>
+          <a id="get-started" class="mise-cta" href="https://mise.renderwiseai.com/first?start=1"><span data-text="start">Get started</span></a>
+          <a id="sign-in" class="mise-cta secondary" href="https://mise.renderwiseai.com/signin"><span data-text="login">I already have an account</span></a>
         </div>
       </div>
+    </div>
+    <nav class="mise-rail" data-label="cuisines" aria-label="Pick a cuisine to start with">
+      <div>
+        <button id="previous-cuisines" data-label="prev" aria-label="Previous cuisines" hidden><i></i></button>
+        <div class="cuisine-list">
+          <a href="https://mise.renderwiseai.com/first?start=1&amp;cuisine=it"><img src="assets/flags/it.svg" alt="" width="36" height="28"><span data-text="flag-it">Italian</span></a>
+          <a href="https://mise.renderwiseai.com/first?start=1&amp;cuisine=mx"><img src="assets/flags/mx.svg" alt="" width="36" height="28"><span data-text="flag-mx">Mexican</span></a>
+          <a href="https://mise.renderwiseai.com/first?start=1&amp;cuisine=jp"><img src="assets/flags/jp.svg" alt="" width="36" height="28"><span data-text="flag-jp">Japanese</span></a>
+          <a href="https://mise.renderwiseai.com/first?start=1&amp;cuisine=in"><img src="assets/flags/in.svg" alt="" width="36" height="28"><span data-text="flag-in">Indian</span></a>
+          <a href="https://mise.renderwiseai.com/first?start=1&amp;cuisine=fr"><img src="assets/flags/fr.svg" alt="" width="36" height="28"><span data-text="flag-fr">French</span></a>
+          <a href="https://mise.renderwiseai.com/first?start=1&amp;cuisine=kr"><img src="assets/flags/kr.svg" alt="" width="36" height="28"><span data-text="flag-kr">Korean</span></a>
+          <a href="https://mise.renderwiseai.com/first?start=1&amp;cuisine=th"><img src="assets/flags/th.svg" alt="" width="36" height="28"><span data-text="flag-th">Thai</span></a>
+          <a href="https://mise.renderwiseai.com/first?start=1&amp;cuisine=gr"><img src="assets/flags/gr.svg" alt="" width="36" height="28"><span data-text="flag-gr">Greek</span></a>
+          <a href="https://mise.renderwiseai.com/first?start=1&amp;cuisine=es"><img src="assets/flags/es.svg" alt="" width="36" height="28"><span data-text="flag-es">Spanish</span></a>
+          <a href="https://mise.renderwiseai.com/first?start=1&amp;cuisine=br"><img src="assets/flags/br.svg" alt="" width="36" height="28"><span data-text="flag-br">Brazilian</span></a>
+          <a href="https://mise.renderwiseai.com/first?start=1&amp;cuisine=vn"><img src="assets/flags/vn.svg" alt="" width="36" height="28"><span data-text="flag-vn">Vietnamese</span></a>
+          <a href="https://mise.renderwiseai.com/first?start=1&amp;cuisine=cn"><img src="assets/flags/cn.svg" alt="" width="36" height="28"><span data-text="flag-cn">Chinese</span></a>
+          <a href="https://mise.renderwiseai.com/first?start=1&amp;cuisine=de"><img src="assets/flags/de.svg" alt="" width="36" height="28"><span data-text="flag-de">German</span></a>
+          <a href="https://mise.renderwiseai.com/first?start=1&amp;cuisine=pt"><img src="assets/flags/pt.svg" alt="" width="36" height="28"><span data-text="flag-pt">Portuguese</span></a>
+        </div>
+        <button id="next-cuisines" data-label="next" aria-label="More cuisines" hidden><i></i></button>
+      </div>
+    </nav>
+    <section id="recipes" class="mise-width" tabindex="-1">
+      <div><h2 data-text="try">try a recipe</h2><p data-text="intro">Pasta, tacos, or curry? Pick a dinner for two and cook it right here. Each recipe takes 25 minutes or less.</p></div>
       <div class="scene">
-        <div class="phone" role="region" aria-label="Sample recipes" aria-roledescription="carousel">
+        <div class="phone" role="region" data-label="samples" aria-label="Sample recipes">
           <div class="status" aria-hidden="true">
             <div>9:41</div><div class="island"></div>
             <svg viewBox="0 0 50 12"><path d="M0 10V8h2v2zm3 0V6h2v4zm3 0V4h2v6zm3 0V2h2v8zM14 4Q20-2 26 4l-1.6 1.5Q20 1.5 15.6 5.5zm2.5 2.6q3.5-3.5 7 0L22 8q-2-1.8-4 0zm2.3 2.2q1.2-1.2 2.4 0L20 10.4Z"/><rect x="30" y="2.5" width="17" height="7.5" rx="2" fill="none" stroke="currentColor"/><rect x="31.5" y="4" width="14" height="4.5" rx="1"/><path d="M48 5h1v3h-1z"/></svg>
           </div>
           <div class="screen">
             <div class="pick">
-              <b>Miso’s picks</b>
+              <b data-text="picks">Miso’s picks</b>
               <div class="flip" hidden>
-                <button aria-label="Previous recipe" id="back"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-                <button aria-label="Next recipe" id="next"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+                <button data-label="prevDish" aria-label="Previous recipe" id="back"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+                <button data-label="nextDish" aria-label="Next recipe" id="next"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
               </div>
             </div>
             <div id="slide" aria-live="polite" aria-atomic="true">
-              <img id="meal" width="480" height="480" src="assets/tomato-pasta.jpg" alt="Rigatoni in a tomato cream sauce with basil" fetchpriority="high">
+              <img id="meal" width="480" height="480" src="assets/tomato-pasta.jpg" alt="Rigatoni in a tomato cream sauce with basil" loading="lazy">
               <div class="dots" aria-hidden="true" hidden><i class="selected"></i><i></i><i></i></div>
-              <h2 id="dish">Creamy tomato pasta</h2>
+              <h3 id="dish">Creamy tomato pasta</h3>
               <div class="stats">
                 <span><svg class="icon" aria-hidden="true"><use href="#clock"/></svg> <span id="duration">20 min</span></span>
-                <span><svg class="icon" aria-hidden="true"><use href="#serves"/></svg> 2 servings</span>
+                <span><svg class="icon" aria-hidden="true"><use href="#serves"/></svg> <span data-text="serves">2 servings</span></span>
               </div>
             </div>
-            <button id="recipe" class="action" hidden>View recipe <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-            <noscript><a href="https://mise.renderwiseai.com/" class="action">Open Mise</a></noscript>
+            <button id="recipe" class="mise-cta" hidden><span data-text="recipe">View recipe</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <noscript><a href="https://mise.renderwiseai.com/first?start=1" class="mise-cta">Open Mise</a></noscript>
           </div>
         </div>
-        <img class="chef" src="assets/chef.svg" width="119" height="125" alt="Miso waves hello in a white chef’s hat">
+        <img class="chef" src="assets/chef.svg" width="119" height="125" alt="" loading="lazy">
       </div>
     </section>
-    <div class="cloth"></div>
-    <section id="how" class="wrap block" aria-labelledby="how-title">
-      <h2 id="how-title">How it works</h2>
-      <ol>
-        <li><h3>Check your fridge</h3><p>A can of tomatoes, half a box of pasta, a splash of cream. Tell Miso what’s on hand or what you’re craving.</p></li>
-        <li><h3>Make it yours</h3><p>Cooking for two? Only have 20 minutes? Give Miso the details and get a recipe that fits your evening.</p></li>
-        <li><h3>Cook along</h3><p>Follow one step at a time, from boiling the water to tossing the pasta. Move on when you’re ready.</p></li>
-      </ol>
+    <div class="mise-features mise-width" id="how">
+      <section>
+        <div><h2 data-text="heading0">what’s for dinner?</h2><p data-text="text0">Tell Miso what you have on hand. A few eggs, some leftover rice, and a handful of peas could be tonight’s fried rice. Pick one of Miso’s ideas or name your own dish.</p></div>
+        <img src="assets/ideas.svg" alt="" width="460" height="400" loading="lazy">
+      </section>
+      <section>
+        <div><h2 data-text="heading1">one step at a time</h2><p data-text="text1">Check your ingredients, start a timer, and cook along at your own pace. Wondering how hot the pan should be? Ask Miso right from the step you’re on.</p></div>
+        <img src="assets/steps.svg" alt="" width="460" height="400" loading="lazy">
+      </section>
+      <section>
+        <div><h2 data-text="heading2">keep your streak</h2><p data-text="text2">Every meal you finish helps build a cooking habit. Set a weekly goal, try a new technique, and watch your streak grow with Miso.</p></div>
+        <img src="assets/streak.svg" alt="" width="460" height="400" loading="lazy">
+      </section>
+      <section>
+        <div><h2 data-text="heading3">made for you</h2><p data-text="text3">Cooking for one with a single pan? Feeding a family of four? Mise tailors your recipes to your tastes, experience, equipment, and serving size.</p></div>
+        <img src="assets/tastes.svg" alt="" width="460" height="400" loading="lazy">
+      </section>
+    </div>
+    <section class="mise-download">
+      <h2 data-text="apps">cook anytime, anywhere</h2>
+      <div class="mise-stores">
+        <a href="https://apps.apple.com/app/id6843461683"><img src="assets/app-store.svg" width="150" height="50" alt="App Store" loading="lazy"></a>
+        <a href="https://play.google.com/store/apps/details?id=com.renderwise.mise"><img src="assets/google-play.png" width="195" height="75" alt="Google Play" loading="lazy"></a>
+      </div>
     </section>
-    <section id="faq" class="wrap block" aria-labelledby="faq-title">
-      <h2 id="faq-title">A few questions</h2>
+    <section class="mise-plus">
+      <div class="mise-width">
+        <img src="assets/guides.svg" width="460" height="400" loading="lazy" alt="">
+        <div>
+          <h2>Mise <span>Plus</span></h2><p data-text="plus">See how each step should look with illustrated cooking guides.</p>
+          <a class="mise-cta" href="https://mise.renderwiseai.com/plus"><span data-text="explore">Explore Mise Plus</span></a>
+        </div>
+      </div>
+    </section>
+    <section id="faq" class="mise-width">
+      <h2 data-text="faq">a few questions</h2>
       <div>
-        <details><summary>What’s the difference between Miso and Mise?</summary><p>Mise is the cooking app. Miso is the little chef cat inside it who uses AI to turn your ingredients and ideas into recipes.</p></details>
-        <details><summary>Can I try a recipe right here?</summary><p>Yes. Use the arrows in Miso’s picks to browse three sample dinners, then choose “View recipe” for ingredients and instructions. For a recipe built around your kitchen, <a href="https://mise.renderwiseai.com/">open Mise</a>.</p></details>
-        <details><summary>Do I need to download the app?</summary><p>You can <a href="https://mise.renderwiseai.com/">cook in your browser</a> or find Mise on the <a href="https://apps.apple.com/app/id6843461683">App Store</a> and <a href="https://play.google.com/store/apps/details?id=com.renderwise.mise">Google Play</a>.</p></details>
-        <details><summary>Is Mise free to download?</summary><p>Yes. Mise is free to download and offers optional in-app purchases. You can see current plans and prices inside the app.</p></details>
+        <details><summary><span data-text="q1">What’s the difference between Miso and Mise?</span></summary><p><span data-text="a1">Mise is the cooking app. Miso is the little chef cat who uses AI to turn your ingredients and ideas into recipes.</span></p></details>
+        <details><summary><span data-text="q2">Can I try a recipe right here?</span></summary><p><span data-text="a2">Yes. Swipe the photo or use the arrows to browse three recipes, then choose “View recipe” for ingredients and steps.</span> <a href="#recipes"><span data-text="dinners">Recipes</span></a></p></details>
+        <details><summary><span data-text="q3">Do I need to download the app?</span></summary><p><span data-text="a3">You can cook in your browser or download Mise for iOS or Android.</span> <a href="https://mise.renderwiseai.com/first?start=1"><span data-text="browser">Open Mise</span></a></p></details>
+        <details><summary><span data-text="q4">Is Mise free to download?</span></summary><p><span data-text="a4">Yes. Mise is free to download and offers optional in-app purchases. You can see current plans and prices inside the app.</span></p></details>
       </div>
+    </section>
+    <section class="mise-finale">
+      <h2 data-text="final">let’s cook with Miso</h2>
+      <a class="mise-cta" href="https://mise.renderwiseai.com/first?start=1"><span data-text="start">Get started</span></a>
+      <img src="assets/chef.svg" width="180" height="189" alt="" loading="lazy">
     </section>
   </main>
-  <footer class="wrap">
-    <span>© 2026 Digital Dojo LLC</span>
-    <nav aria-label="Help and policies">
-      <a href="https://renderwiseai.com/mise/support">Support</a>
-      <a href="https://renderwiseai.com/mise/privacy">Privacy</a>
-      <a href="https://renderwiseai.com/mise/terms">Terms</a>
-    </nav>
+  <footer>
+    <div class="mise-width mise-links">
+      <div>
+        <h3 data-text="about">Mise</h3><a href="https://mise.renderwiseai.com/first?start=1"><span data-text="start">Get started</span></a>
+        <a href="#recipes"><span data-text="dinners">Recipes</span></a><a href="#how"><span data-text="how">How it works</span></a><a href="https://mise.renderwiseai.com/plus">Mise Plus</a>
+      </div>
+      <div><h3 data-text="mobile">Get the app</h3><a href="https://apps.apple.com/app/id6843461683">iOS</a><a href="https://play.google.com/store/apps/details?id=com.renderwise.mise">Android</a></div>
+      <div>
+        <h3 data-text="help">Help &amp; support</h3><a href="#faq"><span data-text="faqLink">FAQ</span></a>
+        <a href="https://renderwiseai.com/mise/support"><span data-text="support">Support</span></a>
+        <a href="https://renderwiseai.com/mise/privacy"><span data-text="privacy">Privacy</span></a>
+        <a href="https://renderwiseai.com/mise/terms"><span data-text="terms">Terms</span></a>
+      </div>
+      <div id="language-links" hidden>
+        <h3 data-text="language">Site language</h3>
+        <button lang="en" aria-pressed="true">English</button>
+        <button lang="es" aria-pressed="false">Español</button>
+        <button lang="fr" aria-pressed="false">Français</button>
+      </div>
+    </div>
+    <div class="mise-width copyright">© 2026 Digital Dojo LLC</div>
   </footer>
   <dialog aria-labelledby="recipe-title">
     <div class="dialog-head"><h2 id="recipe-title"></h2>
-      <form method="dialog"><button aria-label="Close recipe" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
+      <form method="dialog"><button data-label="close" aria-label="Close recipe" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
     </div>
     <div class="instructions">
       <b id="servings"></b>
-      <h3>Ingredients</h3><ul id="ingredients"></ul>
-      <h3>Steps</h3><ol id="steps"></ol>
-      <a class="action" href="https://mise.renderwiseai.com/">Make your own in Mise <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <h3 data-text="ingredients">Ingredients</h3><ul id="ingredients"></ul>
+      <h3 data-text="steps">Steps</h3><ol id="steps"></ol>
+      <a class="mise-cta" href="https://mise.renderwiseai.com/first?start=1"><span data-text="make">Make your own in Mise</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
   </dialog>
 </body>

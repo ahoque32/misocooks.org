@@ -1,161 +1,264 @@
-@font-face{font-family:Fredoka;src:url(assets/fredoka.woff2) format("woff2");font-weight:300 700;font-display:swap}
-@font-face{font-family:Nunito;src:url(assets/nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
-:root {
-  --paper:#fffaf1;
-  --ink:#302629;
-  --accent:#e94b2c;
-  --line:#e7ddcd;
-  --display:Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif;
-  color:var(--ink);
-  background:var(--paper);
-  font:650 100%/1.5 Nunito,system-ui,sans-serif;
-  scroll-behavior:smooth;
-  -webkit-text-size-adjust:100%;
+@font-face {
+  font-family: Nunito;
+  src: url(assets/nunito.woff2) format("woff2");
+  font-weight: 200 1000;
+  font-display: swap;
 }
-*,*::before,*::after{box-sizing:border-box}
-body,h1,h2,h3,p,ol,ul{margin:0}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit;text-decoration:none}
-button{background:none;color:inherit;font:inherit;padding:0;border:0}
-button,summary{cursor:pointer}
-button,a,summary{touch-action:manipulation}
-[hidden]{display:none!important}
-:focus-visible{outline:3px solid #116ab1;outline-offset:4px;border-radius:.25rem}
-::selection{background:#ffe08e;color:var(--ink)}
-.icon{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.wrap{width:min(88%,1220px);margin-inline:auto}
-header,footer,nav,.brand,.web,.action,.stores,.stats,.stats>span,.status,.pick,.flip,.dots,.dialog-head,summary{display:flex;align-items:center}
-header,footer,.status,.pick,.dialog-head,summary{justify-content:space-between}
-header{height:clamp(88px,12vh,116px)}
-nav{gap:clamp(1.5rem,3vw,3rem);font-weight:800}
-.brand{font:680 2.55rem/1 var(--display);letter-spacing:-.016em;gap:.16em}
-.logo{width:1.12em;height:1.16em;overflow:hidden;position:relative}
-.logo img{max-width:none;position:absolute;width:1.75em;left:50%;transform:translateX(-50%)}
-.web,.action{justify-content:center;border-radius:40px;gap:.6em;font-weight:900;transition:transform .2s,background .2s}
-.web{background:var(--ink);color:white;padding:.84em 1.38em}
-.web .icon{transform:rotate(-45deg);transition:transform .2s}
-.hero{min-height:clamp(590px,calc(100svh - clamp(88px,12vh,116px) - 42px),785px);display:grid;grid-template-columns:51% 49%;align-items:center;padding-bottom:clamp(35px,5vh,64px)}
-.intro{position:relative;z-index:1;padding-bottom:1.5vw}
-h1,h2,h3,.pick b{font-family:var(--display);font-weight:630;letter-spacing:-.01em;line-height:1.04}
-h1{font-size:clamp(3.3rem,6.45vw,5.71rem);letter-spacing:-.012em;line-height:1.01}
-h1 em{position:relative;color:var(--accent);font-style:normal}
-h1 svg{width:100%;position:absolute;left:0;bottom:-.085em;transform:rotate(-2deg)}
-.intro p{font-size:clamp(1.125rem,1.62vw,1.42rem);max-width:22em;margin:1.8em 0 1.55em;line-height:1.5;color:#514645}
-.intro strong{color:var(--ink);font-weight:900}
-.stores{font-size:clamp(44px,4vw,54px);gap:.33em}
-.stores a{height:1em;position:relative;transition:transform .2s;display:flex;align-items:center;justify-content:center}
-.apple{width:2.992em}
-.google{width:3.375em}
-.apple img{width:100%}
-.google img{max-width:none;width:114.85%;flex:none}
-.scene{container-type:inline-size;position:relative;aspect-ratio:620/650;background:url(assets/ingredients.svg) center/100% 100% no-repeat;width:100%;isolation:isolate}
-.chef{position:absolute;bottom:1%;left:-4.6%;width:46%;pointer-events:none;filter:drop-shadow(0 .55cqw 0 white) drop-shadow(.55cqw 0 0 white) drop-shadow(-.55cqw 0 0 white) drop-shadow(0 -.55cqw 0 white) drop-shadow(0 1.25cqw 1.2cqw #54321628)}
-.phone{
-  position:absolute;top:4%;left:32.2%;width:49.5%;height:92%;
-  transform:rotate(7deg);background:white;border:1.52cqw solid var(--ink);border-radius:8.1cqw;
-  box-shadow:inset 0 0 0 .3cqw #0001,0 0 0 .24cqw #20191c, .95cqw 1.25cqw 0 #b69971,2.2cqw 4.4cqw 5.3cqw -1.7cqw #6c461853;
-  font-weight:850;color:#2e2a33;
+html { scroll-behavior: smooth; scroll-padding-top: 70px }
+[hidden] { display: none !important }
+.skip { position: fixed; z-index: 4; top: 8px; left: 8px; transform: translateY(-160%); padding: 10px; background: white }
+.skip:focus { transform: none }
+.mise-landing {
+  --green: #48a203;
+  --edge: #388403;
+  --line: #e5e5e5;
+  --gray: #737373;
+  --font: Nunito, ui-rounded, system-ui, sans-serif;
+  margin: 0;
+  overscroll-behavior-y: contain;
+  background: white;
+  color: #4b4b4b;
+  font: 600 17px/1.43 var(--font);
+  -webkit-text-size-adjust: 100%;
 }
-.phone::after{content:"";position:absolute;height:.75%;width:37%;bottom:1.4%;left:31.5%;background:var(--ink);border-radius:2cqw}
-.status{height:7.6%;padding:0 8.7%;font-size:2.35cqw;line-height:1;font-weight:1000;position:relative}
-.island{position:absolute;left:31%;width:38%;height:63%;background:var(--ink);border-radius:5cqw}
-.status svg{width:23%;fill:currentColor}
-.screen{padding:0 6.6%;height:92.4%}
-.pick{height:14%;font-size:4.05cqw}
-.pick b{font-weight:650}
-.flip{gap:1.2cqw}
-.flip button,.dialog-head button{border-radius:50%;display:grid;place-items:center}
-.flip button{width:6.9cqw;aspect-ratio:1;border:.26cqw solid #e7e3ec;font-size:2.85cqw}
-#back .icon{transform:rotate(180deg)}
-#meal{width:100%;aspect-ratio:1.13;object-fit:cover;border-radius:3.9cqw;touch-action:pan-y pinch-zoom}
-.dots{gap:1cqw;justify-content:center;margin:2.4cqw 0 2cqw}
-.dots i{width:1.1cqw;height:1.1cqw;border-radius:1cqw;background:#dedbe2}
-.dots .selected{width:2.9cqw;background:#fa5837}
-#dish{font:1000 4.75cqw/1.01 Nunito,system-ui,sans-serif;letter-spacing:-.035em;text-align:center;text-wrap:balance;min-height:2.02em;display:grid;align-items:center}
-.stats{font-size:2.69cqw;justify-content:center;color:#665f6a;gap:2.6cqw;margin-top:1.8cqw}
-.stats>span{gap:.4em}
-.stats .icon{color:#db492d}
-.action{color:white;background:#ce3c20;box-shadow:0 .24em #9b2c17;padding:.75em 1.1em;line-height:1.1}
-#recipe,.screen .action{width:100%;border-radius:2.7cqw;font-size:3.32cqw;margin-top:3.1cqw}
-.cloth{height:42px;background-color:#fff1d9;background-image:linear-gradient(90deg,#ff654937 50%,transparent 50%),linear-gradient(#ff654937 50%,transparent 50%);background-size:42px 42px}
-.block{padding-block:clamp(64px,7vw,110px)}
-.block h2{font-size:clamp(2.4rem,4.3vw,4rem)}
-.block h3{font-size:clamp(1.45rem,2vw,1.9rem);margin:1rem 0 .65rem}
-.block p,.instructions{color:#574d4b;font-size:1.13rem;line-height:1.55}
-#how>h2{text-align:center}
-#how ol{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin:4rem auto 0;list-style:none;counter-reset:stage;padding:0}
-#how li{counter-increment:stage}
-#how li::before{content:counter(stage);display:grid;place-items:center;width:2em;height:2em;font:650 1.55rem var(--display);background:#ffdf87;border-radius:44% 55% 45% 60%;transform:rotate(-8deg)}
-#how li:nth-child(2)::before{background:#c2e9b8;transform:rotate(5deg)}
-#how li:nth-child(3)::before{background:#ffb59b}
-#faq,footer{border-top:2px solid var(--line)}
-#faq{display:grid;grid-template-columns:40% 60%;align-items:start}
-details{border-bottom:1.5px solid var(--line)}
-summary{list-style:none;font-weight:850;font-size:1.25rem;line-height:1.3;padding:1.35rem 0;gap:1rem}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:1.6rem;line-height:1;color:#b23c22}
-details[open] summary::after{content:"−"}
-details p{padding:0 2.2rem 1.5rem 0}
-details a{text-decoration:underline;text-underline-offset:3px;color:#a6351e}
-footer{padding:2rem 0 2.5rem;font-size:.98rem;color:#5a4f4b}
-dialog{position:fixed;color:var(--ink);background:var(--paper);border:none;border-radius:1.6rem;width:min(92vw,540px);padding:0;max-height:88svh;overscroll-behavior:contain;box-shadow:0 2rem 8rem #24160855}
-dialog::backdrop{background:#24160891}
-html:has(dialog[open]){overflow:hidden}
-.dialog-head{gap:1rem;position:sticky;top:0;background:var(--paper);padding:1.4rem 1.6rem;border-bottom:1px solid var(--line)}
-.dialog-head button{width:44px;height:44px;background:#f3e8d6}
-.dialog-head h2{font-size:clamp(1.5rem,4vw,2rem)}
-.instructions{padding:1.5rem 1.6rem 2rem;font-size:1.04rem}
-.instructions h3{font-size:1.5rem;margin:1.3rem 0 .6rem;color:var(--ink)}
-.instructions li{padding:.16rem 0 .25rem .3rem}
-.instructions li::marker{color:#b43b23;font-weight:900}
-.instructions ul,.instructions ol{padding-left:1.35rem}
-.instructions .action{margin-top:1.7rem}
-@media (hover:hover){
-  .web:hover,.stores a:hover,.action:hover{transform:translateY(-3px)}
-  .web:hover .icon{transform:translate(2px,-2px) rotate(-45deg)}
-  .flip button:hover,.dialog-head button:hover{background:#ffe7d4}
-  summary:hover,.section-link:hover,footer a:hover{color:#b83c22}
+.mise-landing *, .mise-landing *::before, .mise-landing *::after { box-sizing: border-box }
+.mise-landing :is(h1,h2,h3,p,button) { margin: 0 }
+.mise-landing :is(h1,h2,h3) { font-family: var(--font); font-weight: 900; text-wrap: balance }
+.mise-landing :is(a,button,select) { color: inherit; cursor: pointer; touch-action: manipulation; text-decoration: none }
+.mise-landing button { font: inherit; border: 0; padding: 0; background: none }
+.mise-landing :focus-visible, .mise-language:focus-within { outline: 3px solid #178ada; outline-offset: 3px }
+.mise-landing img { display: block; max-width: 100%; object-fit: contain }
+.mise-width { width: min(calc(100% - 80px), 988px); margin-inline: auto }
+.mise-landing header {
+  height: 72px; position: sticky; inset-block-start: 0; z-index: 2; background: white;
+  border-bottom: 2px solid transparent; transition: border-color .15s;
 }
-@media(max-width:1000px){
-  .wrap{width:91%}
-  .hero{min-height:clamp(490px,65vw,600px)}
-  .intro p{max-width:95%}
-  .stores{font-size:clamp(41px,4.7vw,47px)}
-  #faq{grid-template-columns:35% 65%}
-  #how ol{gap:3%}
-  #how h3{font-size:1.35rem}
+.mise-landing header.pinned { border-color: var(--line) }
+.mise-landing header > div, .mise-language, .mise-wordmark, .mise-rail > div,
+.mise-rail :is(a,button), .cuisine-list, .mise-stores, .mise-plus > div {
+  display: flex; align-items: center;
 }
-@media(max-width:800px){
-  .wrap{width:min(89%,580px)}
-  header{height:80px}
-  .brand{font-size:2.1rem}
-  header .section-link{display:none}
-  .web{font-size:.91rem;padding:.78em 1.08em}
-  .hero{display:flex;flex-direction:column;min-height:auto;padding:clamp(28px,7vw,48px) 0 30px;text-align:center;gap:2.3rem}
-  .intro{padding:0}
-  h1{font-size:clamp(2.5rem,12.45vw,4.5rem)}
-  .intro p{font-size:clamp(1.03rem,4.1vw,1.2rem);max-width:22em;margin:1.65em auto 1.33em;text-wrap:pretty}
-  .stores{justify-content:center;font-size:clamp(40px,11.5vw,52px)}
-  .scene{width:min(108%,505px);left:0}
-  .chef{left:-2.3%}
-  .cloth{height:32px;background-size:32px 32px}
-  .flip button{position:relative;width:7.8cqw;font-size:3.45cqw}
-  .pick{font-size:3.85cqw}
-  .stats{font-size:2.88cqw}
-  #recipe{font-size:3.5cqw;margin-top:2.8cqw}
-  .flip button::after{content:"";position:absolute;inset:-5px -2px}
-  #how>h2{text-align:left}
-  #how ol,#faq{display:flex;flex-direction:column;gap:2rem}
-  #how ol{margin-top:2rem}
-  #how li{padding-left:3.85rem;position:relative}
-  #how li::before{position:absolute;left:0;font-size:1.4rem}
-  #how h3{margin:.2rem 0 .6rem}
-  .block p{font-size:1.05rem}
-  #faq>div{width:100%}
-  summary{font-size:1.1rem}
-  footer{flex-direction:column-reverse;gap:1.3rem}
+.mise-landing header > div { height: 100%; justify-content: space-between }
+.mise-wordmark { font: 900 42px/1 var(--font); color: var(--green); letter-spacing: -1.8px; padding-bottom: 5px }
+.mise-wordmark svg { color: #58cc02; width: 48px; height: 48px; margin: 4px 6px 0 0 }
+.mise-wordmark span { color: #ff5a3c }
+.mise-language, .mise-rail :is(a,button), .mise-landing .mise-cta {
+  font: 900 15px/1.2 var(--font); text-transform: uppercase; letter-spacing: .7px;
 }
-@media(prefers-reduced-motion:reduce){
-  :root{scroll-behavior:auto}
-  *{transition:none!important}
+.mise-language { position: relative; color: var(--gray); min-height: 44px; gap: 10px }
+.mise-language select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font: 16px system-ui }
+.mise-language i, .mise-rail i { width: 10px; height: 10px; border: solid currentColor; border-width: 0 2px 2px 0; border-radius: 1px; transform: rotate(45deg); margin: -4px 3px 0 0 }
+.mise-hero {
+  min-height: max(490px, calc(100vh - 152px)); min-height: max(490px, calc(100svh - 152px));
+  display: grid; grid-template-columns: 1fr min(49%, 480px); align-items: center;
+}
+.mise-stage { display: flex; justify-content: center; padding-left: 10% }
+.mise-stage img { width: min(100%, 385px); height: auto }
+.mise-pitch { text-align: center }
+.mise-landing h1 { font: 800 32px/44px var(--font); letter-spacing: -.65px; margin-bottom: 40px }
+.mise-actions { width: min(100%, 330px); display: grid; gap: 12px; margin-inline: auto }
+.mise-actions small { font-size: 14px; color: #666 }
+.mise-landing .mise-cta {
+  --lip: var(--edge);
+  font-size: 19px; letter-spacing: .25px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--green); color: white; border-radius: 12px; min-height: 46px;
+  box-shadow: 0 4px 0 var(--lip); margin-bottom: 4px; padding: 0 16px;
+  transition: filter .14s, box-shadow .08s, transform .08s;
+}
+.mise-landing .mise-cta.compact { min-height: 40px; padding-inline: 20px }
+.mise-landing .mise-cta.secondary {
+  font-size: 15px; letter-spacing: .7px;
+  background: white; border: 2px solid var(--line); color: #0079b0;
+  box-shadow: 0 2px 0 var(--line); margin-bottom: 2px; min-height: 48px;
+}
+.mise-landing .mise-cta:active { transform: translateY(4px); box-shadow: none }
+.mise-landing .mise-cta.secondary:active { transform: translateY(2px) }
+.mise-rail { border-block: 2px solid var(--line); color: var(--gray) }
+.mise-rail > div { height: 76px; width: min(100%, 1130px); margin: auto; gap: 12px }
+.mise-rail :is(a,button) { justify-content: center; min-width: 48px; min-height: 48px; flex: none; gap: 10px; padding-inline: 4px }
+.mise-rail :is(a,button):focus-visible { outline-offset: -3px }
+.mise-rail i { transform: rotate(135deg); margin: 0; color: #999 }
+.mise-rail button:last-child i { transform: rotate(-45deg) }
+.cuisine-list { width: 100%; overflow: auto hidden; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-behavior: smooth }
+.cuisine-list::-webkit-scrollbar { display: none }
+.cuisine-list a { scroll-snap-align: start; flex-basis: calc(100% / 6); font-size: 14px; letter-spacing: .35px }
+@media (max-width: 1115px) { .cuisine-list a { flex-basis: 20% } }
+@media (max-width: 950px) { .cuisine-list a { flex-basis: 25% } }
+@media (max-width: 785px) { .cuisine-list a { flex-basis: calc(100% / 3) } }
+.cuisine-list img { height: 28px; width: 36px; border-radius: 5px; object-fit: cover; outline: 1px solid #0000000a; outline-offset: -1px }
+.mise-features { padding: 0 0 100px }
+.mise-features section { display: flex; justify-content: space-between; align-items: center; gap: 5%; min-height: 530px }
+.mise-features section:nth-child(odd) { flex-direction: row-reverse }
+.mise-features section > div { width: 47% }
+.mise-features img { width: 46%; height: auto }
+.mise-landing h2 { font-size: clamp(38px, 4vw, 48px); line-height: 1.12; color: var(--green); letter-spacing: -1.4px }
+.mise-landing p { margin-top: 24px; color: var(--gray) }
+.mise-download, .mise-finale, .mise-plus { text-align: center }
+.mise-download, .mise-finale {
+  padding: 140px 20px 350px;
+  background: url(assets/fields.svg) center bottom / max(100%, 1200px) 320px no-repeat, linear-gradient(white, #dbf9ff 58%);
+}
+.mise-download h2, .mise-finale h2 { font-size: clamp(45px, 5.2vw, 64px); max-width: 590px; margin: 0 auto 35px }
+.mise-download h2 { color: #114678 }
+.mise-stores { justify-content: center; gap: 16px }
+.mise-stores a { width: min(40vw, 150px); display: flex; align-items: center; justify-content: center }
+/* The official Play badge includes transparent space around the mark. */
+.mise-stores a + a { width: min(50.6vw, 194px); margin-inline: max(-3.3vw, -12.5px) }
+.mise-stores img { width: 100%; height: auto }
+.mise-plus { background: #16184c; padding: 60px 0 }
+.mise-plus > div { justify-content: space-around; gap: 48px }
+.mise-plus h2, .mise-plus p { color: white }
+.mise-plus h2 span { color: #7bebff }
+.mise-plus p { max-width: 320px; margin: 14px auto 24px }
+.mise-plus .mise-cta { font-size: 15px; background: white; --lip: #cbcbed; color: #16184c }
+.mise-plus img { width: min(44%, 370px); height: auto }
+.mise-finale { position: relative; padding-block: 150px 342px }
+.mise-finale img { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%) }
+.mise-finale .mise-cta { min-width: 168px }
+.mise-landing footer { padding: 50px 0 40px; color: white; background: #277e2d }
+.mise-links { display: grid; grid-template-columns: repeat(4,1fr); gap: 32px }
+.mise-links h3 { font-size: 18px; margin-bottom: 10px }
+.mise-links :is(a,button) { display: block; text-align: start; padding: 5px 0; font: 800 15px/1.5 var(--font) }
+.mise-links button[aria-pressed=true] { text-decoration: underline }
+@media (hover:hover) {
+  .mise-cta:hover { filter: brightness(.94) }
+  .mise-landing .secondary:hover { background-color: #f5f5f5; filter: none }
+  .mise-rail :is(a,button):hover, .mise-language:hover { color: #4b4b4b }
+  .mise-links :is(a,button):hover { text-decoration: underline }
+}
+@media (max-width: 930px) {
+  .mise-width { width: calc(100% - 48px) }
+  .mise-stage { padding-inline: 0 6% }
+  .mise-landing h1 { font-size: 29px; line-height: 1.34 }
+}
+@media (max-width: 760px) {
+  .mise-width { width: calc(100% - 44px) }
+  .mise-landing header:not(.pinned) > div { justify-content: center }
+  .mise-language, .mise-rail { display: none }
+  .mise-wordmark { font-size: 36px }
+  .mise-wordmark svg { width: 43px; height: 43px }
+  .mise-hero {
+    display: flex; flex-direction: column;
+    min-height: calc(100vh - 72px); min-height: calc(100svh - 72px);
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+  .mise-stage { flex: 1.18; align-items: end; padding: 12px 0 0; width: 100% }
+  .mise-stage img { width: min(73vw, 30svh, 288px) }
+  .mise-pitch { width: 100%; flex: 1; display: flex; flex-direction: column; align-items: center }
+  .mise-landing h1 { font-size: clamp(26px,8.2vw,32px); line-height: 1.38; margin: 28px auto 24px; max-width: 460px }
+  .mise-actions { margin-top: auto }
+  .mise-features { max-width: 500px; padding: 20px 0 }
+  .mise-features section, .mise-features section:nth-child(odd) {
+    flex-direction: column-reverse; min-height: 0; text-align: center; margin: 35px auto 110px; gap: 32px;
+  }
+  .mise-features section > div { width: 100% }
+  .mise-features img { width: min(84%, 330px) }
+  .mise-landing p { margin-top: 16px }
+  .mise-download, .mise-finale { padding-block: 60px 194px; background-size: max(100%, 545px) 134px, auto }
+  .mise-plus > div { flex-direction: column; gap: 12px }
+  .mise-plus img { width: 210px }
+  .mise-links { grid-template-columns: repeat(2,1fr); gap: 24px 20px }
+  .mise-finale img { width: 145px; height: auto; bottom: 20px }
+  .mise-landing .mise-cta.compact { padding-inline: 12px; font-size: 13px; background: #337f14 }
+}
+@media (max-height: 684px) and (max-width: 760px) {
+  .mise-stage img { width: min(55vw, 27svh) }
+  .mise-landing h1 { font-size: 25px; margin: 16px auto 20px }
+}
+@media (prefers-reduced-motion: reduce) {
+  html, .mise-landing, .cuisine-list { scroll-behavior: auto }
+  .mise-landing * { transition: none !important }
+}
+@media (prefers-contrast: more) {
+  .mise-landing { --green:#247917; --edge:#13590a; --gray:#444 }
+  .mise-language, .mise-landing .mise-cta.secondary { color: #00629d }
+  .mise-wordmark svg { color: inherit }
+  .mise-landing footer { background-color: #237715 }
+}
+
+/* A working recipe preview between the welcome and feature sections. */
+.icon { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; flex: none }
+#recipes, #faq { display: grid; grid-template-columns: 44% 52%; align-items: center; justify-content: space-between }
+#recipes { padding: 43px 0 42px }
+#recipes:focus { outline: none }
+.scene {
+  position: relative; width: 100%; padding: 24px 0;
+  background: url(assets/ingredients.svg) center / contain no-repeat;
+}
+.chef { position: absolute; bottom: 2%; left: -4%; width: 33%; height: auto; pointer-events: none; filter: drop-shadow(0 4px 0 white) }
+.phone {
+  width: min(315px, 80%); margin: 0 auto; background: white;
+  border-radius: 43px; border: 7px solid #373145;
+  box-shadow: 4px 6px #a29ab8; padding: 0 17px 14px;
+  color: #42394c; position: relative;
+}
+.phone::after { content: ""; display: block; width: 38%; height: 5px; border-radius: 20px; background: #373145; margin: 18px auto 0 }
+.status, .pick, .flip, .dots, .stats, .stats > span, .dialog-head, summary { display: flex; align-items: center }
+.status, .pick, .dialog-head, summary { justify-content: space-between }
+.status { font: 900 13px var(--font); height: 35px; padding: 0 9px }
+.island { position: absolute; left: 32%; width: 36%; height: 20px; border-radius: 20px; background: #373145 }
+.status svg { width: 60px; fill: currentColor }
+.pick { margin: 7px auto 12px; font: 900 22px/1.1 var(--font); letter-spacing: -.6px; gap: 4px }
+.flip { gap: 6px }
+.mise-landing :is(.flip, .dialog-head) button {
+  border: 2px solid var(--line); box-shadow: 0 2px var(--line);
+  display: grid; place-items: center; border-radius: 50%; width: 44px; height: 44px;
+  flex: none; font-size: 17px; color: #536073; background-color: white;
+}
+.mise-landing :is(.flip, .dialog-head) button:hover { background: #f3f9fe; color: #0079b0 }
+.mise-landing :is(.flip, .dialog-head) button:active { transform: translateY(2px); box-shadow: none }
+#back .icon { transform: rotate(180deg) }
+#meal { display: block; width: 100%; height: auto; aspect-ratio: 1.22; object-fit: cover; border-radius: 21px; touch-action: pan-y pinch-zoom }
+.dots { gap: 6px; justify-content: center; margin: 14px auto 8px }
+.dots i { width: 7px; height: 7px; background: #dddde4; border-radius: 7px }
+.dots .selected { width: 19px; background: var(--green) }
+#dish { font: 900 26px/1.08 var(--font); letter-spacing: -.8px; display: grid; align-items: center; text-align: center; min-height: 2.16em }
+.stats { margin: 10px 0 18px; gap: 18px; color: #625f69; justify-content: center; font-size: 15px }
+.stats > span { gap: 6px }
+.stats .icon { color: #ed5830 }
+#recipe, .screen .mise-cta, .instructions .mise-cta { width: 100%; gap: 10px }
+#faq { padding-block: 120px 50px; align-items: start }
+details { border-bottom: 2px solid var(--line) }
+summary { cursor: pointer; list-style: none; font: 800 20px/1.35 var(--font); padding: 20px 0; gap: 16px }
+summary::-webkit-details-marker { display: none }
+summary::after { content: "+"; font-size: 27px; color: var(--green) }
+details[open] summary::after { content: "−" }
+#faq p { margin-top: 0; padding: 0 26px 20px 0 }
+#faq a { color: #0079b0; text-decoration: underline; text-underline-offset: 3px }
+.copyright { margin-top: 42px; font-size: 14px }
+dialog {
+  color: #4b4b4b; background: white; border: 0; border-radius: 24px;
+  width: min(92vw,540px); padding: 0; max-height: 88vh; max-height: 88svh; overscroll-behavior: contain;
+}
+dialog::backdrop { background: #171939a1 }
+html:has(dialog[open]) { overflow: hidden }
+.dialog-head { padding: 18px 22px; position: sticky; top: 0; gap: 12px; background: white; border-bottom: 2px solid var(--line) }
+.dialog-head h2 { font-size: clamp(25px,4vw,32px); letter-spacing: -.5px }
+.instructions { padding: 20px 24px 32px; line-height: 1.55 }
+.instructions h3 { font-size: 21px; margin-top: 18px }
+.instructions :is(ul,ol) { padding-left: 22px; margin: 6px 0 0 }
+.instructions li { padding: 3px 0 5px 4px }
+.instructions li::marker { color: #37820c; font-weight: 900 }
+.instructions .mise-cta { margin-top: 24px }
+@media (max-width: 960px) {
+  .chef { width: 28%; left: -7% }
+  .phone { padding-inline: 14px }
+}
+@media (max-width: 760px) {
+  #recipes, #faq { display: block; max-width: 500px; padding: 48px 0 28px }
+  #recipes > div:first-child { text-align: center; margin-bottom: 20px }
+  #faq h2 { text-align: center; margin-bottom: 30px }
+  .phone { width: min(90%, 310px) }
+  .scene { padding-block: 12px 52px }
+  .chef { width: min(29%, 145px); left: -3%; bottom: -5% }
+  .pick { font-size: 20px }
+  .stats { gap: 12px; font-size: 14px }
+  .instructions { padding: 18px 18px 28px }
+}
+@media (max-width: 365px) {
+  .phone { width: 100% }
+  .mise-wordmark { font-size: 32px }
+  .mise-landing .mise-cta.compact { padding-inline: 8px; font-size: 12px }
+  .instructions .mise-cta { font-size: 16px; background: #337f14 }
 }

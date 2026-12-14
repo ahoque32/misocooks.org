@@ -1,6 +1,12 @@
 # Miso
 
-[misocooks.org](https://misocooks.org/) introduces Miso, the chef cat in Mise. The three recipes run entirely in the browser. This page has no API credentials, analytics scripts, or build step.
+[misocooks.org](https://misocooks.org/) introduces Miso, the chef cat in Mise. Its welcome screen shares the artwork, copy, and layout of [Mise for the web](https://mise.renderwiseai.com/first). The three recipes run entirely in the browser in English, Spanish, and French. This page has no API credentials, analytics scripts, or build step.
+
+## App links
+
+Get started opens `https://mise.renderwiseai.com/first?start=1`. Cuisine links add a code such as `&cuisine=mx` from the supported list in the app. Only the app handles sign-in or saves cooking preferences. The site remembers the selected language locally. Visitors can open, swipe, and read all three recipes without an account.
+
+Keep the cuisine codes, translations, illustrations, and layout aligned with the Mise app’s `apps/app/src/components/landing` and `apps/app/public/meet-miso` directories. The recipe preview and FAQ are specific to this site.
 
 ## Preview and publish
 
@@ -10,4 +16,4 @@ GitHub Pages publishes the repository root from `main`. Keep the `CNAME` file an
 
 ## Assets
 
-The character and dish photographs are from Mise. Store badges come from Apple and Google. The locally served [Fredoka](assets/fredoka-LICENSE.txt) and [Nunito](assets/nunito-LICENSE.txt) fonts include their SIL Open Font License files.
+The character and dish photographs are from Mise. Store badges come from Apple and Google. The page uses locally served [Nunito](assets/nunito-LICENSE.txt). The original share image uses [Fredoka](assets/fredoka-LICENSE.txt). Both fonts use the SIL Open Font License. The cuisine flags come from [flag-icons](assets/flags/LICENSE.txt) under the MIT license.

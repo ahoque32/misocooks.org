@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 400" stroke-linecap="round" stroke-linejoin="round">
+  <title>A cooking streak on a kitchen calendar</title>
+  <style>@media(prefers-reduced-motion:no-preference){#flame{transform-origin:320px 345px;animation:pop 2s ease-in-out infinite alternate}}@keyframes pop{to{transform:rotate(6deg) scale(1.05)}}</style>
+  <ellipse cx="237" cy="355" rx="155" ry="13" fill="#f6efe8"/>
+  <g transform="rotate(-9 220 180)">
+    <rect x="62" y="69" width="300" height="264" rx="36" fill="#ffc566"/>
+    <rect x="62" y="58" width="300" height="265" rx="34" fill="#fff1c9"/>
+    <path d="M62 92Q62 57 97 57H326Q362 57 362 92V131H62Z" fill="#ff7152"/>
+    <path d="M126 45V82M293 45V82" stroke="#785987" stroke-width="19"/>
+    <g id="day"><circle cx="116" cy="181" r="27" fill="#75d734"/><path d="m104 180 9 9 16-18" stroke="#fff" stroke-width="9" fill="none"/></g>
+    <use href="#day" x="65"/><use href="#day" x="129"/><use href="#day" x="194"/><use href="#day" y="70"/><use href="#day" x="65" y="70"/>
+    <circle cx="246" cy="251" r="27" fill="#ffe096"/><circle cx="310" cy="251" r="27" fill="#ffe096"/>
+  </g>
+  <g id="flame">
+    <path d="M286 244Q265 233 265 214C203 257 240 361 321 354C437 354 430 233 382 191Q389 232 364 236Q359 164 309 141Q320 194 286 244" fill="#ff8c1a"/>
+    <path d="M272 309Q267 281 305 257L328 220Q338 256 355 266Q383 294 358 326Q319 364 272 309" fill="#ffdc42"/>
+    <path d="M294 286v7M351 286v7" stroke="#59382d" stroke-width="12"/><path d="M311 302Q323 317 334 302" stroke="#59382d" stroke-width="7" fill="none"/>
+  </g>
+  <path d="M373 107l17-22M391 140l26-8M41 240l-18 9" stroke="#ffca2e" stroke-width="11"/><path d="M50 45 56 62 73 68 56 74 50 92 44 74 27 68 44 62Z" fill="#26b7ee"/>
+</svg>

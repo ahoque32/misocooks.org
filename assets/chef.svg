@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 119 125" fill="#ffc83d" stroke-linecap="round" stroke-linejoin="round">
+  <title>Miso waving a paw</title>
+  <style>
+    .paw { transform-origin: 35px 88px; animation: wave 6.3s ease-in-out infinite }
+    .eyes { transform-origin: 60px 54px; animation: blink 5.1s ease-in-out infinite }
+    @keyframes wave { 0%,6%,12%,18%,100%{transform:rotate(0deg)}3%,9%,15%{transform:rotate(-18deg)} }
+    @keyframes blink { 0%,62%,66%,100% {transform:scaleY(1)} 64% {transform:scaleY(.06)} }
+    @media (prefers-reduced-motion:reduce){ .paw,.eyes {animation:none} }
+  </style>
+  <path d="M38 103Q13 106 14 90" fill="none" stroke="#2e2a33" stroke-width="7"/>
+  <path d="M30 112C30 84 44 76 60 76S90 84 90 112Q60 118 30 112"/>
+  <path d="M48 114Q48 90 60 90T72 114Z" fill="#fff6dd"/>
+  <ellipse cx="42" cy="112" rx="11" ry="5.8" fill="#fff6dd"/>
+  <ellipse cx="78" cy="112" rx="11" ry="5.8" fill="#fff6dd"/>
+  <g class="paw">
+    <path d="M40 93Q22 91 19 71" stroke="#ffc83d" fill="none" stroke-width="14"/>
+    <ellipse cx="19" cy="71" rx="8.6" ry="8.5" fill="#fff6dd"/>
+    <g fill="#ff9276"><circle cx="19" cy="73" r="3.3"/><circle cx="14.5" cy="69.8" r="1.35"/><circle cx="18" cy="67" r="1.4"/><circle cx="22.2" cy="68.3" r="1.35"/></g>
+  </g>
+  <path d="M80 82Q89 89 85 97" stroke="#e8a519" stroke-width="13" fill="none"/>
+  <path d="M79 80Q88 88 84 96" stroke="#ffc83d" stroke-width="13" fill="none"/>
+  <ellipse cx="84" cy="96" rx="6.9" ry="6.2" fill="#fff6dd"/>
+  <path d="M40 78Q60 87 80 78L78 84Q60 92 42 84Z" fill="#ff5a3c"/>
+  <g id="head" transform="translate(0 4) rotate(-6 60 52)">
+    <path d="M30 46 34 18 52 34Z M90 46 86 18 68 34Z"/>
+    <path d="M35 38 37 25 46 33Z M85 38 83 25 74 33Z" fill="#ff5a3c" opacity=".55"/>
+    <ellipse cx="60" cy="54" rx="32" ry="27"/>
+    <path d="M54 28 56 37M60 27V37M66 28 64 37" fill="none" stroke="#e0a321" stroke-width="3"/>
+    <g stroke="#2e2a33" stroke-width="2.5" fill="#fff">
+      <path d="M44 27V23A10 10 0 0 1 50 4Q60-8 70 4A10 10 0 0 1 76 23V27Z"/>
+      <path d="M44 22V17M76 22V17"/>
+    </g>
+    <path d="M44 24H76V28H44Z" fill="#ff5a3c"/>
+    <g class="eyes" fill="#2e2a33">
+      <ellipse cx="46" cy="53" rx="4.5" ry="5.5"/><ellipse cx="74" cy="53" rx="4.5" ry="5.5"/>
+      <circle cx="47.5" cy="51" r="1.5" fill="white"/><circle cx="75.5" cy="51" r="1.5" fill="white"/>
+    </g>
+    <g fill="#ff5a3c"><ellipse cx="38" cy="63" rx="5" ry="3" opacity=".45"/><ellipse cx="82" cy="63" rx="5" ry="3" opacity=".45"/><path d="M57 60H63L60 63.5Z"/></g>
+    <path d="M54 66Q57 70 60 66Q63 70 66 66" stroke="#2e2a33" stroke-width="2.5" fill="none"/>
+    <path d="M22 58 34 60M22 66 34 64M98 58 86 60M98 66 86 64" stroke="#2e2a33" stroke-width="1.6" opacity=".8"/>
+  </g>
+</svg>

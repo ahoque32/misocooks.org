@@ -1,17 +1,118 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Miso · Your chef cat in Mise</title>
-<link rel="icon" href="./assets/miso.png">
-<link rel="canonical" href="https://misocooks.org/">
-<style>
-body{margin:0;background:#fff9ef;color:#2e2a33;font:1.2rem/1.5 ui-rounded,system-ui,sans-serif;display:grid;min-height:100svh;place-items:center;text-align:center}main{padding:2rem;max-width:31rem}h1{font-size:clamp(2.8rem,7vw,5rem);line-height:1;margin:1rem 0;letter-spacing:-.055em}a{display:inline-block;padding:.85em 1.45em;background:#2e2a33;color:white;border-radius:2em;font-weight:800;text-decoration:none}
-</style>
-<main>
-<img src="./assets/miso.png" width="165" height="165" alt="Miso in a chef’s hat">
-<h1>Let’s cook with Miso.</h1>
-<p>Tell Miso what’s in your fridge. Your chef cat in Mise will turn it into a recipe and walk you through every step.</p>
-<a href="https://mise.renderwiseai.com/">Open Mise ↗</a>
-</main>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf1">
+  <title>Miso · Your chef cat in Mise</title>
+  <meta name="description" content="Meet Miso, the chef cat in Mise. Turn the ingredients in your fridge into a personal recipe and cook along one step at a time.">
+  <link rel="canonical" href="https://misocooks.org/">
+  <meta property="og:title" content="Dinner’s better with Miso.">
+  <meta property="og:description" content="A chef cat, the ingredients you have, and a plan for dinner. Meet Miso in the Mise cooking app.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://misocooks.org/">
+  <meta property="og:image" content="https://misocooks.org/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/miso.png">
+  <link rel="apple-touch-icon" href="assets/miso.png">
+  <link rel="preload" href="assets/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/nunito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="preview.js"></script>
+</head>
+<body>
+  <svg hidden xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.5 2"/></symbol>
+    <symbol id="serves" viewBox="0 0 24 24"><path d="M4 15a8 8 0 0 1 16 0M2 16h20M5 20h14M12 7V4m-1.5 0h3"/></symbol>
+  </svg>
+  <header class="wrap">
+    <a class="brand" href="./" aria-label="Miso home"><span class="logo"><img src="assets/miso.png" alt=""></span>Miso</a>
+    <nav aria-label="Main">
+      <a class="section-link" href="#how">How it works</a>
+      <a class="section-link" href="#faq">FAQ</a>
+      <a class="web" href="https://mise.renderwiseai.com/">Open web app <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="title">
+      <div class="intro">
+        <h1 id="title">Dinner’s better<br>with <em>Miso.<svg viewBox="0 0 228 25" aria-hidden="true"><path fill="currentColor" d="M3 20Q72-7 200 7Q227 10 225 16Q224 21 219 20Q113 5 11 25Q4 26 3 20Z"/></svg></em></h1>
+        <p>Meet the chef cat in <strong>Mise</strong>. Tell Miso what’s in your fridge and get a recipe made for you, one step at a time.</p>
+        <div class="stores">
+          <a class="apple" href="https://apps.apple.com/app/id6843461683" aria-label="Download Mise on the App Store"><img src="assets/app-store.svg" width="120" height="40" alt="Download on the App Store"></a>
+          <a class="google" href="https://play.google.com/store/apps/details?id=com.renderwise.mise" aria-label="Get Mise on Google Play"><img src="assets/google-play.png" width="646" height="250" alt="Get it on Google Play"></a>
+        </div>
+      </div>
+      <div class="scene">
+        <div class="phone" role="region" aria-label="Sample recipes" aria-roledescription="carousel">
+          <div class="status" aria-hidden="true">
+            <div>9:41</div><div class="island"></div>
+            <svg viewBox="0 0 50 12"><path d="M0 10V8h2v2zm3 0V6h2v4zm3 0V4h2v6zm3 0V2h2v8zM14 4Q20-2 26 4l-1.6 1.5Q20 1.5 15.6 5.5zm2.5 2.6q3.5-3.5 7 0L22 8q-2-1.8-4 0zm2.3 2.2q1.2-1.2 2.4 0L20 10.4Z"/><rect x="30" y="2.5" width="17" height="7.5" rx="2" fill="none" stroke="currentColor"/><rect x="31.5" y="4" width="14" height="4.5" rx="1"/><path d="M48 5h1v3h-1z"/></svg>
+          </div>
+          <div class="screen">
+            <div class="pick">
+              <b>Miso’s picks</b>
+              <div class="flip" hidden>
+                <button aria-label="Previous recipe" id="back"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+                <button aria-label="Next recipe" id="next"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+              </div>
+            </div>
+            <div id="slide" aria-live="polite" aria-atomic="true">
+              <img id="meal" width="480" height="480" src="assets/tomato-pasta.jpg" alt="Rigatoni in a tomato cream sauce with basil" fetchpriority="high">
+              <div class="dots" aria-hidden="true" hidden><i class="selected"></i><i></i><i></i></div>
+              <h2 id="dish">Creamy tomato pasta</h2>
+              <div class="stats">
+                <span><svg class="icon" aria-hidden="true"><use href="#clock"/></svg> <span id="duration">20 min</span></span>
+                <span><svg class="icon" aria-hidden="true"><use href="#serves"/></svg> 2 servings</span>
+              </div>
+            </div>
+            <button id="recipe" class="action" hidden>View recipe <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <noscript><a href="https://mise.renderwiseai.com/" class="action">Open Mise</a></noscript>
+          </div>
+        </div>
+        <img class="chef" src="assets/chef.svg" width="119" height="125" alt="Miso waves hello in a white chef’s hat">
+      </div>
+    </section>
+    <div class="cloth"></div>
+    <section id="how" class="wrap block" aria-labelledby="how-title">
+      <h2 id="how-title">How it works</h2>
+      <ol>
+        <li><h3>Check your fridge</h3><p>A can of tomatoes, half a box of pasta, a splash of cream. Tell Miso what’s on hand or what you’re craving.</p></li>
+        <li><h3>Make it yours</h3><p>Cooking for two? Only have 20 minutes? Give Miso the details and get a recipe that fits your evening.</p></li>
+        <li><h3>Cook along</h3><p>Follow one step at a time, from boiling the water to tossing the pasta. Move on when you’re ready.</p></li>
+      </ol>
+    </section>
+    <section id="faq" class="wrap block" aria-labelledby="faq-title">
+      <h2 id="faq-title">A few questions</h2>
+      <div>
+        <details><summary>What’s the difference between Miso and Mise?</summary><p>Mise is the cooking app. Miso is the little chef cat inside it who uses AI to turn your ingredients and ideas into recipes.</p></details>
+        <details><summary>Can I try a recipe right here?</summary><p>Yes. Use the arrows in Miso’s picks to browse three sample dinners, then choose “View recipe” for ingredients and instructions. For a recipe built around your kitchen, <a href="https://mise.renderwiseai.com/">open Mise</a>.</p></details>
+        <details><summary>Do I need to download the app?</summary><p>You can <a href="https://mise.renderwiseai.com/">cook in your browser</a> or find Mise on the <a href="https://apps.apple.com/app/id6843461683">App Store</a> and <a href="https://play.google.com/store/apps/details?id=com.renderwise.mise">Google Play</a>.</p></details>
+        <details><summary>Is Mise free to download?</summary><p>Yes. Mise is free to download and offers optional in-app purchases. You can see current plans and prices inside the app.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>© 2026 Digital Dojo LLC</span>
+    <nav aria-label="Help and policies">
+      <a href="https://renderwiseai.com/mise/support">Support</a>
+      <a href="https://renderwiseai.com/mise/privacy">Privacy</a>
+      <a href="https://renderwiseai.com/mise/terms">Terms</a>
+    </nav>
+  </footer>
+  <dialog aria-labelledby="recipe-title">
+    <div class="dialog-head"><h2 id="recipe-title"></h2>
+      <form method="dialog"><button aria-label="Close recipe" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
+    </div>
+    <div class="instructions">
+      <b id="servings"></b>
+      <h3>Ingredients</h3><ul id="ingredients"></ul>
+      <h3>Steps</h3><ol id="steps"></ol>
+      <a class="action" href="https://mise.renderwiseai.com/">Make your own in Mise <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </dialog>
+</body>
 </html>

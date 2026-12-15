@@ -1,0 +1,166 @@
+{
+  "generatedAt": "2026-12-15T20:53:14.627Z",
+  "credentials": "GOOGLE_SERVICE_ACCOUNT_KEY",
+  "windows": {
+    "searchConsole": {
+      "start": "2026-11-16",
+      "end": "2026-12-13"
+    },
+    "analytics": {
+      "start": "2026-11-18",
+      "end": "2026-12-15"
+    }
+  },
+  "searchConsole": {
+    "totals": {
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": null
+    },
+    "sitemap": {
+      "path": "https://misocooks.org/sitemap.xml",
+      "lastDownloaded": "2026-12-15T00:18:01.389Z",
+      "errors": 0,
+      "warnings": 0,
+      "submitted": 1,
+      "indexed": 0
+    },
+    "inspections": {
+      "https://misocooks.org/": {
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "lastCrawl": "2026-12-15T02:17:48Z",
+        "canonical": "https://misocooks.org/"
+      },
+      "https://misocooks.org/cook/": {
+        "verdict": "NEUTRAL",
+        "coverage": "URL is unknown to Google",
+        "lastCrawl": null,
+        "canonical": null
+      },
+      "https://misocooks.org/cook/what-to-cook-with-ground-beef/": {
+        "verdict": "NEUTRAL",
+        "coverage": "URL is unknown to Google",
+        "lastCrawl": null,
+        "canonical": null
+      },
+      "https://misocooks.org/cook/what-to-cook-with-chicken-breast/": {
+        "verdict": "NEUTRAL",
+        "coverage": "URL is unknown to Google",
+        "lastCrawl": null,
+        "canonical": null
+      },
+      "https://misocooks.org/cook/what-to-cook-with-eggs/": {
+        "verdict": "NEUTRAL",
+        "coverage": "URL is unknown to Google",
+        "lastCrawl": null,
+        "canonical": null
+      }
+    },
+    "pages": [],
+    "queries": []
+  },
+  "analytics": {
+    "totals": {
+      "sessions": 25,
+      "users": 25
+    },
+    "channels": [
+      {
+        "channel": "Direct",
+        "sessions": 25,
+        "users": 25
+      }
+    ],
+    "pages": [
+      {
+        "path": "/",
+        "sessions": 22,
+        "users": 22,
+        "engagementRate": 13.6
+      },
+      {
+        "path": "/cook/",
+        "sessions": 2,
+        "users": 2,
+        "engagementRate": 50
+      },
+      {
+        "path": "/cook/what-to-cook-with-chicken-breast/",
+        "sessions": 1,
+        "users": 1,
+        "engagementRate": 0
+      },
+      {
+        "path": "/cook/what-to-cook-with-eggs/",
+        "sessions": 1,
+        "users": 1,
+        "engagementRate": 100
+      },
+      {
+        "path": "/cook/what-to-cook-with-ground-beef/",
+        "sessions": 1,
+        "users": 1,
+        "engagementRate": 0
+      }
+    ]
+  },
+  "posts": [
+    {
+      "slug": "what-to-cook-with-ground-beef",
+      "title": "What to Cook With Ground Beef: 7 Easy Dinners",
+      "date": "2026-12-15",
+      "liveDays": 0,
+      "url": "https://misocooks.org/cook/what-to-cook-with-ground-beef/",
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": null,
+      "sessions": 1,
+      "users": 1,
+      "indexed": false,
+      "coverage": "URL is unknown to Google",
+      "topQueries": [],
+      "attention": []
+    },
+    {
+      "slug": "what-to-cook-with-chicken-breast",
+      "title": "What to Cook With Chicken Breast: 6 Easy Dinners",
+      "date": "2026-12-15",
+      "liveDays": 0,
+      "url": "https://misocooks.org/cook/what-to-cook-with-chicken-breast/",
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": null,
+      "sessions": 1,
+      "users": 1,
+      "indexed": false,
+      "coverage": "URL is unknown to Google",
+      "topQueries": [],
+      "attention": []
+    },
+    {
+      "slug": "what-to-cook-with-eggs",
+      "title": "What to Cook With Eggs: 7 Easy Dinners for Tonight",
+      "date": "2026-12-14",
+      "liveDays": 1,
+      "url": "https://misocooks.org/cook/what-to-cook-with-eggs/",
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": null,
+      "sessions": 1,
+      "users": 1,
+      "indexed": false,
+      "coverage": "URL is unknown to Google",
+      "topQueries": [],
+      "attention": []
+    }
+  ],
+  "queueHints": [],
+  "newQueryIdeas": [],
+  "brandQueries": [],
+  "notes": []
+}

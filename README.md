@@ -1,6 +1,6 @@
 # Miso
 
-[misocooks.org](https://misocooks.org/) introduces Miso, the chef cat in Mise. Its welcome screen shares the artwork, copy, and layout of [Mise for the web](https://mise.renderwiseai.com/first). The three recipes run entirely in the browser in English, Spanish, and French. This page has no API credentials, analytics scripts, or build step.
+[misocooks.org](https://misocooks.org/) introduces Miso, the chef cat in Mise. Its welcome screen shares the artwork, copy, and layout of [Mise for the web](https://mise.renderwiseai.com/first). The three recipes run entirely in the browser in English, Spanish, and French. This page uses Google Analytics and has no API credentials or build step.
 
 ## App links
 

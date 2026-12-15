@@ -1,0 +1,62 @@
+# Pulls Search Console and GA4 numbers into content/signals.json once a day,
+# before the 6 AM Eastern post task, which clones main and reads the file.
+# Actions cron is UTC only: 09:30 UTC is 04:30 EST and 05:30 EDT.
+name: Signals
+
+on:
+  schedule:
+    - cron: "30 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: signals
+  cancel-in-progress: false
+
+jobs:
+  signals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check that the secret is set
+        env:
+          KEY_SET: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY != '' }}
+        run: |
+          if [ "$KEY_SET" != "true" ]; then
+            echo "::error::Repository secret GOOGLE_SERVICE_ACCOUNT_KEY is not set"
+            exit 1
+          fi
+
+      - name: Pull Search Console and GA4 signals
+        env:
+          GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
+        run: node signals.mjs
+
+      - name: Commit the file
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/signals.json
+          if git diff --cached --quiet; then
+            echo "content/signals.json unchanged, nothing to commit"
+            exit 0
+          fi
+          git commit -m "Signals: $(date -u +%Y-%m-%d)"
+          git pull --rebase origin main
+          git push origin main
+
+      - name: Fail if a source errored
+        run: |
+          node -e '
+            const s = JSON.parse(require("fs").readFileSync("content/signals.json", "utf8"));
+            const notes = s.notes || [];
+            if (notes.length) { console.error("signals had errors:\n" + notes.join("\n")); process.exit(1); }
+            console.log("all sources read");
+          '

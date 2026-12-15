@@ -26,11 +26,13 @@ the intro or tips at most; the CTA block does the selling.
 
 ## Step by step
 
-1. Run `node signals.mjs`. With Google credentials in the environment
-   (see "Signals from Search Console and Analytics" below) it writes
-   `content/signals.json` with the last 28 days of search and traffic
-   numbers; without them it prints `skipped` and you carry on. If it
-   fails, carry on and mention the error in your report.
+1. Read `content/signals.json` if it exists. The GitHub Actions
+   workflow in `.github/workflows/signals.yml` writes it every day at
+   09:30 UTC with the last 28 days of search and traffic numbers (see
+   "Signals from Search Console and Analytics" below). Use it only when
+   its `generatedAt` is today or yesterday in UTC; otherwise, or when
+   the file is missing, say "signals stale" or "signals missing" in
+   your report and carry on without it. Do not run `signals.mjs`.
 2. Read `content/queue.json`. Take the first item whose `status` is
    `todo`, unless `signals.json` has a `queueHints` entry with 20 or
    more impressions: then take the `todo` item with the most
@@ -112,14 +114,16 @@ Skip anything about word games, cooking oil, products or brands.
 
 ## Signals from Search Console and Analytics
 
-`node signals.mjs` reads Search Console (sc-domain:misocooks.org) and
-GA4 (property 569845718) through a Google service account and writes
-`content/signals.json`, which git ignores. It needs one of these in the
-environment: `GOOGLE_SERVICE_ACCOUNT_KEY` (the key file's JSON as one
-string; the normal choice for the cloud task),
-`GOOGLE_APPLICATION_CREDENTIALS` (a path to the key file) or
-`GOOGLE_ACCESS_TOKEN`. The key lives only in the cloud environment's
-secrets, never in the repo or a commit.
+`signals.mjs` reads Search Console (sc-domain:misocooks.org) and GA4
+(property 569845718) as the `miso-analytics-reader` Google service
+account and writes `content/signals.json`. The GitHub Actions workflow
+`.github/workflows/signals.yml` runs it every day at 09:30 UTC, before
+this task, and commits the file. The key is the repository's Actions
+secret `GOOGLE_SERVICE_ACCOUNT_KEY` and exists nowhere else: this task
+has no Google credentials and only reads the committed file. For a run
+on a laptop the script also accepts `GOOGLE_APPLICATION_CREDENTIALS` (a
+path to a key file) or `GOOGLE_ACCESS_TOKEN`; with no credentials it
+prints `skipped` and exits 0.
 
 What the file holds and how to use it:
 
@@ -139,7 +143,7 @@ What the file holds and how to use it:
 
 End your run report with one line from the file: Search Console clicks
 and impressions, GA4 sessions, the indexed count, and the `attention`
-items. If signals were skipped or failed, say that instead.
+items. If the file is missing or stale, say that instead.
 
 ## Never
 
@@ -150,5 +154,6 @@ items. If signals were skipped or failed, say that instead.
 - Never publish more than one post per run.
 - Never invent statistics, studies or quotes.
 - Never leave the working tree with a half-written post.
-- Never commit `content/signals.json` or a Google key.
+- Never commit a Google key. Never edit or regenerate
+  `content/signals.json`; the workflow owns it.
 - Never rewrite a published post because of signals; report instead.

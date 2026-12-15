@@ -1,4 +1,2 @@
-# Pulled analytics for the daily run; never published with the site
-content/signals.json
 node_modules/
 .DS_Store

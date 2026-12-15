@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // signals.mjs: pull the last few weeks of Search Console and Google Analytics
 // numbers for misocooks.org, match them to the /cook/ posts and the keyword
-// queue, and write content/signals.json (ignored by git) plus a short summary.
+// queue, and write content/signals.json (committed daily by the Signals workflow) plus a short summary.
 //
 //   node signals.mjs            last 28 days (Search Console ends 2 days ago: its data lags)
 //   node signals.mjs --days 7   a shorter window
@@ -11,7 +11,7 @@
 //   GOOGLE_SERVICE_ACCOUNT_KEY      the JSON of a service-account key, as one string
 //   GOOGLE_APPLICATION_CREDENTIALS  path to a service-account key file
 // The service account must be a user of the Search Console property and have
-// Viewer access to the GA4 property. Never commit a key or content/signals.json.
+// Viewer access to the GA4 property. Never commit a key.
 
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { createSign } from "node:crypto";

@@ -61,7 +61,7 @@ the intro or tips at most; the CTA block does the selling.
 
    Rules the build enforces: the title must contain the keyword
    (case-insensitive); 4 to 8 ideas; 2 to 6 FAQ entries; at least 500
-   words, with 800 to 1400 as the target.
+   words, with 900 to 1700 as the target (ingredient lines count).
 
    Rules the build cannot check, so you must: every recipe has to be
    cookable as written (amounts add up, steps match the ingredients,

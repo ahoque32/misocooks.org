@@ -62,7 +62,7 @@ function validate(post, file) {
   }
   const total = words([...(post.intro || []), ...(post.ideas || []).flatMap(i => [i.summary, ...(i.ingredients || []), ...(i.steps || [])]), ...(post.tips || []), ...(post.faq || []).flatMap(f => [f.q, f.a])].join(" "));
   need(total >= 500, `post has ${total} words; at least 500 are required`);
-  warn(total >= 800, `post has ${total} words; 800-1400 is the target`);
+  warn(total >= 900, `post has ${total} words; 900-1700 is the target`);
   warn(total <= 1800, `post has ${total} words; over 1800 reads as padding`);
   return { errors, warnings, total };
 }
@@ -78,7 +78,7 @@ for (const file of files) {
   const { errors, warnings, total } = validate(post, file);
   warnings.forEach(w => console.warn(`${file}: warning: ${w}`));
   errors.forEach(e => console.error(`${file}: error: ${e}`));
-  if (errors.length) failed = true; else { post.wordCount = total; posts.push(post); }
+  if (errors.length) failed = true; else { post.wordCount = total; posts.push(post); console.log(`${file}: ${total} words`); }
 }
 if (failed) { console.error("Fix the errors above."); process.exit(1); }
 posts.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.slug.localeCompare(b.slug)));

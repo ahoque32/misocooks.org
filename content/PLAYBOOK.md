@@ -39,7 +39,7 @@ the intro or tips at most; the CTA block does the selling.
      "slug": "what-to-cook-with-ground-beef",
      "keyword": "what to cook with ground beef",
      "keywords": ["what can i make with ground beef"],
-     "title": "What to Cook With Ground Beef: 7 Easy Dinners",
+     "title": "What to Cook With Ground Beef: 7 Easy Dinners (25 to 65 chars)",
      "description": "70 to 160 characters, contains the keyword, reads like a search snippet.",
      "date": "YYYY-MM-DD (today, UTC)",
      "intro": ["1 to 3 paragraphs, 40 to 700 chars each. Use the keyword in the first one."],
@@ -60,8 +60,9 @@ the intro or tips at most; the CTA block does the selling.
    ```
 
    Rules the build enforces: the title must contain the keyword
-   (case-insensitive); 4 to 8 ideas; 2 to 6 FAQ entries; at least 500
-   words, with 900 to 1700 as the target (ingredient lines count).
+   (case-insensitive) and run 25 to 65 characters so it fits a search
+   result; 4 to 8 ideas; 2 to 6 FAQ entries; at least 500 words, with
+   900 to 1700 as the target (ingredient lines count).
 
    Rules the build cannot check, so you must: every recipe has to be
    cookable as written (amounts add up, steps match the ingredients,
@@ -71,15 +72,17 @@ the intro or tips at most; the CTA block does the selling.
 4. Run `node build-cook.mjs --check`. Fix every error. Treat warnings
    as things to fix unless there is a reason not to.
 5. Run `node build-cook.mjs`. It writes `cook/<slug>/index.html`,
-   rebuilds `cook/index.html`, `sitemap.xml` and the ideas list in
-   `llms.txt`.
+   rebuilds `cook/index.html`, `sitemap.xml`, the ideas list in
+   `llms.txt` and the "Tonight's ideas" list on the homepage
+   (`index.html`, between the `ideas:start` and `ideas:end` markers).
 6. Open `cook/<slug>/index.html` and read it once as a visitor would.
    Check the title, that each idea has ingredients and steps, and that
    the related links point at pages that exist.
 7. In `content/queue.json`, set the item's `status` to `done` and add
    `slug` and `date`.
 8. Commit only your files: the new post JSON, `content/queue.json`, the
-   generated `cook/` pages, `sitemap.xml` and `llms.txt`. Message:
+   generated `cook/` pages, `sitemap.xml`, `llms.txt` and the
+   `index.html` the build rewrote. Message:
    `Publish: <post title>`. Push to `main`. If the push is rejected
    because main moved, run `git pull --rebase origin main` and push
    again. If it still fails, push the commit to a branch named
@@ -99,9 +102,10 @@ Skip anything about word games, cooking oil, products or brands.
 
 ## Never
 
-- Never edit `index.html`, `style.css`, `landing.js`, `preview.js`,
-  `build-cook.mjs` or another post. If the build script is broken, stop
-  and report instead of patching it.
+- Never hand-edit `index.html`, `style.css`, `landing.js`,
+  `preview.js`, `build-cook.mjs` or another post. The only change to
+  `index.html` is the ideas list the build writes for you. If the build
+  script is broken, stop and report instead of patching it.
 - Never publish more than one post per run.
 - Never invent statistics, studies or quotes.
 - Never leave the working tree with a half-written post.

@@ -67,7 +67,14 @@ const translations = {
     "skip": "Ir a las recetas",
     "first": "Inicio de Mise",
     "faqLink": "Preguntas",
-    "dinners": "Recetas"
+    "dinners": "Recetas",
+    "howTitle": "cómo funciona Miso",
+    "how1": "Miso es el gato chef con IA de Mise, y la idea es sencilla: cocina con lo que tienes. Dile a Miso qué ingredientes hay en tu nevera, para cuántas personas cocinas y qué sartenes tienes, y Miso escribe una receta a partir de tus ingredientes, con cantidades reales y tiempos honestos. Elige una de sus ideas o dile qué plato tienes en mente.",
+    "how2": "Cuando estés a punto, Miso cocina contigo paso a paso. Cada paso te dice qué hacer, un temporizador corre mientras algo se cocina a fuego lento o se hornea, y puedes preguntar sobre el paso en el que estás, por ejemplo a qué temperatura debe estar la sartén, sin salir de la receta.",
+    "how3": "Mise es gratis para empezar en la web, iOS y Android, y Mise Plus añade guías ilustradas para cada paso. No necesitas una cuenta para probar las tres recetas de esta página. Cuando quieras una cena pensada para tu propia cocina, abre Mise y dile a Miso qué tienes.",
+    "ideasTitle": "ideas para esta noche",
+    "ideasIntro": "Qué cocinar con los ingredientes que ya tienes, con recetas completas de Miso (en inglés).",
+    "allIdeas": "Todas las ideas de cocina"
   },
   "fr": {
     "language": "Langue du site",
@@ -136,7 +143,14 @@ const translations = {
     "skip": "Aller aux recettes",
     "first": "Accueil de Mise",
     "faqLink": "FAQ",
-    "dinners": "Recettes"
+    "dinners": "Recettes",
+    "howTitle": "comment fonctionne Miso",
+    "how1": "Miso est le chat chef à l’IA de Mise, et l’idée est simple : cuisine avec ce que tu as. Dis à Miso quels ingrédients sont dans ton frigo, pour combien de personnes tu cuisines et quelles poêles tu possèdes, et Miso écrit une recette à partir de tes ingrédients, avec de vraies quantités et des temps honnêtes. Choisis une de ses idées ou nomme le plat que tu as en tête.",
+    "how2": "Quand tu es prêt, Miso cuisine avec toi pas à pas. Chaque étape dit quoi faire, un minuteur tourne pendant que quelque chose mijote ou cuit au four, et tu peux poser une question sur l’étape en cours, par exemple à quelle température doit être la poêle, sans quitter la recette.",
+    "how3": "Mise est gratuit pour commencer sur le web, iOS et Android, et Mise Plus ajoute des guides illustrés pour chaque étape. Pas besoin de compte pour essayer les trois recettes de cette page. Quand tu veux un dîner pensé pour ta propre cuisine, ouvre Mise et dis à Miso ce que tu as.",
+    "ideasTitle": "idées pour ce soir",
+    "ideasIntro": "Quoi cuisiner avec les ingrédients que tu as déjà, avec les recettes complètes de Miso (en anglais).",
+    "allIdeas": "Toutes les idées de cuisine"
   }
 };
 
@@ -194,4 +208,14 @@ function scrollCuisines(direction) {
 document.querySelectorAll('.mise-rail button').forEach((button, i) => {
   button.hidden = false;
   button.addEventListener('click', () => scrollCuisines(i === 0 ? -1 : 1));
+});
+
+// Report clicks into Mise and the app stores to GA4 so search visits can be tied to app starts.
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href]');
+  if (!link || typeof gtag !== 'function') return;
+  const page_path = location.pathname;
+  if (link.hostname === 'mise.renderwiseai.com') gtag('event', 'start_mise', {link_url: link.href, page_path});
+  else if (link.hostname === 'apps.apple.com') gtag('event', 'store_click', {store: 'app_store', page_path});
+  else if (link.hostname === 'play.google.com') gtag('event', 'store_click', {store: 'google_play', page_path});
 });

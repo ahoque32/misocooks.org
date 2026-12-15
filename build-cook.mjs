@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Renders the cooking-idea pages under /cook/ from content/posts/*.json,
-// then rewrites cook/index.html, sitemap.xml and the ideas list in llms.txt.
+// then rewrites cook/index.html, sitemap.xml, the ideas list in llms.txt and
+// the Tonight's ideas list in index.html.
 //   node build-cook.mjs          build everything
 //   node build-cook.mjs --check  validate the post files and stop
 // No dependencies. See content/PLAYBOOK.md for the post format.
@@ -10,8 +11,15 @@ import { fileURLToPath } from "node:url";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const SITE = "https://misocooks.org";
-const APP = "https://mise.renderwiseai.com/first?start=1";
 const IMAGE = `${SITE}/assets/share.jpg`;
+// Every link into the web app and the stores carries UTM parameters so GA4 can tell these pages apart.
+const utm = campaign => `utm_source=misocooks&amp;utm_medium=cook&amp;utm_campaign=${campaign}`;
+const links = campaign => ({
+  app: `https://mise.renderwiseai.com/first?start=1&amp;${utm(campaign)}`,
+  plus: `https://mise.renderwiseai.com/plus?${utm(campaign)}`,
+  ios: `https://apps.apple.com/app/id6843461683?${utm(campaign)}`,
+  android: `https://play.google.com/store/apps/details?id=com.renderwise.mise&amp;${utm(campaign)}`,
+});
 const postsDir = join(root, "content", "posts");
 const checkOnly = process.argv.includes("--check");
 
@@ -30,7 +38,7 @@ function validate(post, file) {
   need(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(post.slug || ""), "slug must be lowercase words joined by hyphens");
   need(file === `${post.slug}.json`, `file name must be ${post.slug}.json`);
   need(str(post.keyword, 5, 80), "keyword is required (5-80 chars)");
-  need(str(post.title, 25, 75), "title must be 25-75 chars");
+  need(str(post.title, 25, 65), "title must be 25-65 chars");
   need(str(post.description, 70, 160), "description must be 70-160 chars");
   need(/^\d{4}-\d{2}-\d{2}$/.test(post.date || ""), "date must be YYYY-MM-DD");
   need(Array.isArray(post.intro) && post.intro.length >= 1 && post.intro.length <= 4, "intro must hold 1-4 paragraphs");
@@ -89,11 +97,13 @@ if (checkOnly) process.exit(0);
 // ---------- shared markup ----------
 const ga = `  <script async src="https://www.googletagmanager.com/gtag/js?id=G-J2WYK3QXDJ"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-J2WYK3QXDJ');</script>`;
+// Reports clicks into Mise and the app stores as GA4 events, as landing.js does on the homepage.
+const track = `<script>document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||typeof gtag!=='function')return;const page_path=location.pathname;if(a.hostname==='mise.renderwiseai.com')gtag('event','start_mise',{link_url:a.href,page_path});else if(a.hostname==='apps.apple.com')gtag('event','store_click',{store:'app_store',page_path});else if(a.hostname==='play.google.com')gtag('event','store_click',{store:'google_play',page_path})});</script>`;
 const icons = `<svg width="0" height="0" hidden xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.5 2"/></symbol>
     <symbol id="serves" viewBox="0 0 24 24"><path d="M4 15a8 8 0 0 1 16 0M2 16h20M5 20h14M12 7V4m-1.5 0h3"/></symbol>
   </svg>`;
-const header = `<header>
+const header = l => `<header>
     <div class="mise-width">
       <a href="/" class="brand-link" aria-label="Mise home"><span class="mise-wordmark" aria-hidden="true">
       <svg viewBox="0 0 58 58" aria-hidden="true">
@@ -106,21 +116,21 @@ const header = `<header>
       </svg>
       mise<span>.</span>
     </span></a>
-      <a class="mise-cta compact" href="${APP}">Get started</a>
+      <a class="mise-cta compact" href="${l.app}">Get started</a>
     </div>
   </header>`;
-const footer = `<footer>
+const footer = l => `<footer>
     <div class="mise-width mise-links">
-      <div><h3>Mise</h3><a href="${APP}">Get started</a><a href="/#recipes">Recipes</a><a href="/cook/">Cooking ideas</a><a href="https://mise.renderwiseai.com/plus">Mise Plus</a></div>
-      <div><h3>Get the app</h3><a href="https://apps.apple.com/app/id6843461683">iOS</a><a href="https://play.google.com/store/apps/details?id=com.renderwise.mise">Android</a></div>
+      <div><h3>Mise</h3><a href="${l.app}">Get started</a><a href="/#recipes">Recipes</a><a href="/cook/">Cooking ideas</a><a href="${l.plus}">Mise Plus</a></div>
+      <div><h3>Get the app</h3><a href="${l.ios}">iOS</a><a href="${l.android}">Android</a></div>
       <div><h3>Help &amp; support</h3><a href="/#faq">FAQ</a><a href="https://renderwiseai.com/mise/support">Support</a><a href="https://renderwiseai.com/mise/privacy">Privacy</a><a href="https://renderwiseai.com/mise/terms">Terms</a></div>
     </div>
     <div class="mise-width copyright">© ${new Date().getUTCFullYear()} Digital Dojo LLC</div>
   </footer>`;
-const cta = `<section class="cook-cta">
+const cta = l => `<section class="cook-cta">
       <h2>Cook it with Miso</h2>
       <p>Tell Miso what’s in your fridge and get a recipe built for you, one step at a time. Free to start, in your browser.</p>
-      <a class="mise-cta" href="${APP}">Get started</a>
+      <a class="mise-cta" href="${l.app}">Get started</a>
     </section>`;
 const head = ({ title, description, url, type, jsonld }) => `<!doctype html>
 <html lang="en">
@@ -142,18 +152,20 @@ const head = ({ title, description, url, type, jsonld }) => `<!doctype html>
   <link rel="icon" href="/assets/miso.png">
   <link rel="apple-touch-icon" href="/assets/miso.png">
   <link rel="preload" href="/assets/nunito.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.min.css?v=3">
+  <link rel="stylesheet" href="/style.min.css?v=4">
   <link rel="stylesheet" href="/cook.min.css?v=1">
   <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 ${ga}
 </head>`;
-const org = { "@type": "Organization", name: "Digital Dojo LLC", logo: `${SITE}/assets/miso.png` };
+const org = { "@type": "Organization", "@id": `${SITE}/#organization`, name: "Mise", legalName: "Digital Dojo LLC", url: `${SITE}/`, logo: `${SITE}/assets/miso.png`,
+  sameAs: ["https://apps.apple.com/us/app/id6843461683", "https://play.google.com/store/apps/details?id=com.renderwise.mise", "https://renderwiseai.com"] };
 const crumbs = items => ({ "@type": "BreadcrumbList", itemListElement: items.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) });
 const ideaId = (idea, i) => `idea-${i + 1}-` + idea.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
 // ---------- post pages ----------
 for (const post of posts) {
   const url = `${SITE}/cook/${post.slug}/`;
+  const l = links(post.slug);
   const related = (post.related || []).map(s => bySlug.get(s)).filter(Boolean).filter(p => p.slug !== post.slug);
   const fallback = posts.filter(p => p.slug !== post.slug && !related.includes(p)).slice(0, 3 - related.length);
   const more = [...related, ...fallback];
@@ -172,7 +184,7 @@ for (const post of posts) {
   const html = `${head({ title: post.title, description: post.description, url, type: "article", jsonld })}
 <body class="mise-landing cook">
   ${icons}
-  ${header}
+  ${header(l)}
   <main class="mise-width cook-article">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Miso</a> › <a href="/cook/">Cooking ideas</a></nav>
     <h1>${esc(post.title)}</h1>
@@ -191,12 +203,13 @@ ${post.ideas.map((idea, i) => `    <section class="idea" id="${ideaId(idea, i)}"
       <h3>Steps</h3>
       <ol>${idea.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
     </section>`).join("\n")}
-${post.tips?.length ? `    <section class="tips"><h2>Miso’s tips</h2><ul>${post.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>\n` : ""}    ${cta}
+${post.tips?.length ? `    <section class="tips"><h2>Miso’s tips</h2><ul>${post.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>\n` : ""}    ${cta(l)}
     <section class="faq"><h2>Questions</h2>
 ${post.faq.map(f => `      <details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("\n")}
     </section>
 ${more.length ? `    <section class="related"><h2>More ideas</h2><ul>${more.map(p => `<li><a href="/cook/${p.slug}/">${esc(p.title)}</a></li>`).join("")}<li><a href="/cook/">All cooking ideas</a></li></ul></section>\n` : ""}  </main>
-  ${footer}
+  ${footer(l)}
+  ${track}
 </body>
 </html>
 `;
@@ -207,6 +220,7 @@ ${more.length ? `    <section class="related"><h2>More ideas</h2><ul>${more.map(
 // ---------- index page ----------
 {
   const url = `${SITE}/cook/`;
+  const l = links("cook-index");
   const title = "What to cook with the ingredients you have";
   const description = "Ideas for what to cook with what is already in your fridge and pantry: eggs, ground beef, chicken, leftovers and more, each with a quick recipe from Miso.";
   const jsonld = { "@context": "https://schema.org", "@graph": [
@@ -216,7 +230,7 @@ ${more.length ? `    <section class="related"><h2>More ideas</h2><ul>${more.map(
   ] };
   const html = `${head({ title, description, url, type: "website", jsonld })}
 <body class="mise-landing cook">
-  ${header}
+  ${header(l)}
   <main class="mise-width cook-article">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Miso</a> › Cooking ideas</nav>
     <h1>${esc(title)}</h1>
@@ -225,9 +239,10 @@ ${more.length ? `    <section class="related"><h2>More ideas</h2><ul>${more.map(
     <ul class="post-list">
 ${posts.map(p => `      <li><h2><a href="/cook/${p.slug}/">${esc(p.title)}</a></h2><p>${esc(p.description)}</p><time datetime="${p.date}">${prettyDate(p.date)}</time></li>`).join("\n")}
     </ul>
-    ${cta}
+    ${cta(l)}
   </main>
-  ${footer}
+  ${footer(l)}
+  ${track}
 </body>
 </html>
 `;
@@ -256,4 +271,15 @@ ${posts.map(p => `      <li><h2><a href="/cook/${p.slug}/">${esc(p.title)}</a></
   const section = `${start}\n## Cooking ideas\n\n- [What to cook with the ingredients you have](${SITE}/cook/): every idea page\n${posts.map(p => `- [${p.title}](${SITE}/cook/${p.slug}/): ${p.description}`).join("\n")}\n${end}`;
   writeFileSync(path, text.slice(0, a) + section + text.slice(b + end.length));
 }
-console.log(`Built cook/index.html, ${posts.length} post page(s), sitemap.xml and llms.txt.`);
+// ---------- Tonight's ideas on the homepage ----------
+{
+  const path = join(root, "index.html");
+  const start = "<!-- ideas:start -->", end = "<!-- ideas:end -->";
+  const text = readFileSync(path, "utf8");
+  const a = text.indexOf(start), b = text.indexOf(end);
+  if (a === -1 || b === -1 || b < a) throw new Error("index.html needs the ideas:start and ideas:end markers");
+  const range = ideas => { const m = ideas.map(i => i.minutes), lo = Math.min(...m), hi = Math.max(...m); return lo === hi ? `${lo} min` : `${lo} to ${hi} min`; };
+  const items = posts.slice(0, 5).map(p => `          <li><a href="/cook/${p.slug}/">${esc(p.title)}</a><span>${p.ideas.length} ideas · ${range(p.ideas)}</span></li>`);
+  writeFileSync(path, text.slice(0, a) + `${start}\n${items.join("\n")}\n          ${end}` + text.slice(b + end.length));
+}
+console.log(`Built cook/index.html, ${posts.length} post page(s), sitemap.xml, llms.txt and the ideas list in index.html.`);

@@ -262,3 +262,19 @@ html:has(dialog[open]) { overflow: hidden }
   .mise-landing .mise-cta.compact { padding-inline: 8px; font-size: 12px }
   .instructions .mise-cta { font-size: 16px; background: #337f14 }
 }
+
+/* How Miso works and Tonight's ideas, between the recipe preview and the features. */
+.mise-more { display: grid; grid-template-columns: 52% 42%; justify-content: space-between; align-items: start; padding: 10px 0 70px }
+.mise-more h2 { font-size: clamp(30px, 3.4vw, 38px) }
+.mise-how p { margin-top: 18px }
+.idea-list { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 12px }
+.idea-list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; border: 2px solid var(--line); border-radius: 14px; padding: 14px 18px; line-height: 1.35 }
+.idea-list a { font-weight: 800; color: #2d2d2d }
+.idea-list span { font-size: 14px; color: var(--gray); white-space: nowrap }
+.mise-ideas > a { display: inline-block; margin-top: 18px; font-weight: 800; color: #0079b0; text-decoration: underline; text-underline-offset: 3px }
+@media (hover:hover) { .idea-list a:hover { text-decoration: underline } }
+@media (max-width: 760px) {
+  .mise-more { display: block; max-width: 500px; padding-bottom: 40px }
+  .mise-more h2 { text-align: center }
+  .mise-ideas { margin-top: 48px }
+}

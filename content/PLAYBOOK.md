@@ -1,0 +1,107 @@
+# Daily post playbook for misocooks.org
+
+This is the procedure for publishing one cooking-idea page a day under
+`/cook/`. A cloud scheduled task follows it every morning. A person can
+follow it by hand too.
+
+## What a post is
+
+A post answers one search like "what to cook with ground beef" with a
+short intro and 5 to 7 dinner ideas. Every idea is a real mini recipe:
+a name, a one-paragraph summary, minutes, servings, a full ingredient
+list and numbered steps a home cook can follow. Posts end with Miso's
+tips, a call to action for Mise, a short FAQ and links to related posts.
+
+Posts are JSON files in `content/posts/<slug>.json`. `build-cook.mjs`
+turns them into HTML, so never hand-edit anything under `cook/`.
+
+## Voice
+
+Miso is the chef cat in Mise: warm, direct, practical, a little playful,
+never cutesy. Write like a good friend who cooks. Short sentences.
+Specific amounts, times and temperatures. No filler phrases ("in
+today's fast-paced world"), no exclamation marks in body text, no
+claims about health benefits or nutrition numbers. Mention Mise once in
+the intro or tips at most; the CTA block does the selling.
+
+## Step by step
+
+1. Read `content/queue.json`. Take the first item whose `status` is
+   `todo`. Its `keyword` is the primary keyword; `also` holds secondary
+   phrasings to use naturally once or twice each.
+2. Check `content/posts/` so you do not duplicate an existing topic.
+3. Write `content/posts/<slug>.json`, where `slug` is the keyword with
+   hyphens (for "what to cook with ground beef" use
+   `what-to-cook-with-ground-beef`). Fields:
+
+   ```json
+   {
+     "slug": "what-to-cook-with-ground-beef",
+     "keyword": "what to cook with ground beef",
+     "keywords": ["what can i make with ground beef"],
+     "title": "What to Cook With Ground Beef: 7 Easy Dinners",
+     "description": "70 to 160 characters, contains the keyword, reads like a search snippet.",
+     "date": "YYYY-MM-DD (today, UTC)",
+     "intro": ["1 to 3 paragraphs, 40 to 700 chars each. Use the keyword in the first one."],
+     "ideas": [
+       {
+         "name": "Dish name",
+         "summary": "40 to 500 chars on why it works and what makes it good.",
+         "minutes": 20,
+         "serves": 2,
+         "ingredients": ["3 to 14 lines with amounts"],
+         "steps": ["2 to 8 steps, 20 to 450 chars each, in cooking order"]
+       }
+     ],
+     "tips": ["0 to 8 practical tips, 20 to 400 chars each"],
+     "faq": [{ "q": "A question people search", "a": "40 to 700 chars" }],
+     "related": ["slugs of 2 or 3 existing posts"]
+   }
+   ```
+
+   Rules the build enforces: the title must contain the keyword
+   (case-insensitive); 4 to 8 ideas; 2 to 6 FAQ entries; at least 500
+   words, with 800 to 1400 as the target.
+
+   Rules the build cannot check, so you must: every recipe has to be
+   cookable as written (amounts add up, steps match the ingredients,
+   times are honest). Vary the ideas (different cuisines, methods and
+   effort levels). Make the FAQ answer real questions, not restate the
+   intro. Pick `related` from posts that actually exist.
+4. Run `node build-cook.mjs --check`. Fix every error. Treat warnings
+   as things to fix unless there is a reason not to.
+5. Run `node build-cook.mjs`. It writes `cook/<slug>/index.html`,
+   rebuilds `cook/index.html`, `sitemap.xml` and the ideas list in
+   `llms.txt`.
+6. Open `cook/<slug>/index.html` and read it once as a visitor would.
+   Check the title, that each idea has ingredients and steps, and that
+   the related links point at pages that exist.
+7. In `content/queue.json`, set the item's `status` to `done` and add
+   `slug` and `date`.
+8. Commit only your files: the new post JSON, `content/queue.json`, the
+   generated `cook/` pages, `sitemap.xml` and `llms.txt`. Message:
+   `Publish: <post title>`. Push to `main`. If the push is rejected
+   because main moved, run `git pull --rebase origin main` and push
+   again. If it still fails, push the commit to a branch named
+   `cook/<slug>` instead and say so in your final report.
+
+## Keeping the queue full
+
+When fewer than 7 items are `todo`, add 10 more before you finish.
+Prefer searches of the form "what to cook with <ingredient>", "what
+can i make with <ingredient>" and "easy <x> recipes with few
+ingredients". If a Semrush tool is available, use its
+`phrase_fullsearch` report (database `us`, sorted by volume, columns
+keyword, volume, keyword_difficulty) and record the numbers. If it is
+not, add the keywords with `"volume": null, "kd": null` and a
+`"source": "unverified"` field so nobody mistakes a guess for data.
+Skip anything about word games, cooking oil, products or brands.
+
+## Never
+
+- Never edit `index.html`, `style.css`, `landing.js`, `preview.js`,
+  `build-cook.mjs` or another post. If the build script is broken, stop
+  and report instead of patching it.
+- Never publish more than one post per run.
+- Never invent statistics, studies or quotes.
+- Never leave the working tree with a half-written post.

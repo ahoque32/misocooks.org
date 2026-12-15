@@ -17,6 +17,13 @@ Mise is free to download with optional in-app purchases. It runs on the web, iOS
 - [Privacy](https://renderwiseai.com/mise/privacy)
 - [Terms](https://renderwiseai.com/mise/terms)
 
+<!-- cook:start -->
+## Cooking ideas
+
+- [What to cook with the ingredients you have](https://misocooks.org/cook/): every idea page
+- [What to Cook With Eggs: 7 Easy Dinners for Tonight](https://misocooks.org/cook/what-to-cook-with-eggs/): Wondering what to cook with eggs? Seven quick dinners, from egg fried rice to shakshuka, each with ingredients and steps. Miso’s picks for an eggs-only night.
+<!-- cook:end -->
+
 ## Optional
 
 - [Sign in to Mise](https://mise.renderwiseai.com/signin)

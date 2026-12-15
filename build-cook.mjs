@@ -1,0 +1,259 @@
+#!/usr/bin/env node
+// Renders the cooking-idea pages under /cook/ from content/posts/*.json,
+// then rewrites cook/index.html, sitemap.xml and the ideas list in llms.txt.
+//   node build-cook.mjs          build everything
+//   node build-cook.mjs --check  validate the post files and stop
+// No dependencies. See content/PLAYBOOK.md for the post format.
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = dirname(fileURLToPath(import.meta.url));
+const SITE = "https://misocooks.org";
+const APP = "https://mise.renderwiseai.com/first?start=1";
+const IMAGE = `${SITE}/assets/share.jpg`;
+const postsDir = join(root, "content", "posts");
+const checkOnly = process.argv.includes("--check");
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const words = s => String(s).trim().split(/\s+/).filter(Boolean).length;
+const prettyDate = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+const has = (text, kw) => text.toLowerCase().includes(kw.toLowerCase());
+
+// ---------- validation ----------
+function validate(post, file) {
+  const errors = [], warnings = [];
+  const need = (cond, msg) => { if (!cond) errors.push(msg); };
+  const warn = (cond, msg) => { if (!cond) warnings.push(msg); };
+  const str = (v, min, max) => typeof v === "string" && v.trim().length >= min && v.trim().length <= max;
+
+  need(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(post.slug || ""), "slug must be lowercase words joined by hyphens");
+  need(file === `${post.slug}.json`, `file name must be ${post.slug}.json`);
+  need(str(post.keyword, 5, 80), "keyword is required (5-80 chars)");
+  need(str(post.title, 25, 75), "title must be 25-75 chars");
+  need(str(post.description, 70, 160), "description must be 70-160 chars");
+  need(/^\d{4}-\d{2}-\d{2}$/.test(post.date || ""), "date must be YYYY-MM-DD");
+  need(Array.isArray(post.intro) && post.intro.length >= 1 && post.intro.length <= 4, "intro must hold 1-4 paragraphs");
+  (post.intro || []).forEach((p, i) => need(str(p, 40, 700), `intro paragraph ${i + 1} must be 40-700 chars`));
+  need(Array.isArray(post.ideas) && post.ideas.length >= 4 && post.ideas.length <= 8, "ideas must hold 4-8 items");
+  const names = new Set();
+  (post.ideas || []).forEach((idea, i) => {
+    const tag = `idea ${i + 1}`;
+    need(str(idea.name, 3, 80), `${tag}: name must be 3-80 chars`);
+    need(!names.has(idea.name), `${tag}: duplicate name`); names.add(idea.name);
+    need(str(idea.summary, 40, 500), `${tag}: summary must be 40-500 chars`);
+    need(Number.isInteger(idea.minutes) && idea.minutes >= 5 && idea.minutes <= 120, `${tag}: minutes must be an integer 5-120`);
+    need(idea.serves === undefined || (Number.isInteger(idea.serves) && idea.serves >= 1 && idea.serves <= 8), `${tag}: serves must be 1-8`);
+    need(Array.isArray(idea.ingredients) && idea.ingredients.length >= 3 && idea.ingredients.length <= 14, `${tag}: 3-14 ingredients`);
+    (idea.ingredients || []).forEach((s, j) => need(str(s, 3, 160), `${tag}: ingredient ${j + 1} must be 3-160 chars`));
+    need(Array.isArray(idea.steps) && idea.steps.length >= 2 && idea.steps.length <= 8, `${tag}: 2-8 steps`);
+    (idea.steps || []).forEach((s, j) => need(str(s, 20, 450), `${tag}: step ${j + 1} must be 20-450 chars`));
+  });
+  need(post.tips === undefined || (Array.isArray(post.tips) && post.tips.length <= 8), "tips must be a list of up to 8 strings");
+  (post.tips || []).forEach((t, i) => need(str(t, 20, 400), `tip ${i + 1} must be 20-400 chars`));
+  need(Array.isArray(post.faq) && post.faq.length >= 2 && post.faq.length <= 6, "faq must hold 2-6 questions");
+  (post.faq || []).forEach((f, i) => { need(str(f.q, 10, 160), `faq ${i + 1}: q must be 10-160 chars`); need(str(f.a, 40, 700), `faq ${i + 1}: a must be 40-700 chars`); });
+  need(post.related === undefined || (Array.isArray(post.related) && post.related.every(s => typeof s === "string")), "related must be a list of slugs");
+  need(post.keywords === undefined || (Array.isArray(post.keywords) && post.keywords.every(s => typeof s === "string")), "keywords must be a list of strings");
+
+  if (post.keyword) {
+    need(has(post.title || "", post.keyword), "title must contain the keyword");
+    warn(has(post.description || "", post.keyword) || has((post.intro || []).join(" "), post.keyword), "keyword does not appear in the description or intro");
+  }
+  const total = words([...(post.intro || []), ...(post.ideas || []).flatMap(i => [i.summary, ...(i.ingredients || []), ...(i.steps || [])]), ...(post.tips || []), ...(post.faq || []).flatMap(f => [f.q, f.a])].join(" "));
+  need(total >= 500, `post has ${total} words; at least 500 are required`);
+  warn(total >= 800, `post has ${total} words; 800-1400 is the target`);
+  warn(total <= 1800, `post has ${total} words; over 1800 reads as padding`);
+  return { errors, warnings, total };
+}
+
+// ---------- load ----------
+const files = readdirSync(postsDir).filter(f => f.endsWith(".json")).sort();
+const posts = [];
+let failed = false;
+for (const file of files) {
+  let post;
+  try { post = JSON.parse(readFileSync(join(postsDir, file), "utf8")); }
+  catch (e) { console.error(`${file}: invalid JSON (${e.message})`); failed = true; continue; }
+  const { errors, warnings, total } = validate(post, file);
+  warnings.forEach(w => console.warn(`${file}: warning: ${w}`));
+  errors.forEach(e => console.error(`${file}: error: ${e}`));
+  if (errors.length) failed = true; else { post.wordCount = total; posts.push(post); }
+}
+if (failed) { console.error("Fix the errors above."); process.exit(1); }
+posts.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.slug.localeCompare(b.slug)));
+const bySlug = new Map(posts.map(p => [p.slug, p]));
+console.log(`${posts.length} post(s) valid.`);
+if (checkOnly) process.exit(0);
+
+// ---------- shared markup ----------
+const ga = `  <script async src="https://www.googletagmanager.com/gtag/js?id=G-J2WYK3QXDJ"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-J2WYK3QXDJ');</script>`;
+const icons = `<svg width="0" height="0" hidden xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.5 2"/></symbol>
+    <symbol id="serves" viewBox="0 0 24 24"><path d="M4 15a8 8 0 0 1 16 0M2 16h20M5 20h14M12 7V4m-1.5 0h3"/></symbol>
+  </svg>`;
+const header = `<header>
+    <div class="mise-width">
+      <a href="/" class="brand-link" aria-label="Mise home"><span class="mise-wordmark" aria-hidden="true">
+      <svg viewBox="0 0 58 58" aria-hidden="true">
+        <g transform="rotate(-14 29 29)" fill="currentColor">
+          <path d="M8 34 10 14 24 24Q29 22 34 24L48 14 50 34Q56 53 29 55T8 34" />
+          <path d="M21 21V14C13 14 13 3 23 5Q29-3 35 5C45 3 45 14 37 14V21Z" />
+          <path d="m8 37-6-1m6 6-6 2m48-7 6-1m-6 6 6 2" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M19 35v2m20-2v2m-14 6q2 3 4 0 2 3 4 0" fill="none" stroke="white" stroke-width="3.7" stroke-linecap="round"/>
+        </g>
+      </svg>
+      mise<span>.</span>
+    </span></a>
+      <a class="mise-cta compact" href="${APP}">Get started</a>
+    </div>
+  </header>`;
+const footer = `<footer>
+    <div class="mise-width mise-links">
+      <div><h3>Mise</h3><a href="${APP}">Get started</a><a href="/#recipes">Recipes</a><a href="/cook/">Cooking ideas</a><a href="https://mise.renderwiseai.com/plus">Mise Plus</a></div>
+      <div><h3>Get the app</h3><a href="https://apps.apple.com/app/id6843461683">iOS</a><a href="https://play.google.com/store/apps/details?id=com.renderwise.mise">Android</a></div>
+      <div><h3>Help &amp; support</h3><a href="/#faq">FAQ</a><a href="https://renderwiseai.com/mise/support">Support</a><a href="https://renderwiseai.com/mise/privacy">Privacy</a><a href="https://renderwiseai.com/mise/terms">Terms</a></div>
+    </div>
+    <div class="mise-width copyright">© ${new Date().getUTCFullYear()} Digital Dojo LLC</div>
+  </footer>`;
+const cta = `<section class="cook-cta">
+      <h2>Cook it with Miso</h2>
+      <p>Tell Miso what’s in your fridge and get a recipe built for you, one step at a time. Free to start, in your browser.</p>
+      <a class="mise-cta" href="${APP}">Get started</a>
+    </section>`;
+const head = ({ title, description, url, type, jsonld }) => `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>${esc(title)} · Miso</title>
+  <meta name="description" content="${esc(description)}">
+  <link rel="canonical" href="${url}">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:type" content="${type}">
+  <meta property="og:url" content="${url}">
+  <meta property="og:image" content="${IMAGE}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/miso.png">
+  <link rel="apple-touch-icon" href="/assets/miso.png">
+  <link rel="preload" href="/assets/nunito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.min.css?v=3">
+  <link rel="stylesheet" href="/cook.min.css?v=1">
+  <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
+${ga}
+</head>`;
+const org = { "@type": "Organization", name: "Digital Dojo LLC", logo: `${SITE}/assets/miso.png` };
+const crumbs = items => ({ "@type": "BreadcrumbList", itemListElement: items.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) });
+const ideaId = (idea, i) => `idea-${i + 1}-` + idea.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+// ---------- post pages ----------
+for (const post of posts) {
+  const url = `${SITE}/cook/${post.slug}/`;
+  const related = (post.related || []).map(s => bySlug.get(s)).filter(Boolean).filter(p => p.slug !== post.slug);
+  const fallback = posts.filter(p => p.slug !== post.slug && !related.includes(p)).slice(0, 3 - related.length);
+  const more = [...related, ...fallback];
+  const jsonld = { "@context": "https://schema.org", "@graph": [
+    { "@type": "Article", "@id": `${url}#article`, headline: post.title, description: post.description, image: IMAGE,
+      datePublished: post.date, dateModified: post.updated || post.date, inLanguage: "en", mainEntityOfPage: url,
+      keywords: [post.keyword, ...(post.keywords || [])].join(", "),
+      author: { "@type": "Organization", name: "Mise", url: `${SITE}/` }, publisher: org },
+    crumbs([["Miso", `${SITE}/`], ["Cooking ideas", `${SITE}/cook/`], [post.title, url]]),
+    { "@type": "ItemList", name: post.title, itemListElement: post.ideas.map((idea, i) => ({ "@type": "ListItem", position: i + 1, item: {
+      "@type": "Recipe", name: idea.name, url: `${url}#${ideaId(idea, i)}`, description: idea.summary, image: IMAGE, author: { "@type": "Organization", name: "Mise", url: `${SITE}/` },
+      datePublished: post.date, totalTime: `PT${idea.minutes}M`, recipeYield: `${idea.serves || 2} servings`, recipeCategory: "Dinner",
+      recipeIngredient: idea.ingredients, recipeInstructions: idea.steps.map(text => ({ "@type": "HowToStep", text })) } })) },
+    { "@type": "FAQPage", mainEntity: post.faq.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+  ] };
+  const html = `${head({ title: post.title, description: post.description, url, type: "article", jsonld })}
+<body class="mise-landing cook">
+  ${icons}
+  ${header}
+  <main class="mise-width cook-article">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Miso</a> › <a href="/cook/">Cooking ideas</a></nav>
+    <h1>${esc(post.title)}</h1>
+    <p class="byline">By Miso, the chef cat in Mise · <time datetime="${post.date}">${prettyDate(post.date)}</time> · ${post.ideas.length} ideas</p>
+${post.intro.map(p => `    <p>${esc(p)}</p>`).join("\n")}
+    <nav class="picks" aria-label="Ideas on this page">
+      <h2>On this page</h2>
+      <ol>${post.ideas.map((idea, i) => `<li><a href="#${ideaId(idea, i)}">${esc(idea.name)}</a> · ${idea.minutes} min</li>`).join("")}</ol>
+    </nav>
+${post.ideas.map((idea, i) => `    <section class="idea" id="${ideaId(idea, i)}">
+      <h2>${i + 1}. ${esc(idea.name)}</h2>
+      <p class="stats"><span><svg class="icon" aria-hidden="true"><use href="#clock"/></svg> ${idea.minutes} min</span><span><svg class="icon" aria-hidden="true"><use href="#serves"/></svg> ${idea.serves || 2} servings</span></p>
+      <p>${esc(idea.summary)}</p>
+      <h3>Ingredients</h3>
+      <ul>${idea.ingredients.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
+      <h3>Steps</h3>
+      <ol>${idea.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
+    </section>`).join("\n")}
+${post.tips?.length ? `    <section class="tips"><h2>Miso’s tips</h2><ul>${post.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>\n` : ""}    ${cta}
+    <section class="faq"><h2>Questions</h2>
+${post.faq.map(f => `      <details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("\n")}
+    </section>
+${more.length ? `    <section class="related"><h2>More ideas</h2><ul>${more.map(p => `<li><a href="/cook/${p.slug}/">${esc(p.title)}</a></li>`).join("")}<li><a href="/cook/">All cooking ideas</a></li></ul></section>\n` : ""}  </main>
+  ${footer}
+</body>
+</html>
+`;
+  mkdirSync(join(root, "cook", post.slug), { recursive: true });
+  writeFileSync(join(root, "cook", post.slug, "index.html"), html);
+}
+
+// ---------- index page ----------
+{
+  const url = `${SITE}/cook/`;
+  const title = "What to cook with the ingredients you have";
+  const description = "Ideas for what to cook with what is already in your fridge and pantry: eggs, ground beef, chicken, leftovers and more, each with a quick recipe from Miso.";
+  const jsonld = { "@context": "https://schema.org", "@graph": [
+    { "@type": "CollectionPage", "@id": url, url, name: title, description, inLanguage: "en", isPartOf: { "@type": "WebSite", url: `${SITE}/`, name: "Miso" } },
+    crumbs([["Miso", `${SITE}/`], ["Cooking ideas", url]]),
+    { "@type": "ItemList", itemListElement: posts.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/cook/${p.slug}/`, name: p.title })) },
+  ] };
+  const html = `${head({ title, description, url, type: "website", jsonld })}
+<body class="mise-landing cook">
+  ${header}
+  <main class="mise-width cook-article">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Miso</a> › Cooking ideas</nav>
+    <h1>${esc(title)}</h1>
+    <p>Not sure what to cook with the ingredients you have? Start with whatever is in the fridge. Each page below takes one ingredient or one situation, like a pack of ground beef or an empty-looking pantry, and gives you a handful of dinners with real ingredient lists and steps.</p>
+    <p>When you want a recipe built around exactly what you have, tell Miso, the chef cat in Mise. Miso turns your ingredients into a personal recipe and cooks along with you one step at a time.</p>
+    <ul class="post-list">
+${posts.map(p => `      <li><h2><a href="/cook/${p.slug}/">${esc(p.title)}</a></h2><p>${esc(p.description)}</p><time datetime="${p.date}">${prettyDate(p.date)}</time></li>`).join("\n")}
+    </ul>
+    ${cta}
+  </main>
+  ${footer}
+</body>
+</html>
+`;
+  mkdirSync(join(root, "cook"), { recursive: true });
+  writeFileSync(join(root, "cook", "index.html"), html);
+}
+
+// ---------- sitemap ----------
+{
+  const latest = posts[0]?.date;
+  const rows = [
+    `  <url><loc>${SITE}/</loc></url>`,
+    `  <url><loc>${SITE}/cook/</loc>${latest ? `<lastmod>${latest}</lastmod>` : ""}</url>`,
+    ...posts.map(p => `  <url><loc>${SITE}/cook/${p.slug}/</loc><lastmod>${p.updated || p.date}</lastmod></url>`),
+  ];
+  writeFileSync(join(root, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows.join("\n")}\n</urlset>\n`);
+}
+
+// ---------- llms.txt ----------
+{
+  const path = join(root, "llms.txt");
+  const start = "<!-- cook:start -->", end = "<!-- cook:end -->";
+  const text = readFileSync(path, "utf8");
+  const a = text.indexOf(start), b = text.indexOf(end);
+  if (a === -1 || b === -1 || b < a) throw new Error("llms.txt needs the cook:start and cook:end markers");
+  const section = `${start}\n## Cooking ideas\n\n- [What to cook with the ingredients you have](${SITE}/cook/): every idea page\n${posts.map(p => `- [${p.title}](${SITE}/cook/${p.slug}/): ${p.description}`).join("\n")}\n${end}`;
+  writeFileSync(path, text.slice(0, a) + section + text.slice(b + end.length));
+}
+console.log(`Built cook/index.html, ${posts.length} post page(s), sitemap.xml and llms.txt.`);

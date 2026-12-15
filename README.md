@@ -8,6 +8,10 @@ Get started opens `https://mise.renderwiseai.com/first?start=1`. Cuisine links a
 
 Keep the cuisine codes, translations, illustrations, and layout aligned with the Mise app’s `apps/app/src/components/landing` and `apps/app/public/meet-miso` directories. The recipe preview and FAQ are specific to this site.
 
+## Cooking ideas
+
+Pages under `/cook/` answer searches such as "what to cook with eggs" with a short intro and five to seven mini recipes. Each page is a JSON file in `content/posts/`; `node build-cook.mjs` validates the posts and renders the pages, `cook/index.html`, `sitemap.xml` and the ideas list in `llms.txt`. Never edit the generated files under `cook/` by hand. `content/queue.json` is the keyword backlog, with Semrush volume and difficulty figures, and `content/PLAYBOOK.md` is the procedure a cloud scheduled task follows every morning to publish one new page. The page styles live in `cook.css`, minified with the rest.
+
 ## Preview and publish
 
 Run `python3 -m http.server 8000 --bind 127.0.0.1` from this folder and open [the local preview](http://127.0.0.1:8000/). Check the layout on mobile and desktop. Try swiping a photo, choosing a recipe with the arrow buttons, viewing the ingredients, and closing the dialog with Escape.

@@ -7,5 +7,5 @@ set -eu
 cd "$(dirname "$0")"
 npx --yes esbuild@0.28.2 --minify --charset=utf8 --log-level=warning \
   --outdir=. '--out-extension:.css=.min.css' '--out-extension:.js=.min.js' \
-  style.css landing.js preview.js
-ls -l style.min.css landing.min.js preview.min.js
+  style.css cook.css landing.js preview.js
+ls -l style.min.css cook.min.css landing.min.js preview.min.js

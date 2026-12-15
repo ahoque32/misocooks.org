@@ -12,6 +12,8 @@ Keep the cuisine codes, translations, illustrations, and layout aligned with the
 
 Pages under `/cook/` answer searches such as "what to cook with eggs" with a short intro and five to seven mini recipes. Each page is a JSON file in `content/posts/`; `node build-cook.mjs` validates the posts and renders the pages, `cook/index.html`, `sitemap.xml`, the ideas list in `llms.txt` and the "Tonight's ideas" list on the homepage (between the `ideas:start` and `ideas:end` markers in `index.html`). Never edit the generated files under `cook/` by hand. `content/queue.json` is the keyword backlog, with Semrush volume and difficulty figures, and `content/PLAYBOOK.md` is the procedure a cloud scheduled task follows every morning to publish one new page. The page styles live in `cook.css`, minified with the rest.
 
+`node signals.mjs` pulls the last 28 days of Search Console and GA4 numbers for the site and each `/cook/` page into `content/signals.json` (ignored by git) and prints a summary. It authenticates as the `miso-analytics-reader` service account through `GOOGLE_SERVICE_ACCOUNT_KEY` (the key file's JSON as one string), `GOOGLE_APPLICATION_CREDENTIALS` or `GOOGLE_ACCESS_TOKEN`; with none of them it prints `skipped` and exits 0. The daily task runs it first so the queue order and the run report reflect real search demand; the key belongs only in the cloud environment's secrets.
+
 ## Preview and publish
 
 Run `python3 -m http.server 8000 --bind 127.0.0.1` from this folder and open [the local preview](http://127.0.0.1:8000/). Check the layout on mobile and desktop. Try swiping a photo, choosing a recipe with the arrow buttons, viewing the ingredients, and closing the dialog with Escape.

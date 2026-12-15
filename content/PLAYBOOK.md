@@ -26,11 +26,18 @@ the intro or tips at most; the CTA block does the selling.
 
 ## Step by step
 
-1. Read `content/queue.json`. Take the first item whose `status` is
-   `todo`. Its `keyword` is the primary keyword; `also` holds secondary
-   phrasings to use naturally once or twice each.
-2. Check `content/posts/` so you do not duplicate an existing topic.
-3. Write `content/posts/<slug>.json`, where `slug` is the keyword with
+1. Run `node signals.mjs`. With Google credentials in the environment
+   (see "Signals from Search Console and Analytics" below) it writes
+   `content/signals.json` with the last 28 days of search and traffic
+   numbers; without them it prints `skipped` and you carry on. If it
+   fails, carry on and mention the error in your report.
+2. Read `content/queue.json`. Take the first item whose `status` is
+   `todo`, unless `signals.json` has a `queueHints` entry with 20 or
+   more impressions: then take the `todo` item with the most
+   impressions. Its `keyword` is the primary keyword; `also` holds
+   secondary phrasings to use naturally once or twice each.
+3. Check `content/posts/` so you do not duplicate an existing topic.
+4. Write `content/posts/<slug>.json`, where `slug` is the keyword with
    hyphens (for "what to cook with ground beef" use
    `what-to-cook-with-ground-beef`). Fields:
 
@@ -69,18 +76,18 @@ the intro or tips at most; the CTA block does the selling.
    times are honest). Vary the ideas (different cuisines, methods and
    effort levels). Make the FAQ answer real questions, not restate the
    intro. Pick `related` from posts that actually exist.
-4. Run `node build-cook.mjs --check`. Fix every error. Treat warnings
+5. Run `node build-cook.mjs --check`. Fix every error. Treat warnings
    as things to fix unless there is a reason not to.
-5. Run `node build-cook.mjs`. It writes `cook/<slug>/index.html`,
+6. Run `node build-cook.mjs`. It writes `cook/<slug>/index.html`,
    rebuilds `cook/index.html`, `sitemap.xml`, the ideas list in
    `llms.txt` and the "Tonight's ideas" list on the homepage
    (`index.html`, between the `ideas:start` and `ideas:end` markers).
-6. Open `cook/<slug>/index.html` and read it once as a visitor would.
+7. Open `cook/<slug>/index.html` and read it once as a visitor would.
    Check the title, that each idea has ingredients and steps, and that
    the related links point at pages that exist.
-7. In `content/queue.json`, set the item's `status` to `done` and add
+8. In `content/queue.json`, set the item's `status` to `done` and add
    `slug` and `date`.
-8. Commit only your files: the new post JSON, `content/queue.json`, the
+9. Commit only your files: the new post JSON, `content/queue.json`, the
    generated `cook/` pages, `sitemap.xml`, `llms.txt` and the
    `index.html` the build rewrote. Message:
    `Publish: <post title>`. Push to `main`. If the push is rejected
@@ -91,14 +98,48 @@ the intro or tips at most; the CTA block does the selling.
 ## Keeping the queue full
 
 When fewer than 7 items are `todo`, add 10 more before you finish.
-Prefer searches of the form "what to cook with <ingredient>", "what
-can i make with <ingredient>" and "easy <x> recipes with few
-ingredients". If a Semrush tool is available, use its
+Start with `newQueryIdeas` from `content/signals.json` when it exists:
+each query with 10 or more impressions becomes an item with
+`"source": "gsc"` and its `impressions`, because Google already shows
+the site for it. Then prefer searches of the form "what to cook with
+<ingredient>", "what can i make with <ingredient>" and "easy <x>
+recipes with few ingredients". If a Semrush tool is available, use its
 `phrase_fullsearch` report (database `us`, sorted by volume, columns
 keyword, volume, keyword_difficulty) and record the numbers. If it is
 not, add the keywords with `"volume": null, "kd": null` and a
 `"source": "unverified"` field so nobody mistakes a guess for data.
 Skip anything about word games, cooking oil, products or brands.
+
+## Signals from Search Console and Analytics
+
+`node signals.mjs` reads Search Console (sc-domain:misocooks.org) and
+GA4 (property 569845718) through a Google service account and writes
+`content/signals.json`, which git ignores. It needs one of these in the
+environment: `GOOGLE_SERVICE_ACCOUNT_KEY` (the key file's JSON as one
+string; the normal choice for the cloud task),
+`GOOGLE_APPLICATION_CREDENTIALS` (a path to the key file) or
+`GOOGLE_ACCESS_TOKEN`. The key lives only in the cloud environment's
+secrets, never in the repo or a commit.
+
+What the file holds and how to use it:
+
+- `posts[]`: per published post, clicks, impressions, CTR and position
+  from Search Console (its window ends 2 days ago because the data
+  lags), GA4 sessions and users, whether Google has indexed the URL,
+  and an `attention` list. Do not edit a post because of it; put every
+  `attention` item in your report for a person to act on.
+- `queueHints[]`: `todo` items that already get impressions for
+  queries no post serves. 20 or more impressions moves that item to
+  the front (step 2).
+- `newQueryIdeas[]`: queries Google already shows the site for that no
+  post or queue item covers. Use them first when refilling the queue.
+- `searchConsole.sitemap`: submitted versus indexed URLs. If a post is
+  older than 7 days and still not indexed, say so in the report.
+- `notes[]`: anything that failed. Report it; do not retry in a loop.
+
+End your run report with one line from the file: Search Console clicks
+and impressions, GA4 sessions, the indexed count, and the `attention`
+items. If signals were skipped or failed, say that instead.
 
 ## Never
 
@@ -109,3 +150,5 @@ Skip anything about word games, cooking oil, products or brands.
 - Never publish more than one post per run.
 - Never invent statistics, studies or quotes.
 - Never leave the working tree with a half-written post.
+- Never commit `content/signals.json` or a Google key.
+- Never rewrite a published post because of signals; report instead.

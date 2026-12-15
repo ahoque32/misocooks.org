@@ -3,7 +3,7 @@
   "items": [
     { "keyword": "what to cook with eggs", "also": [], "volume": 33100, "kd": 26, "status": "done", "slug": "what-to-cook-with-eggs", "date": "2026-12-14" },
     { "keyword": "what to cook with ground beef", "also": ["what can i make with ground beef", "what can i make with hamburger meat", "what to cook with hamburger meat"], "volume": 4400, "kd": 41, "status": "done", "slug": "what-to-cook-with-ground-beef", "date": "2026-12-15" },
-    { "keyword": "what to cook with chicken breast", "also": ["what can i make with chicken breast"], "volume": 2900, "kd": 35, "status": "todo" },
+    { "keyword": "what to cook with chicken breast", "also": ["what can i make with chicken breast"], "volume": 2900, "kd": 35, "status": "done", "slug": "what-to-cook-with-chicken-breast", "date": "2026-12-15" },
     { "keyword": "what to cook with shredded chicken", "also": ["what can i make with shredded chicken"], "volume": 2900, "kd": 14, "status": "todo" },
     { "keyword": "easy ground beef recipes with few ingredients", "also": [], "volume": 8100, "kd": 37, "status": "todo" },
     { "keyword": "easy chicken recipes for dinner with few ingredients", "also": ["easy chicken recipes with few ingredients"], "volume": 5400, "kd": 28, "status": "todo" },

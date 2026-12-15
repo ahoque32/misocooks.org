@@ -21,6 +21,7 @@ Mise is free to download with optional in-app purchases. It runs on the web, iOS
 ## Cooking ideas
 
 - [What to cook with the ingredients you have](https://misocooks.org/cook/): every idea page
+- [What to Cook With Chicken Breast: 6 Easy Dinners](https://misocooks.org/cook/what-to-cook-with-chicken-breast/): Not sure what to cook with chicken breast? Six easy dinners with full ingredients and steps, from a 20-minute pan sauce to sheet pan fajitas.
 - [What to Cook With Ground Beef: 7 Easy Dinners](https://misocooks.org/cook/what-to-cook-with-ground-beef/): Not sure what to cook with ground beef? Seven easy dinners, from smash burgers to beef and broccoli, each with real amounts, times and steps.
 - [What to Cook With Eggs: 7 Easy Dinners for Tonight](https://misocooks.org/cook/what-to-cook-with-eggs/): Wondering what to cook with eggs? Seven quick dinners, from egg fried rice to shakshuka, each with ingredients and steps. Miso’s picks for an eggs-only night.
 <!-- cook:end -->

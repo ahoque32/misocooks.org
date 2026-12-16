@@ -27,3 +27,7 @@ GitHub Pages publishes the repository root from `main`. Keep the `CNAME` file an
 ## Assets
 
 The character and dish photographs are from Mise. Store badges come from Apple and Google. The page uses locally served [Nunito](assets/nunito-LICENSE.txt). The original share image uses [Fredoka](assets/fredoka-LICENSE.txt). Both fonts use the SIL Open Font License. The cuisine flags come from [flag-icons](assets/flags/LICENSE.txt) under the MIT license.
+
+## IndexNow
+
+`.github/workflows/indexnow.yml` runs on every push to `main` that changes `index.html`, a `cook/` page, `support/` or `privacy/`, waits until the changed pages are live on GitHub Pages, and submits them to IndexNow, which feeds Bing, Yandex and the other engines that share it. Google ignores IndexNow and relies on the sitemap. The key is the `<key>.txt` file at the site root; it is public by design, since IndexNow verifies ownership by fetching it. To resubmit everything in `sitemap.xml`, run `gh workflow run indexnow.yml`; to submit specific pages, pass them as the `urls` input. Locally, `node indexnow.mjs --sitemap --dry-run` prints the request without sending it.

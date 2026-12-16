@@ -1,0 +1,49 @@
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "cook/**/index.html"
+      - "support/index.html"
+      - "privacy/index.html"
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "Space-separated URLs to submit; leave empty to submit every URL in sitemap.xml"
+        required: false
+        default: ""
+permissions:
+  contents: read
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Submit the pages this push changed
+        if: github.event_name == 'push'
+        env:
+          BASE: ${{ github.event.before }}
+          HEAD: ${{ github.sha }}
+        run: |
+          if [ "$BASE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BASE" 2>/dev/null; then
+            echo "no usable base commit, submitting the whole sitemap instead"
+            node indexnow.mjs --sitemap
+          else
+            node indexnow.mjs --changed "$BASE" "$HEAD"
+          fi
+      - name: Submit the requested pages
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          URLS: ${{ github.event.inputs.urls }}
+        run: |
+          if [ -z "$URLS" ]; then
+            node indexnow.mjs --sitemap
+          else
+            node indexnow.mjs $URLS
+          fi

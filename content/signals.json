@@ -1,29 +1,29 @@
 {
-  "generatedAt": "2026-12-15T20:53:14.627Z",
+  "generatedAt": "2026-12-16T09:34:20.830Z",
   "credentials": "GOOGLE_SERVICE_ACCOUNT_KEY",
   "windows": {
     "searchConsole": {
-      "start": "2026-11-16",
-      "end": "2026-12-13"
+      "start": "2026-11-17",
+      "end": "2026-12-14"
     },
     "analytics": {
-      "start": "2026-11-18",
-      "end": "2026-12-15"
+      "start": "2026-11-19",
+      "end": "2026-12-16"
     }
   },
   "searchConsole": {
     "totals": {
       "clicks": 0,
-      "impressions": 0,
+      "impressions": 1,
       "ctr": 0,
-      "position": null
+      "position": 3
     },
     "sitemap": {
       "path": "https://misocooks.org/sitemap.xml",
-      "lastDownloaded": "2026-12-15T00:18:01.389Z",
+      "lastDownloaded": "2026-12-15T22:43:47.922Z",
       "errors": 0,
       "warnings": 0,
-      "submitted": 1,
+      "submitted": 5,
       "indexed": 0
     },
     "inspections": {
@@ -35,13 +35,13 @@
       },
       "https://misocooks.org/cook/": {
         "verdict": "NEUTRAL",
-        "coverage": "URL is unknown to Google",
+        "coverage": "Discovered - currently not indexed",
         "lastCrawl": null,
         "canonical": null
       },
       "https://misocooks.org/cook/what-to-cook-with-ground-beef/": {
         "verdict": "NEUTRAL",
-        "coverage": "URL is unknown to Google",
+        "coverage": "Discovered - currently not indexed",
         "lastCrawl": null,
         "canonical": null
       },
@@ -53,32 +53,50 @@
       },
       "https://misocooks.org/cook/what-to-cook-with-eggs/": {
         "verdict": "NEUTRAL",
-        "coverage": "URL is unknown to Google",
+        "coverage": "Discovered - currently not indexed",
         "lastCrawl": null,
         "canonical": null
       }
     },
-    "pages": [],
+    "pages": [
+      {
+        "url": "https://misocooks.org/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 3
+      }
+    ],
     "queries": []
   },
   "analytics": {
     "totals": {
-      "sessions": 25,
-      "users": 25
+      "sessions": 34,
+      "users": 32
     },
     "channels": [
       {
         "channel": "Direct",
-        "sessions": 25,
-        "users": 25
+        "sessions": 32,
+        "users": 30
+      },
+      {
+        "channel": "Organic Social",
+        "sessions": 1,
+        "users": 1
+      },
+      {
+        "channel": "Unassigned",
+        "sessions": 1,
+        "users": 1
       }
     ],
     "pages": [
       {
         "path": "/",
-        "sessions": 22,
-        "users": 22,
-        "engagementRate": 13.6
+        "sessions": 30,
+        "users": 28,
+        "engagementRate": 16.7
       },
       {
         "path": "/cook/",
@@ -87,16 +105,16 @@
         "engagementRate": 50
       },
       {
+        "path": "/cook/what-to-cook-with-eggs/",
+        "sessions": 2,
+        "users": 1,
+        "engagementRate": 100
+      },
+      {
         "path": "/cook/what-to-cook-with-chicken-breast/",
         "sessions": 1,
         "users": 1,
         "engagementRate": 0
-      },
-      {
-        "path": "/cook/what-to-cook-with-eggs/",
-        "sessions": 1,
-        "users": 1,
-        "engagementRate": 100
       },
       {
         "path": "/cook/what-to-cook-with-ground-beef/",
@@ -111,7 +129,7 @@
       "slug": "what-to-cook-with-ground-beef",
       "title": "What to Cook With Ground Beef: 7 Easy Dinners",
       "date": "2026-12-15",
-      "liveDays": 0,
+      "liveDays": 1,
       "url": "https://misocooks.org/cook/what-to-cook-with-ground-beef/",
       "clicks": 0,
       "impressions": 0,
@@ -120,7 +138,7 @@
       "sessions": 1,
       "users": 1,
       "indexed": false,
-      "coverage": "URL is unknown to Google",
+      "coverage": "Discovered - currently not indexed",
       "topQueries": [],
       "attention": []
     },
@@ -128,7 +146,7 @@
       "slug": "what-to-cook-with-chicken-breast",
       "title": "What to Cook With Chicken Breast: 6 Easy Dinners",
       "date": "2026-12-15",
-      "liveDays": 0,
+      "liveDays": 1,
       "url": "https://misocooks.org/cook/what-to-cook-with-chicken-breast/",
       "clicks": 0,
       "impressions": 0,
@@ -145,16 +163,16 @@
       "slug": "what-to-cook-with-eggs",
       "title": "What to Cook With Eggs: 7 Easy Dinners for Tonight",
       "date": "2026-12-14",
-      "liveDays": 1,
+      "liveDays": 2,
       "url": "https://misocooks.org/cook/what-to-cook-with-eggs/",
       "clicks": 0,
       "impressions": 0,
       "ctr": 0,
       "position": null,
-      "sessions": 1,
+      "sessions": 2,
       "users": 1,
       "indexed": false,
-      "coverage": "URL is unknown to Google",
+      "coverage": "Discovered - currently not indexed",
       "topQueries": [],
       "attention": []
     }

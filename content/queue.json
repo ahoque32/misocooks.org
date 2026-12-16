@@ -1,32 +1,229 @@
 {
   "note": "Keyword backlog for /cook/ posts. Volume and difficulty (0-100) are Semrush US monthly figures pulled on 2026-12-14. The daily agent takes the first item with status todo, publishes it, then sets status done with the slug and date. 'also' lists secondary phrasings to work into the post naturally.",
   "items": [
-    { "keyword": "what to cook with eggs", "also": [], "volume": 33100, "kd": 26, "status": "done", "slug": "what-to-cook-with-eggs", "date": "2026-12-14" },
-    { "keyword": "what to cook with ground beef", "also": ["what can i make with ground beef", "what can i make with hamburger meat", "what to cook with hamburger meat"], "volume": 4400, "kd": 41, "status": "done", "slug": "what-to-cook-with-ground-beef", "date": "2026-12-15" },
-    { "keyword": "what to cook with chicken breast", "also": ["what can i make with chicken breast"], "volume": 2900, "kd": 35, "status": "done", "slug": "what-to-cook-with-chicken-breast", "date": "2026-12-15" },
-    { "keyword": "what to cook with shredded chicken", "also": ["what can i make with shredded chicken"], "volume": 2900, "kd": 14, "status": "todo" },
-    { "keyword": "easy ground beef recipes with few ingredients", "also": [], "volume": 8100, "kd": 37, "status": "todo" },
-    { "keyword": "easy chicken recipes for dinner with few ingredients", "also": ["easy chicken recipes with few ingredients"], "volume": 5400, "kd": 28, "status": "todo" },
-    { "keyword": "what can i make with ground chicken", "also": [], "volume": 2400, "kd": 21, "status": "todo" },
-    { "keyword": "what to cook with ground turkey", "also": ["what can i make with ground turkey", "easy ground turkey recipes with few ingredients"], "volume": 1900, "kd": 11, "status": "todo" },
-    { "keyword": "what to cook with leftover rotisserie chicken", "also": ["what can i make with rotisserie chicken"], "volume": 1300, "kd": 24, "status": "todo" },
-    { "keyword": "what to cook with salmon", "also": ["what can i make with salmon"], "volume": 1900, "kd": 33, "status": "todo" },
-    { "keyword": "pantry meals", "also": ["easy pantry meals", "pantry meal ideas", "pantry staples for quick meals"], "volume": 590, "kd": 19, "status": "todo" },
-    { "keyword": "what can i make with canned chicken", "also": [], "volume": 1300, "kd": 17, "status": "todo" },
-    { "keyword": "what to cook with potatoes", "also": ["what to cook potatoes with"], "volume": 1000, "kd": 32, "status": "todo" },
-    { "keyword": "what to cook with ground pork", "also": ["what can i make with ground pork"], "volume": 1000, "kd": 26, "status": "todo" },
-    { "keyword": "easy chicken tender recipes for dinner with few ingredients", "also": [], "volume": 1300, "kd": 14, "status": "todo" },
-    { "keyword": "easy pork chop recipes with few ingredients", "also": [], "volume": 1900, "kd": 26, "status": "todo" },
-    { "keyword": "easy soup recipes with few ingredients", "also": [], "volume": 1600, "kd": 28, "status": "todo" },
-    { "keyword": "what can i make with buttermilk", "also": [], "volume": 1300, "kd": 22, "status": "todo" },
-    { "keyword": "what to cook with beef steak", "also": [], "volume": 1000, "kd": 37, "status": "todo" },
-    { "keyword": "what can i make with chicken thighs", "also": [], "volume": 1000, "kd": 43, "status": "todo" },
-    { "keyword": "easy chicken and rice recipes for dinner with few ingredients", "also": [], "volume": 1900, "kd": 33, "status": "todo" },
-    { "keyword": "easy chicken casserole recipes with few ingredients", "also": [], "volume": 1900, "kd": 37, "status": "todo" },
-    { "keyword": "easy meatloaf recipe with few ingredients", "also": [], "volume": 1900, "kd": 42, "status": "todo" },
-    { "keyword": "easy overripe banana recipes with few ingredients", "also": [], "volume": 1300, "kd": 31, "status": "todo" },
-    { "keyword": "what to cook with zucchini", "also": [], "volume": 1900, "kd": 51, "status": "todo" },
-    { "keyword": "easy cookie recipes with few ingredients", "also": [], "volume": 3600, "kd": 38, "status": "todo" },
-    { "keyword": "easy dessert recipes with few ingredients", "also": ["easy dessert with few ingredients recipes"], "volume": 1300, "kd": 35, "status": "todo" }
+    {
+      "keyword": "what to cook with eggs",
+      "also": [],
+      "volume": 33100,
+      "kd": 26,
+      "status": "done",
+      "slug": "what-to-cook-with-eggs",
+      "date": "2026-12-14"
+    },
+    {
+      "keyword": "what to cook with ground beef",
+      "also": [
+        "what can i make with ground beef",
+        "what can i make with hamburger meat",
+        "what to cook with hamburger meat"
+      ],
+      "volume": 4400,
+      "kd": 41,
+      "status": "done",
+      "slug": "what-to-cook-with-ground-beef",
+      "date": "2026-12-15"
+    },
+    {
+      "keyword": "what to cook with chicken breast",
+      "also": [
+        "what can i make with chicken breast"
+      ],
+      "volume": 2900,
+      "kd": 35,
+      "status": "done",
+      "slug": "what-to-cook-with-chicken-breast",
+      "date": "2026-12-15"
+    },
+    {
+      "keyword": "what to cook with shredded chicken",
+      "also": [
+        "what can i make with shredded chicken"
+      ],
+      "volume": 2900,
+      "kd": 14,
+      "status": "done",
+      "slug": "what-to-cook-with-shredded-chicken",
+      "date": "2026-12-16"
+    },
+    {
+      "keyword": "easy ground beef recipes with few ingredients",
+      "also": [],
+      "volume": 8100,
+      "kd": 37,
+      "status": "todo"
+    },
+    {
+      "keyword": "easy chicken recipes for dinner with few ingredients",
+      "also": [
+        "easy chicken recipes with few ingredients"
+      ],
+      "volume": 5400,
+      "kd": 28,
+      "status": "todo"
+    },
+    {
+      "keyword": "what can i make with ground chicken",
+      "also": [],
+      "volume": 2400,
+      "kd": 21,
+      "status": "todo"
+    },
+    {
+      "keyword": "what to cook with ground turkey",
+      "also": [
+        "what can i make with ground turkey",
+        "easy ground turkey recipes with few ingredients"
+      ],
+      "volume": 1900,
+      "kd": 11,
+      "status": "todo"
+    },
+    {
+      "keyword": "what to cook with leftover rotisserie chicken",
+      "also": [
+        "what can i make with rotisserie chicken"
+      ],
+      "volume": 1300,
+      "kd": 24,
+      "status": "todo"
+    },
+    {
+      "keyword": "what to cook with salmon",
+      "also": [
+        "what can i make with salmon"
+      ],
+      "volume": 1900,
+      "kd": 33,
+      "status": "todo"
+    },
+    {
+      "keyword": "pantry meals",
+      "also": [
+        "easy pantry meals",
+        "pantry meal ideas",
+        "pantry staples for quick meals"
+      ],
+      "volume": 590,
+      "kd": 19,
+      "status": "todo"
+    },
+    {
+      "keyword": "what can i make with canned chicken",
+      "also": [],
+      "volume": 1300,
+      "kd": 17,
+      "status": "todo"
+    },
+    {
+      "keyword": "what to cook with potatoes",
+      "also": [
+        "what to cook potatoes with"
+      ],
+      "volume": 1000,
+      "kd": 32,
+      "status": "todo"
+    },
+    {
+      "keyword": "what to cook with ground pork",
+      "also": [
+        "what can i make with ground pork"
+      ],
+      "volume": 1000,
+      "kd": 26,
+      "status": "todo"
+    },
+    {
+      "keyword": "easy chicken tender recipes for dinner with few ingredients",
+      "also": [],
+      "volume": 1300,
+      "kd": 14,
+      "status": "todo"
+    },
+    {
+      "keyword": "easy pork chop recipes with few ingredients",
+      "also": [],
+      "volume": 1900,
+      "kd": 26,
+      "status": "todo"
+    },
+    {
+      "keyword": "easy soup recipes with few ingredients",
+      "also": [],
+      "volume": 1600,
+      "kd": 28,
+      "status": "todo"
+    },
+    {
+      "keyword": "what can i make with buttermilk",
+      "also": [],
+      "volume": 1300,
+      "kd": 22,
+      "status": "todo"
+    },
+    {
+      "keyword": "what to cook with beef steak",
+      "also": [],
+      "volume": 1000,
+      "kd": 37,
+      "status": "todo"
+    },
+    {
+      "keyword": "what can i make with chicken thighs",
+      "also": [],
+      "volume": 1000,
+      "kd": 43,
+      "status": "todo"
+    },
+    {
+      "keyword": "easy chicken and rice recipes for dinner with few ingredients",
+      "also": [],
+      "volume": 1900,
+      "kd": 33,
+      "status": "todo"
+    },
+    {
+      "keyword": "easy chicken casserole recipes with few ingredients",
+      "also": [],
+      "volume": 1900,
+      "kd": 37,
+      "status": "todo"
+    },
+    {
+      "keyword": "easy meatloaf recipe with few ingredients",
+      "also": [],
+      "volume": 1900,
+      "kd": 42,
+      "status": "todo"
+    },
+    {
+      "keyword": "easy overripe banana recipes with few ingredients",
+      "also": [],
+      "volume": 1300,
+      "kd": 31,
+      "status": "todo"
+    },
+    {
+      "keyword": "what to cook with zucchini",
+      "also": [],
+      "volume": 1900,
+      "kd": 51,
+      "status": "todo"
+    },
+    {
+      "keyword": "easy cookie recipes with few ingredients",
+      "also": [],
+      "volume": 3600,
+      "kd": 38,
+      "status": "todo"
+    },
+    {
+      "keyword": "easy dessert recipes with few ingredients",
+      "also": [
+        "easy dessert with few ingredients recipes"
+      ],
+      "volume": 1300,
+      "kd": 35,
+      "status": "todo"
+    }
   ]
 }

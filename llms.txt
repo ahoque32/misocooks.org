@@ -8,7 +8,7 @@ Mise is free to download with optional in-app purchases. It runs on the web, iOS
 
 - [Get started with Mise on the web](https://mise.renderwiseai.com/first?start=1): tell Miso what you have on hand and cook along step by step
 - [Mise Plus](https://mise.renderwiseai.com/plus): illustrated cooking guides that show how each step should look
-- [Mise on the App Store](https://apps.apple.com/app/id6843461683)
+- [Mise on the App Store](https://apps.apple.com/us/app/mise-ai-cooking/id6843461683)
 - [Mise on Google Play](https://play.google.com/store/apps/details?id=com.renderwise.mise)
 
 ## Help

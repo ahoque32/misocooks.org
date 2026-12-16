@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Renders the cooking-idea pages under /cook/ from content/posts/*.json,
-// then rewrites cook/index.html, sitemap.xml, the ideas list in llms.txt and
-// the Tonight's ideas list in index.html.
+// then rewrites cook/index.html, sitemap.xml (which also lists the hand-written
+// support and privacy pages), the ideas list in llms.txt and the Tonight's
+// ideas list in index.html.
 //   node build-cook.mjs          build everything
 //   node build-cook.mjs --check  validate the post files and stop
 // No dependencies. See content/PLAYBOOK.md for the post format.
@@ -12,6 +13,8 @@ import { fileURLToPath } from "node:url";
 const root = dirname(fileURLToPath(import.meta.url));
 const SITE = "https://misocooks.org";
 const IMAGE = `${SITE}/assets/share.jpg`;
+// Hand-written pages outside /cook/ that the sitemap lists after the homepage.
+const PAGES = ["/support/", "/privacy/"];
 // Every link into the web app and the stores carries UTM parameters so GA4 can tell these pages apart.
 const utm = campaign => `utm_source=misocooks&amp;utm_medium=cook&amp;utm_campaign=${campaign}`;
 const links = campaign => ({
@@ -123,7 +126,7 @@ const footer = l => `<footer>
     <div class="mise-width mise-links">
       <div><h3>Mise</h3><a href="${l.app}">Get started</a><a href="/#recipes">Recipes</a><a href="/cook/">Cooking ideas</a><a href="${l.plus}">Mise Plus</a></div>
       <div><h3>Get the app</h3><a href="${l.ios}">iOS</a><a href="${l.android}">Android</a></div>
-      <div><h3>Help &amp; support</h3><a href="/#faq">FAQ</a><a href="https://renderwiseai.com/mise/support">Support</a><a href="https://renderwiseai.com/mise/privacy">Privacy</a><a href="https://renderwiseai.com/mise/terms">Terms</a></div>
+      <div><h3>Help &amp; support</h3><a href="/#faq">FAQ</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="https://renderwiseai.com/mise/terms">Terms</a></div>
     </div>
     <div class="mise-width copyright">© ${new Date().getUTCFullYear()} Digital Dojo LLC</div>
   </footer>`;
@@ -153,7 +156,7 @@ const head = ({ title, description, url, type, jsonld }) => `<!doctype html>
   <link rel="apple-touch-icon" href="/assets/miso.png">
   <link rel="preload" href="/assets/nunito.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.min.css?v=4">
-  <link rel="stylesheet" href="/cook.min.css?v=1">
+  <link rel="stylesheet" href="/cook.min.css?v=2">
   <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 ${ga}
 </head>`;
@@ -255,6 +258,7 @@ ${posts.map(p => `      <li><h2><a href="/cook/${p.slug}/">${esc(p.title)}</a></
   const latest = posts[0]?.date;
   const rows = [
     `  <url><loc>${SITE}/</loc></url>`,
+    ...PAGES.map(p => `  <url><loc>${SITE}${p}</loc></url>`),
     `  <url><loc>${SITE}/cook/</loc>${latest ? `<lastmod>${latest}</lastmod>` : ""}</url>`,
     ...posts.map(p => `  <url><loc>${SITE}/cook/${p.slug}/</loc><lastmod>${p.updated || p.date}</lastmod></url>`),
   ];

@@ -13,8 +13,8 @@ Mise is free to download with optional in-app purchases. It runs on the web, iOS
 
 ## Help
 
-- [Support](https://renderwiseai.com/mise/support)
-- [Privacy](https://renderwiseai.com/mise/privacy)
+- [Help & support](https://misocooks.org/support/): common questions about Mise and how to reach the team by email
+- [Privacy policy](https://misocooks.org/privacy/): what Mise collects, what stays on your device, and how to delete your data
 - [Terms](https://renderwiseai.com/mise/terms)
 
 <!-- cook:start -->

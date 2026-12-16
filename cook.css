@@ -28,6 +28,11 @@
 .cook .post-list a { color: inherit }
 .cook .post-list p { margin: 6px 0 8px; font-size: 15px }
 .cook .post-list time { font-size: 13px; color: var(--gray) }
+/* Support and privacy pages share the article layout. */
+.cook .legal p a, .cook .legal li a { color: #0079b0; text-decoration: underline; text-underline-offset: 3px }
+.cook .legal strong { color: #2d2d2d; font-weight: 800 }
+.cook .legal ul { padding-left: 22px; margin: 12px 0 0; color: var(--gray); line-height: 1.55 }
+.cook .legal code { font: 600 .9em ui-monospace, Menlo, monospace; background: #f3f3f3; border-radius: 5px; padding: 1px 5px }
 .cook .mise-links { grid-template-columns: repeat(3, 1fr) }
 @media (hover: hover) { .cook .post-list a:hover { text-decoration: underline } }
 @media (max-width: 760px) {

@@ -1,10 +1,13 @@
 {
   "slug": "what-to-cook-with-shredded-chicken",
   "keyword": "what to cook with shredded chicken",
-  "keywords": ["what can i make with shredded chicken"],
+  "keywords": [
+    "what can i make with shredded chicken"
+  ],
   "title": "What to Cook With Shredded Chicken: 6 Easy Dinners",
   "description": "Not sure what to cook with shredded chicken? Six easy dinners, from tacos to fried rice, each with ingredients, timing and steps. Miso's picks for leftovers.",
   "date": "2026-12-16",
+  "heroAlt": "A bowl of cooked shredded chicken",
   "intro": [
     "A container of shredded chicken is a head start on dinner. It is already cooked, it soaks up whatever sauce you give it, and it works hot or cold. If you are wondering what to cook with shredded chicken tonight, here are six dinners I make again and again, each with a short ingredient list and clear steps.",
     "Every recipe assumes about 3 cups of cooked, shredded chicken for two to four people. Poached, roasted, slow-cooked or rotisserie all work. If you want to find recipes around what else is in your fridge, ask me in Mise."
@@ -160,5 +163,8 @@
       "a": "A medium boneless breast of about 8 ounces yields roughly 1 to 1½ cups once cooked and shredded. For the recipes here you need about 2 to 3 breasts."
     }
   ],
-  "related": ["what-to-cook-with-chicken-breast", "what-to-cook-with-eggs"]
+  "related": [
+    "what-to-cook-with-chicken-breast",
+    "what-to-cook-with-eggs"
+  ]
 }

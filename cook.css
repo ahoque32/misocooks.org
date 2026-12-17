@@ -28,6 +28,11 @@
 .cook .post-list a { color: inherit }
 .cook .post-list p { margin: 6px 0 8px; font-size: 15px }
 .cook .post-list time { font-size: 13px; color: var(--gray) }
+/* Photos: the ingredient hero under the byline, one dish photo per idea, a thumbnail per post in the index. */
+.cook img.hero { display: block; width: 100%; height: auto; border-radius: 20px; margin-top: 22px }
+.cook .idea img.dish { display: block; width: 100%; max-width: 560px; height: auto; border-radius: 16px; margin-top: 14px }
+.cook .post-list li:has(img) { display: grid; grid-template-columns: 88px 1fr; gap: 16px; align-items: center }
+.cook .post-list img { display: block; width: 88px; height: 88px; border-radius: 12px; object-fit: cover }
 /* Support and privacy pages share the article layout. */
 .cook .legal p a, .cook .legal li a { color: #0079b0; text-decoration: underline; text-underline-offset: 3px }
 .cook .legal strong { color: #2d2d2d; font-weight: 800 }

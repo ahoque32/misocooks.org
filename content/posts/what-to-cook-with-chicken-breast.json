@@ -1,10 +1,13 @@
 {
   "slug": "what-to-cook-with-chicken-breast",
   "keyword": "what to cook with chicken breast",
-  "keywords": ["what can i make with chicken breast"],
+  "keywords": [
+    "what can i make with chicken breast"
+  ],
   "title": "What to Cook With Chicken Breast: 6 Easy Dinners",
   "description": "Not sure what to cook with chicken breast? Six easy dinners with full ingredients and steps, from a 20-minute pan sauce to sheet pan fajitas.",
   "date": "2026-12-15",
+  "heroAlt": "Two raw chicken breasts on a plate with lemon and thyme",
   "intro": [
     "Chicken breast is lean, mild and quick to cook, which is exactly why it dries out so easily. If you are standing at the fridge wondering what to cook with chicken breast tonight, here are six dinners that keep it juicy, each with real amounts, times and steps.",
     "Most serve two to four and land on the table in 20 to 40 minutes. The same tricks run through all of them: even thickness, enough salt, and pulling the chicken at 165°F (74°C). If you tell me what else is in your kitchen, I can build a version around it in Mise."
@@ -170,5 +173,8 @@
       "a": "The sheet pan fajitas and the honey garlic stir-fry both keep 3 to 4 days in the fridge and reheat well. The chicken salad keeps about 3 days, and the cutlets are best the day you cook them."
     }
   ],
-  "related": ["what-to-cook-with-eggs", "what-to-cook-with-ground-beef"]
+  "related": [
+    "what-to-cook-with-eggs",
+    "what-to-cook-with-ground-beef"
+  ]
 }

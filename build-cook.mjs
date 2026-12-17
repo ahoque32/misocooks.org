@@ -6,13 +6,17 @@
 //   node build-cook.mjs          build everything
 //   node build-cook.mjs --check  validate the post files and stop
 // No dependencies. See content/PLAYBOOK.md for the post format.
-import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const SITE = "https://misocooks.org";
 const IMAGE = `${SITE}/assets/share.jpg`;
+// Photos are found by convention, so the daily task needs no image fields:
+// assets/cook/<slug>/hero.jpg is the ingredient, <n>.jpg is idea n. Both are
+// square JPEGs (hero 1024px, ideas 900px). A missing file falls back to the share image.
+const photo = (slug, name) => existsSync(join(root, "assets", "cook", slug, `${name}.jpg`)) ? `/assets/cook/${slug}/${name}.jpg` : null;
 // Hand-written pages outside /cook/ that the sitemap lists after the homepage.
 const PAGES = ["/support/", "/privacy/", "/terms/"];
 // Every link into the web app and the stores carries UTM parameters so GA4 can tell these pages apart.
@@ -66,6 +70,8 @@ function validate(post, file) {
   (post.faq || []).forEach((f, i) => { need(str(f.q, 10, 160), `faq ${i + 1}: q must be 10-160 chars`); need(str(f.a, 40, 700), `faq ${i + 1}: a must be 40-700 chars`); });
   need(post.related === undefined || (Array.isArray(post.related) && post.related.every(s => typeof s === "string")), "related must be a list of slugs");
   need(post.keywords === undefined || (Array.isArray(post.keywords) && post.keywords.every(s => typeof s === "string")), "keywords must be a list of strings");
+  need(post.heroAlt === undefined || str(post.heroAlt, 10, 160), "heroAlt must be 10-160 chars when present");
+  warn(existsSync(join(root, "assets", "cook", post.slug || "", "hero.jpg")), `no photos at assets/cook/${post.slug}/ (hero.jpg, 1.jpg ...); the page uses the share image`);
 
   if (post.keyword) {
     need(has(post.title || "", post.keyword), "title must contain the keyword");
@@ -135,7 +141,7 @@ const cta = l => `<section class="cook-cta">
       <p>Tell Miso what’s in your fridge and get a recipe built for you, one step at a time. Free to start, in your browser.</p>
       <a class="mise-cta" href="${l.app}">Get started</a>
     </section>`;
-const head = ({ title, description, url, type, jsonld }) => `<!doctype html>
+const head = ({ title, description, url, type, jsonld, image = IMAGE, imageSize = [1200, 630] }) => `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -148,15 +154,15 @@ const head = ({ title, description, url, type, jsonld }) => `<!doctype html>
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:type" content="${type}">
   <meta property="og:url" content="${url}">
-  <meta property="og:image" content="${IMAGE}">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image" content="${image}">
+  <meta property="og:image:width" content="${imageSize[0]}">
+  <meta property="og:image:height" content="${imageSize[1]}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/miso.png">
   <link rel="apple-touch-icon" href="/assets/miso.png">
   <link rel="preload" href="/assets/nunito.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.min.css?v=4">
-  <link rel="stylesheet" href="/cook.min.css?v=2">
+  <link rel="stylesheet" href="/cook.min.css?v=3">
   <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 ${ga}
 </head>`;
@@ -172,19 +178,23 @@ for (const post of posts) {
   const related = (post.related || []).map(s => bySlug.get(s)).filter(Boolean).filter(p => p.slug !== post.slug);
   const fallback = posts.filter(p => p.slug !== post.slug && !related.includes(p)).slice(0, 3 - related.length);
   const more = [...related, ...fallback];
+  const hero = photo(post.slug, "hero");
+  const heroUrl = hero ? SITE + hero : IMAGE;
+  const dish = i => photo(post.slug, i + 1);
+  const dishUrl = i => dish(i) ? SITE + dish(i) : heroUrl;
   const jsonld = { "@context": "https://schema.org", "@graph": [
-    { "@type": "Article", "@id": `${url}#article`, headline: post.title, description: post.description, image: IMAGE,
+    { "@type": "Article", "@id": `${url}#article`, headline: post.title, description: post.description, image: heroUrl,
       datePublished: post.date, dateModified: post.updated || post.date, inLanguage: "en", mainEntityOfPage: url,
       keywords: [post.keyword, ...(post.keywords || [])].join(", "),
       author: { "@type": "Organization", name: "Mise", url: `${SITE}/` }, publisher: org },
     crumbs([["Miso", `${SITE}/`], ["Cooking ideas", `${SITE}/cook/`], [post.title, url]]),
     { "@type": "ItemList", name: post.title, itemListElement: post.ideas.map((idea, i) => ({ "@type": "ListItem", position: i + 1, item: {
-      "@type": "Recipe", name: idea.name, url: `${url}#${ideaId(idea, i)}`, description: idea.summary, image: IMAGE, author: { "@type": "Organization", name: "Mise", url: `${SITE}/` },
+      "@type": "Recipe", name: idea.name, url: `${url}#${ideaId(idea, i)}`, description: idea.summary, image: dishUrl(i), author: { "@type": "Organization", name: "Mise", url: `${SITE}/` },
       datePublished: post.date, totalTime: `PT${idea.minutes}M`, recipeYield: `${idea.serves || 2} servings`, recipeCategory: "Dinner",
       recipeIngredient: idea.ingredients, recipeInstructions: idea.steps.map(text => ({ "@type": "HowToStep", text })) } })) },
     { "@type": "FAQPage", mainEntity: post.faq.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
   ] };
-  const html = `${head({ title: post.title, description: post.description, url, type: "article", jsonld })}
+  const html = `${head({ title: post.title, description: post.description, url, type: "article", jsonld, image: heroUrl, imageSize: hero ? [1024, 1024] : [1200, 630] })}
 <body class="mise-landing cook">
   ${icons}
   ${header(l)}
@@ -192,14 +202,14 @@ for (const post of posts) {
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Miso</a> › <a href="/cook/">Cooking ideas</a></nav>
     <h1>${esc(post.title)}</h1>
     <p class="byline">By Miso, the chef cat in Mise · <time datetime="${post.date}">${prettyDate(post.date)}</time> · ${post.ideas.length} ideas</p>
-${post.intro.map(p => `    <p>${esc(p)}</p>`).join("\n")}
+${hero ? `    <img class="hero" src="${hero}" width="1024" height="1024" alt="${esc(post.heroAlt || post.keyword)}" fetchpriority="high" decoding="async">\n` : ""}${post.intro.map(p => `    <p>${esc(p)}</p>`).join("\n")}
     <nav class="picks" aria-label="Ideas on this page">
       <h2>On this page</h2>
       <ol>${post.ideas.map((idea, i) => `<li><a href="#${ideaId(idea, i)}">${esc(idea.name)}</a> · ${idea.minutes} min</li>`).join("")}</ol>
     </nav>
 ${post.ideas.map((idea, i) => `    <section class="idea" id="${ideaId(idea, i)}">
       <h2>${i + 1}. ${esc(idea.name)}</h2>
-      <p class="stats"><span><svg class="icon" aria-hidden="true"><use href="#clock"/></svg> ${idea.minutes} min</span><span><svg class="icon" aria-hidden="true"><use href="#serves"/></svg> ${idea.serves || 2} servings</span></p>
+${dish(i) ? `      <img class="dish" src="${dish(i)}" width="900" height="900" alt="${esc(idea.name)}" loading="lazy" decoding="async">\n` : ""}      <p class="stats"><span><svg class="icon" aria-hidden="true"><use href="#clock"/></svg> ${idea.minutes} min</span><span><svg class="icon" aria-hidden="true"><use href="#serves"/></svg> ${idea.serves || 2} servings</span></p>
       <p>${esc(idea.summary)}</p>
       <h3>Ingredients</h3>
       <ul>${idea.ingredients.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
@@ -240,7 +250,7 @@ ${more.length ? `    <section class="related"><h2>More ideas</h2><ul>${more.map(
     <p>Not sure what to cook with the ingredients you have? Start with whatever is in the fridge. Each page below takes one ingredient or one situation, like a pack of ground beef or an empty-looking pantry, and gives you a handful of dinners with real ingredient lists and steps.</p>
     <p>When you want a recipe built around exactly what you have, tell Miso, the chef cat in Mise. Miso turns your ingredients into a personal recipe and cooks along with you one step at a time.</p>
     <ul class="post-list">
-${posts.map(p => `      <li><h2><a href="/cook/${p.slug}/">${esc(p.title)}</a></h2><p>${esc(p.description)}</p><time datetime="${p.date}">${prettyDate(p.date)}</time></li>`).join("\n")}
+${posts.map(p => `      <li>${photo(p.slug, "hero") ? `<a href="/cook/${p.slug}/" tabindex="-1" aria-hidden="true"><img src="${photo(p.slug, "hero")}" width="88" height="88" alt="" loading="lazy" decoding="async"></a>` : ""}<div><h2><a href="/cook/${p.slug}/">${esc(p.title)}</a></h2><p>${esc(p.description)}</p><time datetime="${p.date}">${prettyDate(p.date)}</time></div></li>`).join("\n")}
     </ul>
     ${cta(l)}
   </main>

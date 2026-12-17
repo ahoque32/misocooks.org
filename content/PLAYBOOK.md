@@ -145,6 +145,10 @@ End your run report with one line from the file: Search Console clicks
 and impressions, GA4 sessions, the indexed count, and the `attention`
 items. If the file is missing or stale, say that instead.
 
+## Photos
+
+Each post can have photos at `assets/cook/<slug>/`: `hero.jpg` (the ingredient, 1024 square) and `1.jpg`, `2.jpg` ... (one finished dish per idea, 900 square, numbered in the order of `ideas`). The build finds them by convention: the hero becomes the page image, the `og:image` and the Article image, each dish photo becomes its idea's Recipe image, and a missing file falls back to `assets/share.jpg`. The optional `heroAlt` field in the post JSON is the hero's alt text. This task does not make photos: publish without them and the page still validates (the build prints a warning). Photos are added in batches from the Figma file "Miso cook images" in the house style: speckled off-white stoneware on a plain warm cream linen background, slightly elevated three-quarter angle, soft daylight from the upper left, no props, no text, no hands.
+
 ## Never
 
 - Never hand-edit `index.html`, `style.css`, `landing.js`,

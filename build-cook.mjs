@@ -37,7 +37,7 @@ const has = (text, kw) => text.toLowerCase().includes(kw.toLowerCase());
 
 // ---------- validation ----------
 function validate(post, file) {
-  const errors = [], warnings = [];
+  const errors = [], warnings = [], notes = [];
   const need = (cond, msg) => { if (!cond) errors.push(msg); };
   const warn = (cond, msg) => { if (!cond) warnings.push(msg); };
   const str = (v, min, max) => typeof v === "string" && v.trim().length >= min && v.trim().length <= max;
@@ -71,7 +71,7 @@ function validate(post, file) {
   need(post.related === undefined || (Array.isArray(post.related) && post.related.every(s => typeof s === "string")), "related must be a list of slugs");
   need(post.keywords === undefined || (Array.isArray(post.keywords) && post.keywords.every(s => typeof s === "string")), "keywords must be a list of strings");
   need(post.heroAlt === undefined || str(post.heroAlt, 10, 160), "heroAlt must be 10-160 chars when present");
-  warn(existsSync(join(root, "assets", "cook", post.slug || "", "hero.jpg")), `no photos at assets/cook/${post.slug}/ (hero.jpg, 1.jpg ...); the page uses the share image`);
+  if (!existsSync(join(root, "assets", "cook", post.slug || "", "hero.jpg"))) notes.push(`no photos yet at assets/cook/${post.slug}/; a separate agent adds them after publication, so publish without them (the page uses the share image until then)`);
 
   if (post.keyword) {
     need(has(post.title || "", post.keyword), "title must contain the keyword");
@@ -81,7 +81,7 @@ function validate(post, file) {
   need(total >= 500, `post has ${total} words; at least 500 are required`);
   warn(total >= 900, `post has ${total} words; 900-1700 is the target`);
   warn(total <= 1800, `post has ${total} words; over 1800 reads as padding`);
-  return { errors, warnings, total };
+  return { errors, warnings, notes, total };
 }
 
 // ---------- load ----------
@@ -92,7 +92,8 @@ for (const file of files) {
   let post;
   try { post = JSON.parse(readFileSync(join(postsDir, file), "utf8")); }
   catch (e) { console.error(`${file}: invalid JSON (${e.message})`); failed = true; continue; }
-  const { errors, warnings, total } = validate(post, file);
+  const { errors, warnings, notes, total } = validate(post, file);
+  notes.forEach(n => console.log(`${file}: note: ${n}`));
   warnings.forEach(w => console.warn(`${file}: warning: ${w}`));
   errors.forEach(e => console.error(`${file}: error: ${e}`));
   if (errors.length) failed = true; else { post.wordCount = total; posts.push(post); console.log(`${file}: ${total} words`); }

@@ -1,29 +1,29 @@
 {
-  "generatedAt": "2026-12-17T09:34:10.478Z",
+  "generatedAt": "2026-12-18T09:34:30.181Z",
   "credentials": "GOOGLE_SERVICE_ACCOUNT_KEY",
   "windows": {
     "searchConsole": {
-      "start": "2026-11-18",
-      "end": "2026-12-15"
+      "start": "2026-11-19",
+      "end": "2026-12-16"
     },
     "analytics": {
-      "start": "2026-11-20",
-      "end": "2026-12-17"
+      "start": "2026-11-21",
+      "end": "2026-12-18"
     }
   },
   "searchConsole": {
     "totals": {
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 6,
       "ctr": 0,
       "position": 3
     },
     "sitemap": {
       "path": "https://misocooks.org/sitemap.xml",
-      "lastDownloaded": "2026-12-17T00:45:45.761Z",
+      "lastDownloaded": "2026-12-18T02:27:58.726Z",
       "errors": 0,
       "warnings": 0,
-      "submitted": 9,
+      "submitted": 10,
       "indexed": 0
     },
     "inspections": {
@@ -38,6 +38,12 @@
         "coverage": "Submitted and indexed",
         "lastCrawl": "2026-12-16T17:36:09Z",
         "canonical": "https://misocooks.org/cook/"
+      },
+      "https://misocooks.org/cook/easy-ground-beef-recipes-with-few-ingredients/": {
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "lastCrawl": "2026-12-17T16:38:10Z",
+        "canonical": "https://misocooks.org/cook/easy-ground-beef-recipes-with-few-ingredients/"
       },
       "https://misocooks.org/cook/what-to-cook-with-shredded-chicken/": {
         "verdict": "PASS",
@@ -68,7 +74,7 @@
       {
         "url": "https://misocooks.org/",
         "clicks": 0,
-        "impressions": 5,
+        "impressions": 6,
         "ctr": 0,
         "position": 3
       }
@@ -77,14 +83,14 @@
   },
   "analytics": {
     "totals": {
-      "sessions": 50,
-      "users": 44
+      "sessions": 61,
+      "users": 55
     },
     "channels": [
       {
         "channel": "Direct",
-        "sessions": 49,
-        "users": 43
+        "sessions": 60,
+        "users": 54
       },
       {
         "channel": "Organic Social",
@@ -95,9 +101,9 @@
     "pages": [
       {
         "path": "/",
-        "sessions": 47,
-        "users": 41,
-        "engagementRate": 25.5
+        "sessions": 58,
+        "users": 52,
+        "engagementRate": 22.4
       },
       {
         "path": "/cook/what-to-cook-with-eggs/",
@@ -110,6 +116,12 @@
         "sessions": 3,
         "users": 3,
         "engagementRate": 66.7
+      },
+      {
+        "path": "/cook/easy-ground-beef-recipes-with-few-ingredients/",
+        "sessions": 1,
+        "users": 1,
+        "engagementRate": 100
       },
       {
         "path": "/cook/what-to-cook-with-chicken-breast/",
@@ -145,10 +157,27 @@
   },
   "posts": [
     {
+      "slug": "easy-ground-beef-recipes-with-few-ingredients",
+      "title": "Easy Ground Beef Recipes With Few Ingredients: 6 Dinners",
+      "date": "2026-12-17",
+      "liveDays": 1,
+      "url": "https://misocooks.org/cook/easy-ground-beef-recipes-with-few-ingredients/",
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": null,
+      "sessions": 1,
+      "users": 1,
+      "indexed": true,
+      "coverage": "Submitted and indexed",
+      "topQueries": [],
+      "attention": []
+    },
+    {
       "slug": "what-to-cook-with-shredded-chicken",
       "title": "What to Cook With Shredded Chicken: 6 Easy Dinners",
       "date": "2026-12-16",
-      "liveDays": 1,
+      "liveDays": 2,
       "url": "https://misocooks.org/cook/what-to-cook-with-shredded-chicken/",
       "clicks": 0,
       "impressions": 0,
@@ -165,7 +194,7 @@
       "slug": "what-to-cook-with-ground-beef",
       "title": "What to Cook With Ground Beef: 7 Easy Dinners",
       "date": "2026-12-15",
-      "liveDays": 2,
+      "liveDays": 3,
       "url": "https://misocooks.org/cook/what-to-cook-with-ground-beef/",
       "clicks": 0,
       "impressions": 0,
@@ -182,7 +211,7 @@
       "slug": "what-to-cook-with-chicken-breast",
       "title": "What to Cook With Chicken Breast: 6 Easy Dinners",
       "date": "2026-12-15",
-      "liveDays": 2,
+      "liveDays": 3,
       "url": "https://misocooks.org/cook/what-to-cook-with-chicken-breast/",
       "clicks": 0,
       "impressions": 0,
@@ -199,7 +228,7 @@
       "slug": "what-to-cook-with-eggs",
       "title": "What to Cook With Eggs: 7 Easy Dinners for Tonight",
       "date": "2026-12-14",
-      "liveDays": 3,
+      "liveDays": 4,
       "url": "https://misocooks.org/cook/what-to-cook-with-eggs/",
       "clicks": 0,
       "impressions": 0,

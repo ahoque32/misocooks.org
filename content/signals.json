@@ -1,29 +1,29 @@
 {
-  "generatedAt": "2026-12-18T09:34:30.181Z",
+  "generatedAt": "2026-12-19T09:34:22.759Z",
   "credentials": "GOOGLE_SERVICE_ACCOUNT_KEY",
   "windows": {
     "searchConsole": {
-      "start": "2026-11-19",
-      "end": "2026-12-16"
+      "start": "2026-11-20",
+      "end": "2026-12-17"
     },
     "analytics": {
-      "start": "2026-11-21",
-      "end": "2026-12-18"
+      "start": "2026-11-22",
+      "end": "2026-12-19"
     }
   },
   "searchConsole": {
     "totals": {
       "clicks": 0,
-      "impressions": 6,
+      "impressions": 14,
       "ctr": 0,
-      "position": 3
+      "position": 33.5
     },
     "sitemap": {
       "path": "https://misocooks.org/sitemap.xml",
-      "lastDownloaded": "2026-12-18T02:27:58.726Z",
+      "lastDownloaded": "2026-12-19T02:55:40.317Z",
       "errors": 0,
       "warnings": 0,
-      "submitted": 10,
+      "submitted": 11,
       "indexed": 0
     },
     "inspections": {
@@ -38,6 +38,12 @@
         "coverage": "Submitted and indexed",
         "lastCrawl": "2026-12-16T17:36:09Z",
         "canonical": "https://misocooks.org/cook/"
+      },
+      "https://misocooks.org/cook/easy-chicken-recipes-for-dinner-with-few-ingredients/": {
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "lastCrawl": "2026-12-19T07:06:20Z",
+        "canonical": "https://misocooks.org/cook/easy-chicken-recipes-for-dinner-with-few-ingredients/"
       },
       "https://misocooks.org/cook/easy-ground-beef-recipes-with-few-ingredients/": {
         "verdict": "PASS",
@@ -74,23 +80,97 @@
       {
         "url": "https://misocooks.org/",
         "clicks": 0,
+        "impressions": 7,
+        "ctr": 0,
+        "position": 2.9
+      },
+      {
+        "url": "https://misocooks.org/cook/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 5
+      },
+      {
+        "url": "https://misocooks.org/cook/what-to-cook-with-eggs/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 13
+      },
+      {
+        "url": "https://misocooks.org/cook/what-to-cook-with-ground-beef/",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 9.5
+      },
+      {
+        "url": "https://misocooks.org/cook/what-to-cook-with-shredded-chicken/",
+        "clicks": 0,
         "impressions": 6,
         "ctr": 0,
-        "position": 3
+        "position": 73
       }
     ],
-    "queries": []
+    "queries": [
+      {
+        "query": "recipe with shredded chicken",
+        "clicks": 0,
+        "impressions": 1,
+        "position": 83,
+        "pages": [
+          "https://misocooks.org/cook/what-to-cook-with-shredded-chicken/"
+        ]
+      },
+      {
+        "query": "recipes with shaved chicken",
+        "clicks": 0,
+        "impressions": 1,
+        "position": 89,
+        "pages": [
+          "https://misocooks.org/cook/what-to-cook-with-shredded-chicken/"
+        ]
+      },
+      {
+        "query": "things to make with shredded chicken",
+        "clicks": 0,
+        "impressions": 1,
+        "position": 95,
+        "pages": [
+          "https://misocooks.org/cook/what-to-cook-with-shredded-chicken/"
+        ]
+      },
+      {
+        "query": "what can i make with shredded chicken",
+        "clicks": 0,
+        "impressions": 1,
+        "position": 81,
+        "pages": [
+          "https://misocooks.org/cook/what-to-cook-with-shredded-chicken/"
+        ]
+      },
+      {
+        "query": "what to.make with shredded chicken",
+        "clicks": 0,
+        "impressions": 1,
+        "position": 82,
+        "pages": [
+          "https://misocooks.org/cook/what-to-cook-with-shredded-chicken/"
+        ]
+      }
+    ]
   },
   "analytics": {
     "totals": {
-      "sessions": 61,
-      "users": 55
+      "sessions": 66,
+      "users": 60
     },
     "channels": [
       {
         "channel": "Direct",
-        "sessions": 60,
-        "users": 54
+        "sessions": 65,
+        "users": 59
       },
       {
         "channel": "Organic Social",
@@ -101,9 +181,9 @@
     "pages": [
       {
         "path": "/",
-        "sessions": 58,
-        "users": 52,
-        "engagementRate": 22.4
+        "sessions": 63,
+        "users": 57,
+        "engagementRate": 20.6
       },
       {
         "path": "/cook/what-to-cook-with-eggs/",
@@ -157,10 +237,27 @@
   },
   "posts": [
     {
+      "slug": "easy-chicken-recipes-for-dinner-with-few-ingredients",
+      "title": "Easy Chicken Recipes for Dinner With Few Ingredients: 6 Dinners",
+      "date": "2026-12-18",
+      "liveDays": 1,
+      "url": "https://misocooks.org/cook/easy-chicken-recipes-for-dinner-with-few-ingredients/",
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": null,
+      "sessions": 0,
+      "users": 0,
+      "indexed": true,
+      "coverage": "Submitted and indexed",
+      "topQueries": [],
+      "attention": []
+    },
+    {
       "slug": "easy-ground-beef-recipes-with-few-ingredients",
       "title": "Easy Ground Beef Recipes With Few Ingredients: 6 Dinners",
       "date": "2026-12-17",
-      "liveDays": 1,
+      "liveDays": 2,
       "url": "https://misocooks.org/cook/easy-ground-beef-recipes-with-few-ingredients/",
       "clicks": 0,
       "impressions": 0,
@@ -177,29 +274,35 @@
       "slug": "what-to-cook-with-shredded-chicken",
       "title": "What to Cook With Shredded Chicken: 6 Easy Dinners",
       "date": "2026-12-16",
-      "liveDays": 2,
+      "liveDays": 3,
       "url": "https://misocooks.org/cook/what-to-cook-with-shredded-chicken/",
       "clicks": 0,
-      "impressions": 0,
+      "impressions": 6,
       "ctr": 0,
-      "position": null,
+      "position": 73,
       "sessions": 0,
       "users": 0,
       "indexed": true,
       "coverage": "Submitted and indexed",
-      "topQueries": [],
+      "topQueries": [
+        "recipe with shredded chicken",
+        "recipes with shaved chicken",
+        "things to make with shredded chicken",
+        "what can i make with shredded chicken",
+        "what to.make with shredded chicken"
+      ],
       "attention": []
     },
     {
       "slug": "what-to-cook-with-ground-beef",
       "title": "What to Cook With Ground Beef: 7 Easy Dinners",
       "date": "2026-12-15",
-      "liveDays": 3,
+      "liveDays": 4,
       "url": "https://misocooks.org/cook/what-to-cook-with-ground-beef/",
       "clicks": 0,
-      "impressions": 0,
+      "impressions": 2,
       "ctr": 0,
-      "position": null,
+      "position": 9.5,
       "sessions": 1,
       "users": 1,
       "indexed": true,
@@ -211,7 +314,7 @@
       "slug": "what-to-cook-with-chicken-breast",
       "title": "What to Cook With Chicken Breast: 6 Easy Dinners",
       "date": "2026-12-15",
-      "liveDays": 3,
+      "liveDays": 4,
       "url": "https://misocooks.org/cook/what-to-cook-with-chicken-breast/",
       "clicks": 0,
       "impressions": 0,
@@ -228,12 +331,12 @@
       "slug": "what-to-cook-with-eggs",
       "title": "What to Cook With Eggs: 7 Easy Dinners for Tonight",
       "date": "2026-12-14",
-      "liveDays": 4,
+      "liveDays": 5,
       "url": "https://misocooks.org/cook/what-to-cook-with-eggs/",
       "clicks": 0,
-      "impressions": 0,
+      "impressions": 1,
       "ctr": 0,
-      "position": null,
+      "position": 13,
       "sessions": 4,
       "users": 2,
       "indexed": true,

@@ -8,6 +8,7 @@ on:
       - "support/index.html"
       - "privacy/index.html"
       - "terms/index.html"
+      - "featured-in/index.html"
   workflow_dispatch:
     inputs:
       urls:

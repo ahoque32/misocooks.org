@@ -1,0 +1,6 @@
+<svg width="140" height="24" viewBox="0 0 140 24" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="support-hype-star-light-v2-title">
+  <title id="support-hype-star-light-v2-title">Verified</title>
+  <rect x="0.5" y="0.5" width="139" height="23" rx="5.5" fill="#FFFEFA" stroke="#17201E"/>
+  <path d="M5 7H19V25H42V32H56V58H42V39H19V58H5V7ZM47 3L51 16L62 20L51 24L47 37L43 24L32 20L43 16L47 3Z" transform="translate(2.5 2.5) scale(0.29)" fill="#17201E"/>
+  <text x="25" y="15.5" fill="#17201E" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700">Verified</text>
+</svg>

@@ -18,7 +18,7 @@ const IMAGE = `${SITE}/assets/share.jpg`;
 // square JPEGs (hero 1024px, ideas 900px). A missing file falls back to the share image.
 const photo = (slug, name) => existsSync(join(root, "assets", "cook", slug, `${name}.jpg`)) ? `/assets/cook/${slug}/${name}.jpg` : null;
 // Hand-written pages outside /cook/ that the sitemap lists after the homepage.
-const PAGES = ["/support/", "/privacy/", "/terms/"];
+const PAGES = ["/support/", "/privacy/", "/terms/", "/featured-in/"];
 // Every link into the web app and the stores carries UTM parameters so GA4 can tell these pages apart.
 const utm = campaign => `utm_source=misocooks&amp;utm_medium=cook&amp;utm_campaign=${campaign}`;
 const links = campaign => ({
@@ -133,7 +133,7 @@ const footer = l => `<footer>
     <div class="mise-width mise-links">
       <div><h3>Mise</h3><a href="${l.app}">Get started</a><a href="/#recipes">Recipes</a><a href="/cook/">Cooking ideas</a><a href="${l.plus}">Mise Plus</a></div>
       <div><h3>Get the app</h3><a href="${l.ios}">iOS</a><a href="${l.android}">Android</a></div>
-      <div><h3>Help &amp; support</h3><a href="/#faq">FAQ</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+      <div><h3>Help &amp; support</h3><a href="/#faq">FAQ</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/featured-in/">Featured In</a></div>
     </div>
     <div class="mise-width copyright">© ${new Date().getUTCFullYear()} Digital Dojo LLC</div>
   </footer>`;

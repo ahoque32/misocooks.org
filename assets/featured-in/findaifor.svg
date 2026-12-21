@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#7c3aed"/>
+  <!-- Compass / search ring -->
+  <circle cx="28" cy="28" r="12" stroke="#fff" stroke-width="3.5" fill="none"/>
+  <!-- Search handle -->
+  <path d="M37.5 37.5L46 46" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- AI spark / pointer accent -->
+  <path d="M28 18.5L30.2 24.8L36.5 27L30.2 29.2L28 35.5L25.8 29.2L19.5 27L25.8 24.8L28 18.5Z" fill="#ddd6fe"/>
+</svg>

@@ -18,6 +18,10 @@ Pages under `/cook/` answer searches such as "what to cook with eggs" with a sho
 
 `support/index.html`, `privacy/index.html` and `terms/index.html` are hand-written like `index.html`. They share the header, footer and stylesheets of the `/cook/` pages (the `legal` rules at the end of `cook.css`), and `build-cook.mjs` lists them in `sitemap.xml` through its `PAGES` constant. The privacy and terms pages carry the policy and terms published for the app word for word; when either changes, update the page, its `Last updated` line and the `dateModified` in its JSON-LD.
 
+## Featured In
+
+`/featured-in/` lists live directory pages for Mise. The listings live in `content/featured-in.json`. Edit that file, then run `node build-featured-in.mjs` to rewrite `featured-in/index.html`. Set `visible` to false to hide an entry. Only `status: "live"` entries with `section: "featured"` belong in the featured groups. Directories that still need a link back use `section: "partners"`. Scheduled launches, pending submissions, and our own profiles stay in the file with `visible` set to false. After editing `featured-in.css`, run `./minify.sh`. `build-cook.mjs` keeps `/featured-in/` in `sitemap.xml`.
+
 ## Preview and publish
 
 Run `python3 -m http.server 8000 --bind 127.0.0.1` from this folder and open [the local preview](http://127.0.0.1:8000/). Check the layout on mobile and desktop. Try swiping a photo, choosing a recipe with the arrow buttons, viewing the ingredients, and closing the dialog with Escape.

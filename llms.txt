@@ -16,6 +16,7 @@ Mise is free to download with optional in-app purchases. It runs on the web, iOS
 - [Help & support](https://misocooks.org/support/): common questions about Mise and how to reach the team by email
 - [Privacy policy](https://misocooks.org/privacy/): what Mise collects, what stays on your device, and how to delete your data
 - [Terms of use](https://misocooks.org/terms/): who can use Mise, AI-generated recipes and pictures, optional accounts, Mise Plus subscriptions and refunds
+- [Featured In](https://misocooks.org/featured-in/): live directory and launch listings for Mise
 
 <!-- cook:start -->
 ## Cooking ideas

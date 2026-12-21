@@ -188,7 +188,7 @@ const html = `<!doctype html>
     <h1>Featured In</h1>
     <p class="byline">Mise · Digital Dojo LLC</p>
     <p>Mise is the cooking app. Miso is the chef cat. These are live directory and launch listings for the app. They are product pages, not press coverage.</p>
-    <p>Open a card to see the listing. Names follow the title each directory uses, so some pages say Miso Cooks, some say Mise, and many say Mise by Miso Cooks.</p>
+    <p>Each card links to the listing. Names follow the title each directory uses, so some pages say Miso Cooks, some say Mise, and many say Mise by Miso Cooks.</p>
     ${categoryBlocks}
     ${optionalSection("upcoming", "Upcoming launches", "These launches are scheduled and are not live yet.", upcoming)}
     ${optionalSection("partners", "Directory Partners &amp; Resources", "These directories are not featuring Mise yet. A free listing asks for a visible link back. They are listed here so the link can be checked, and they are not presented as current features.", partners)}

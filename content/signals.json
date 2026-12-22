@@ -1,29 +1,29 @@
 {
-  "generatedAt": "2026-12-21T09:34:22.067Z",
+  "generatedAt": "2026-12-22T09:34:37.716Z",
   "credentials": "GOOGLE_SERVICE_ACCOUNT_KEY",
   "windows": {
     "searchConsole": {
-      "start": "2026-11-22",
-      "end": "2026-12-19"
+      "start": "2026-11-23",
+      "end": "2026-12-20"
     },
     "analytics": {
-      "start": "2026-11-24",
-      "end": "2026-12-21"
+      "start": "2026-11-25",
+      "end": "2026-12-22"
     }
   },
   "searchConsole": {
     "totals": {
       "clicks": 1,
-      "impressions": 49,
-      "ctr": 2,
-      "position": 36.5
+      "impressions": 83,
+      "ctr": 1.2,
+      "position": 32.6
     },
     "sitemap": {
       "path": "https://misocooks.org/sitemap.xml",
-      "lastDownloaded": "2026-12-21T01:58:11.900Z",
+      "lastDownloaded": "2026-12-22T01:13:36.582Z",
       "errors": 0,
       "warnings": 0,
-      "submitted": 13,
+      "submitted": 15,
       "indexed": 0
     },
     "inspections": {
@@ -39,9 +39,15 @@
         "lastCrawl": "2026-12-16T17:36:09Z",
         "canonical": "https://misocooks.org/cook/"
       },
+      "https://misocooks.org/cook/what-to-cook-with-leftover-rotisserie-chicken/": {
+        "verdict": "NEUTRAL",
+        "coverage": "URL is unknown to Google",
+        "lastCrawl": null,
+        "canonical": null
+      },
       "https://misocooks.org/cook/what-to-cook-with-ground-turkey/": {
         "verdict": "NEUTRAL",
-        "coverage": "Discovered - currently not indexed",
+        "coverage": "URL is unknown to Google",
         "lastCrawl": null,
         "canonical": null
       },
@@ -92,37 +98,44 @@
       {
         "url": "https://misocooks.org/cook/easy-ground-beef-recipes-with-few-ingredients/",
         "clicks": 1,
-        "impressions": 14,
-        "ctr": 7.1,
-        "position": 8.9
+        "impressions": 26,
+        "ctr": 3.8,
+        "position": 8.4
+      },
+      {
+        "url": "http://misocooks.org/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 2
       },
       {
         "url": "https://misocooks.org/",
         "clicks": 0,
-        "impressions": 9,
+        "impressions": 11,
         "ctr": 0,
-        "position": 3.2
+        "position": 3
       },
       {
         "url": "https://misocooks.org/cook/",
         "clicks": 0,
-        "impressions": 1,
+        "impressions": 2,
         "ctr": 0,
-        "position": 5
+        "position": 4
       },
       {
         "url": "https://misocooks.org/cook/easy-chicken-recipes-for-dinner-with-few-ingredients/",
         "clicks": 0,
-        "impressions": 1,
+        "impressions": 15,
         "ctr": 0,
-        "position": 9
+        "position": 29.9
       },
       {
         "url": "https://misocooks.org/cook/what-to-cook-with-chicken-breast/",
         "clicks": 0,
-        "impressions": 2,
+        "impressions": 3,
         "ctr": 0,
-        "position": 60
+        "position": 62.7
       },
       {
         "url": "https://misocooks.org/cook/what-to-cook-with-eggs/",
@@ -141,33 +154,51 @@
       {
         "url": "https://misocooks.org/cook/what-to-cook-with-shredded-chicken/",
         "clicks": 0,
-        "impressions": 18,
+        "impressions": 22,
         "ctr": 0,
-        "position": 77.6
+        "position": 77.5
       },
       {
         "url": "https://misocooks.org/support/",
         "clicks": 0,
-        "impressions": 2,
+        "impressions": 3,
         "ctr": 0,
-        "position": 7.5
+        "position": 8.3
       }
     ],
     "queries": [
       {
         "query": "easy ground beef recipes with few ingredients",
         "clicks": 1,
-        "impressions": 14,
-        "position": 8.9,
+        "impressions": 26,
+        "position": 8.4,
         "pages": [
           "https://misocooks.org/cook/easy-ground-beef-recipes-with-few-ingredients/"
         ]
       },
       {
+        "query": "easy chicken recipes for dinner with few ingredients",
+        "clicks": 0,
+        "impressions": 14,
+        "position": 27.7,
+        "pages": [
+          "https://misocooks.org/cook/easy-chicken-recipes-for-dinner-with-few-ingredients/"
+        ]
+      },
+      {
         "query": "recipe with shredded chicken",
         "clicks": 0,
-        "impressions": 4,
-        "position": 80.3,
+        "impressions": 5,
+        "position": 80.4,
+        "pages": [
+          "https://misocooks.org/cook/what-to-cook-with-shredded-chicken/"
+        ]
+      },
+      {
+        "query": "dinner recipes using shredded chicken",
+        "clicks": 0,
+        "impressions": 2,
+        "position": 70.5,
         "pages": [
           "https://misocooks.org/cook/what-to-cook-with-shredded-chicken/"
         ]
@@ -191,10 +222,10 @@
         ]
       },
       {
-        "query": "easy chicken recipes for dinner with few ingredients",
+        "query": "easy chicken dinner recipes with few ingredients",
         "clicks": 0,
         "impressions": 1,
-        "position": 9,
+        "position": 61,
         "pages": [
           "https://misocooks.org/cook/easy-chicken-recipes-for-dinner-with-few-ingredients/"
         ]
@@ -308,10 +339,28 @@
         ]
       },
       {
+        "query": "what to cook chicken breast with",
+        "clicks": 0,
+        "impressions": 1,
+        "position": 68,
+        "pages": [
+          "https://misocooks.org/cook/what-to-cook-with-chicken-breast/"
+        ]
+      },
+      {
         "query": "what to.make with shredded chicken",
         "clicks": 0,
         "impressions": 1,
         "position": 82,
+        "pages": [
+          "https://misocooks.org/cook/what-to-cook-with-shredded-chicken/"
+        ]
+      },
+      {
+        "query": "with shredded chicken",
+        "clicks": 0,
+        "impressions": 1,
+        "position": 87,
         "pages": [
           "https://misocooks.org/cook/what-to-cook-with-shredded-chicken/"
         ]
@@ -320,14 +369,14 @@
   },
   "analytics": {
     "totals": {
-      "sessions": 86,
-      "users": 79
+      "sessions": 103,
+      "users": 91
     },
     "channels": [
       {
         "channel": "Direct",
-        "sessions": 83,
-        "users": 76
+        "sessions": 100,
+        "users": 88
       },
       {
         "channel": "Organic Search",
@@ -348,9 +397,9 @@
     "pages": [
       {
         "path": "/",
-        "sessions": 77,
-        "users": 71,
-        "engagementRate": 23.4
+        "sessions": 93,
+        "users": 83,
+        "engagementRate": 22.6
       },
       {
         "path": "/cook/",
@@ -371,16 +420,16 @@
         "engagementRate": 80
       },
       {
+        "path": "/support/",
+        "sessions": 5,
+        "users": 5,
+        "engagementRate": 100
+      },
+      {
         "path": "/privacy/",
         "sessions": 4,
         "users": 4,
         "engagementRate": 75
-      },
-      {
-        "path": "/support/",
-        "sessions": 4,
-        "users": 4,
-        "engagementRate": 100
       },
       {
         "path": "/cook/what-to-cook-with-chicken-breast/",
@@ -423,15 +472,38 @@
         "sessions": 1,
         "users": 1,
         "engagementRate": 100
+      },
+      {
+        "path": "/featured-in/",
+        "sessions": 1,
+        "users": 1,
+        "engagementRate": 0
       }
     ]
   },
   "posts": [
     {
+      "slug": "what-to-cook-with-leftover-rotisserie-chicken",
+      "title": "What to Cook With Leftover Rotisserie Chicken: 6 Dinners",
+      "date": "2026-12-21",
+      "liveDays": 1,
+      "url": "https://misocooks.org/cook/what-to-cook-with-leftover-rotisserie-chicken/",
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": null,
+      "sessions": 0,
+      "users": 0,
+      "indexed": false,
+      "coverage": "URL is unknown to Google",
+      "topQueries": [],
+      "attention": []
+    },
+    {
       "slug": "what-to-cook-with-ground-turkey",
       "title": "What to Cook With Ground Turkey: 6 Easy Dinners",
       "date": "2026-12-20",
-      "liveDays": 1,
+      "liveDays": 2,
       "url": "https://misocooks.org/cook/what-to-cook-with-ground-turkey/",
       "clicks": 0,
       "impressions": 0,
@@ -440,7 +512,7 @@
       "sessions": 1,
       "users": 1,
       "indexed": false,
-      "coverage": "Discovered - currently not indexed",
+      "coverage": "URL is unknown to Google",
       "topQueries": [],
       "attention": []
     },
@@ -448,7 +520,7 @@
       "slug": "what-can-i-make-with-ground-chicken",
       "title": "What Can I Make With Ground Chicken? 6 Easy Dinners",
       "date": "2026-12-19",
-      "liveDays": 2,
+      "liveDays": 3,
       "url": "https://misocooks.org/cook/what-can-i-make-with-ground-chicken/",
       "clicks": 0,
       "impressions": 0,
@@ -465,18 +537,19 @@
       "slug": "easy-chicken-recipes-for-dinner-with-few-ingredients",
       "title": "Easy Chicken Recipes for Dinner With Few Ingredients: 6 Dinners",
       "date": "2026-12-18",
-      "liveDays": 3,
+      "liveDays": 4,
       "url": "https://misocooks.org/cook/easy-chicken-recipes-for-dinner-with-few-ingredients/",
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 15,
       "ctr": 0,
-      "position": 9,
+      "position": 29.9,
       "sessions": 2,
       "users": 2,
       "indexed": true,
       "coverage": "Submitted and indexed",
       "topQueries": [
-        "easy chicken recipes for dinner with few ingredients"
+        "easy chicken recipes for dinner with few ingredients",
+        "easy chicken dinner recipes with few ingredients"
       ],
       "attention": []
     },
@@ -484,12 +557,12 @@
       "slug": "easy-ground-beef-recipes-with-few-ingredients",
       "title": "Easy Ground Beef Recipes With Few Ingredients: 6 Dinners",
       "date": "2026-12-17",
-      "liveDays": 4,
+      "liveDays": 5,
       "url": "https://misocooks.org/cook/easy-ground-beef-recipes-with-few-ingredients/",
       "clicks": 1,
-      "impressions": 14,
-      "ctr": 7.1,
-      "position": 8.9,
+      "impressions": 26,
+      "ctr": 3.8,
+      "position": 8.4,
       "sessions": 5,
       "users": 4,
       "indexed": true,
@@ -503,22 +576,22 @@
       "slug": "what-to-cook-with-shredded-chicken",
       "title": "What to Cook With Shredded Chicken: 6 Easy Dinners",
       "date": "2026-12-16",
-      "liveDays": 5,
+      "liveDays": 6,
       "url": "https://misocooks.org/cook/what-to-cook-with-shredded-chicken/",
       "clicks": 0,
-      "impressions": 18,
+      "impressions": 22,
       "ctr": 0,
-      "position": 77.6,
+      "position": 77.5,
       "sessions": 2,
       "users": 2,
       "indexed": true,
       "coverage": "Submitted and indexed",
       "topQueries": [
         "recipe with shredded chicken",
+        "dinner recipes using shredded chicken",
         "what can i make with shredded chicken",
         "dinners with shredded chicken",
-        "food to make with shredded chicken",
-        "meals with shredded chicken"
+        "food to make with shredded chicken"
       ],
       "attention": []
     },
@@ -526,7 +599,7 @@
       "slug": "what-to-cook-with-ground-beef",
       "title": "What to Cook With Ground Beef: 7 Easy Dinners",
       "date": "2026-12-15",
-      "liveDays": 6,
+      "liveDays": 7,
       "url": "https://misocooks.org/cook/what-to-cook-with-ground-beef/",
       "clicks": 0,
       "impressions": 4,
@@ -545,19 +618,20 @@
       "slug": "what-to-cook-with-chicken-breast",
       "title": "What to Cook With Chicken Breast: 6 Easy Dinners",
       "date": "2026-12-15",
-      "liveDays": 6,
+      "liveDays": 7,
       "url": "https://misocooks.org/cook/what-to-cook-with-chicken-breast/",
       "clicks": 0,
-      "impressions": 2,
+      "impressions": 3,
       "ctr": 0,
-      "position": 60,
+      "position": 62.7,
       "sessions": 3,
       "users": 3,
       "indexed": true,
       "coverage": "Submitted and indexed",
       "topQueries": [
         "what goes good with chicken breast",
-        "what goes well with chicken breast"
+        "what goes well with chicken breast",
+        "what to cook chicken breast with"
       ],
       "attention": []
     },
@@ -565,7 +639,7 @@
       "slug": "what-to-cook-with-eggs",
       "title": "What to Cook With Eggs: 7 Easy Dinners for Tonight",
       "date": "2026-12-14",
-      "liveDays": 7,
+      "liveDays": 8,
       "url": "https://misocooks.org/cook/what-to-cook-with-eggs/",
       "clicks": 0,
       "impressions": 1,

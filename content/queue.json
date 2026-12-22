@@ -104,7 +104,9 @@
       ],
       "volume": 1900,
       "kd": 33,
-      "status": "todo"
+      "status": "done",
+      "slug": "what-to-cook-with-salmon",
+      "date": "2026-12-22"
     },
     {
       "keyword": "pantry meals",

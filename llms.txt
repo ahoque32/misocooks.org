@@ -22,6 +22,7 @@ Mise is free to download with optional in-app purchases. It runs on the web, iOS
 ## Cooking ideas
 
 - [What to cook with the ingredients you have](https://misocooks.org/cook/): every idea page
+- [What to Cook With Salmon: 6 Easy Dinners for Tonight](https://misocooks.org/cook/what-to-cook-with-salmon/): Wondering what to cook with salmon? Six quick dinners, from sheet pan salmon to salmon patties, each with honest amounts, times and steps.
 - [What to Cook With Leftover Rotisserie Chicken: 6 Dinners](https://misocooks.org/cook/what-to-cook-with-leftover-rotisserie-chicken/): Not sure what to cook with leftover rotisserie chicken? Six quick dinners, from chicken noodle soup to quesadillas, each with ingredients and steps.
 - [What to Cook With Ground Turkey: 6 Easy Dinners](https://misocooks.org/cook/what-to-cook-with-ground-turkey/): Not sure what to cook with ground turkey? Six easy dinners with few ingredients, from taco skillet to meatballs, each with amounts, times and steps.
 - [What Can I Make With Ground Chicken? 6 Easy Dinners](https://misocooks.org/cook/what-can-i-make-with-ground-chicken/): What can I make with ground chicken? Six quick dinners, from lettuce wraps to meatballs, each with honest amounts, times and steps.

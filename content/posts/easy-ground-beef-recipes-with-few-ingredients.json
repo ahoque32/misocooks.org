@@ -2,21 +2,25 @@
   "slug": "easy-ground-beef-recipes-with-few-ingredients",
   "keyword": "easy ground beef recipes with few ingredients",
   "keywords": [
+    "easy ground beef recipes",
+    "simple ground beef recipes",
     "ground beef dinners with few ingredients",
-    "simple ground beef recipes"
+    "5 ingredient ground beef recipes"
   ],
-  "title": "Easy Ground Beef Recipes With Few Ingredients: 6 Dinners",
-  "description": "Easy ground beef recipes with few ingredients: six dinners built on a pound of beef and a short list, each with amounts, times and steps.",
+  "title": "Easy Ground Beef Recipes With Few Ingredients: 8 Dinners",
+  "description": "Easy ground beef recipes with few ingredients: eight dinners, four of them with five ingredients or fewer, each with amounts, times and steps.",
   "date": "2026-12-17",
+  "updated": "2026-12-23",
   "heroAlt": "Raw ground beef and half a yellow onion in a speckled stoneware bowl",
   "intro": [
-    "A pound of ground beef and a short grocery list can get you a real dinner. These easy ground beef recipes with few ingredients lean on things most kitchens already have: an onion, a can of tomatoes, rice, eggs, a block of cheese. Nothing here needs more than eight ingredients, and salt, pepper and oil count as free.",
-    "Every recipe starts with the same habit: brown the beef properly. Let it sit in a hot pan until it gets deep brown crust before you break it up. That crust is most of the flavor, so you need fewer ingredients to make it taste good."
+    "A pound of ground beef and a short grocery list can get you a real dinner. These easy ground beef recipes with few ingredients lean on things most kitchens already have: an onion, a can of tomatoes, rice, eggs, a block of cheese. Four of the eight need five ingredients or fewer, and none needs more than seven. Salt, pepper and oil count as free.",
+    "Shortest lists first: garlic butter beef and potatoes and creamy beef gravy on toast need four ingredients each. Smash burger tacos and the chili need five.",
+    "Every recipe starts with the same habit: brown the beef properly. Let it sit in a hot pan until it gets a deep brown crust before you break it up. That crust is most of the flavor."
   ],
   "ideas": [
     {
       "name": "Smash burger tacos",
-      "summary": "Thin beef patties pressed into a tortilla and seared until lacy and crisp. Two ingredients do the heavy lifting and it takes ten minutes.",
+      "summary": "Thin beef patties pressed into a tortilla and seared until lacy and crisp. Five ingredients, one pan and about 15 minutes, with all the flavor of a smash burger.",
       "minutes": 15,
       "serves": 2,
       "ingredients": [
@@ -25,7 +29,7 @@
         "4 slices American or cheddar cheese",
         "½ onion, finely diced",
         "Salt and pepper",
-        "Ketchup and mustard, or pickles, to serve"
+        "Ketchup, mustard or pickles, to serve"
       ],
       "steps": [
         "Heat a large skillet or griddle over medium-high heat until very hot. Place a beef ball on the pan, set a tortilla on top and press down hard with a spatula until the beef is thin and spreads to the tortilla's edge.",
@@ -57,7 +61,7 @@
     },
     {
       "name": "Garlic butter beef and potato skillet",
-      "summary": "Small cubed potatoes crisp up in the beef fat while the beef browns beside them. Garlic and butter at the end make it taste far more complicated than it is.",
+      "summary": "Four ingredients: beef, potatoes, garlic and butter. The potatoes turn golden first, then the beef browns in the same pan. Garlic butter at the end makes it taste far more complicated than it is.",
       "minutes": 30,
       "serves": 3,
       "ingredients": [
@@ -98,7 +102,7 @@
     },
     {
       "name": "Beef and egg fried rice",
-      "summary": "Browned beef in place of takeout chicken, with cold rice and a couple of eggs. A good use of leftover rice and a pound of beef in the freezer.",
+      "summary": "Browned beef in place of takeout chicken, with cold rice and a couple of eggs. A good use for leftover rice and the last half pound of beef in the pack.",
       "minutes": 20,
       "serves": 3,
       "ingredients": [
@@ -137,31 +141,68 @@
         "Off the heat, stir in the rice, ½ cup of the tomato sauce and half the cheese. Spoon the filling into the peppers, packing it down.",
         "Pour the rest of the tomato sauce around the peppers with 2 tablespoons of water. Cover with foil and bake for 30 minutes, then uncover, add the remaining cheese and bake 10 minutes more until the peppers are tender and the cheese is bubbling."
       ]
+    },
+    {
+      "name": "Five-ingredient beef chili",
+      "summary": "Beef, onion, beans, canned tomatoes and chili powder, all in one pot. Toasting the chili powder in the beef fat gives it a deeper flavor without a long list of spices.",
+      "minutes": 40,
+      "serves": 4,
+      "ingredients": [
+        "1 lb ground beef",
+        "1 large onion, diced",
+        "2 tbsp chili powder",
+        "1 can (28 oz) crushed tomatoes",
+        "2 cans (15 oz each) kidney or pinto beans, drained and rinsed",
+        "Salt and pepper"
+      ],
+      "steps": [
+        "Heat a heavy pot over medium-high heat. Add the beef and a teaspoon of salt, leave it alone for 3 minutes, then break it up and brown for 4 to 5 minutes more.",
+        "Add the onion and cook for 4 minutes until soft. Stir in the chili powder and cook for 1 minute, until it smells toasty.",
+        "Add the tomatoes, beans and 1 cup of water, scraping up the browned bits. Bring to a boil, then lower the heat and simmer uncovered for 20 minutes, stirring now and then, until thick.",
+        "Season with salt and pepper. Serve as is or over rice."
+      ]
+    },
+    {
+      "name": "Creamy beef gravy on toast",
+      "summary": "Old-fashioned diner food from four ingredients: beef, flour, milk and bread. The browned bits in the pan become a peppery gravy, so nothing goes to waste.",
+      "minutes": 20,
+      "serves": 4,
+      "ingredients": [
+        "1 lb ground beef",
+        "3 tbsp all-purpose flour",
+        "2 cups whole milk",
+        "8 slices of bread, toasted",
+        "Salt and plenty of black pepper"
+      ],
+      "steps": [
+        "Brown the beef with a teaspoon of salt in a large skillet over medium-high heat for 7 to 8 minutes, breaking it into small crumbles. Leave about 2 tablespoons of fat in the pan and spoon off the rest. If your beef is lean, add a little oil.",
+        "Sprinkle the flour over the beef and stir for 1 minute, until you see no dry flour.",
+        "Pour in the milk a splash at a time, stirring and scraping the pan. Simmer over medium heat for 3 to 4 minutes, until the gravy coats a spoon. Season with lots of black pepper and more salt if it needs it.",
+        "Spoon over the toast right away, loosening the gravy with a splash of milk if it thickens. It is just as good over rice or boiled potatoes."
+      ]
     }
   ],
   "tips": [
-    "Do not crowd the pan. If a pound of beef will not fit in a single layer, brown it in two batches. Crowded beef steams and turns gray instead of browning.",
-    "Salt the beef as it goes into the pan, then leave it alone for 2 to 3 minutes before you stir. That is where the crust comes from.",
-    "Ground beef at 80/20 has the most flavor. Leaner beef works, but add a tablespoon of oil to the pan and do not overcook it.",
-    "Cooked ground beef keeps for 3 to 4 days in the fridge. Brown a double batch on Sunday and use half in the fried rice or the tacos later in the week.",
+    "Ground beef at 80/20 has the most flavor. Leaner beef works, but add a tablespoon of oil to the pan.",
+    "Cooked ground beef keeps for 3 to 4 days in the fridge. Brown extra and use it in the fried rice later in the week.",
     "Cook ground beef until no pink remains and it reaches 160°F (71°C) in the center of the thickest crumbles."
   ],
   "faq": [
     {
       "q": "What is the easiest dinner to make with ground beef?",
-      "a": "Smash burger tacos and beef and egg fried rice are the fastest, both about 15 to 20 minutes. If you want something you can leave on the stove, the one-pot cheesy beef and rice only needs a stir at the start."
+      "a": "Smash burger tacos, beef and egg fried rice and creamy beef gravy on toast are the fastest, all 15 to 20 minutes. For something hands-off, pick the chili or the one-pot cheesy beef and rice."
     },
     {
       "q": "Can I use frozen ground beef?",
-      "a": "Yes, but thaw it first. The safest way is overnight in the fridge. In a hurry, seal it in a bag and set it in cold water for 30 to 60 minutes, changing the water if it warms up. Frozen beef cooked straight from the block tends to steam and brown poorly."
+      "a": "Yes, but thaw it first, ideally overnight in the fridge. In a hurry, seal it in a bag and set it in cold water, changing the water every 30 minutes, then cook it right away. A one-pound pack takes about an hour."
     },
     {
       "q": "How do I keep ground beef from turning gray and dry?",
-      "a": "Use a hot pan, do not overcrowd it and leave the meat alone for the first few minutes so it browns. Stop cooking when no pink remains. Beef that is stirred constantly or cooked on low heat releases juice and stews."
+      "a": "Use a hot pan and leave the meat alone for the first 2 to 3 minutes so it browns. If a pound will not fit in one layer, cook it in two batches, because crowded beef steams. Stop cooking when no pink remains."
     },
     {
-      "q": "What can I add to ground beef to make it taste better without more ingredients?",
-      "a": "Salt it well, brown it hard and cook the onion in the beef fat. A spoonful of tomato sauce or soy sauce at the end adds depth. A knob of butter with garlic, like the potato skillet, makes plain beef taste richer."
+      "q": "How many people does a pound of ground beef feed?",
+      "a": "Three to four as the main part of dinner. To stretch it further, add something filling to the same pan: beans, rice, potatoes or pasta."
     }
   ],
   "related": [

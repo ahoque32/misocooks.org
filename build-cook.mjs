@@ -48,6 +48,7 @@ function validate(post, file) {
   need(str(post.title, 25, 65), "title must be 25-65 chars");
   need(str(post.description, 70, 160), "description must be 70-160 chars");
   need(/^\d{4}-\d{2}-\d{2}$/.test(post.date || ""), "date must be YYYY-MM-DD");
+  need(post.updated === undefined || (/^\d{4}-\d{2}-\d{2}$/.test(post.updated) && post.updated >= post.date), "updated must be YYYY-MM-DD, on or after date");
   need(Array.isArray(post.intro) && post.intro.length >= 1 && post.intro.length <= 4, "intro must hold 1-4 paragraphs");
   (post.intro || []).forEach((p, i) => need(str(p, 40, 700), `intro paragraph ${i + 1} must be 40-700 chars`));
   need(Array.isArray(post.ideas) && post.ideas.length >= 4 && post.ideas.length <= 8, "ideas must hold 4-8 items");
@@ -202,7 +203,7 @@ for (const post of posts) {
   <main class="mise-width cook-article">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Miso</a> › <a href="/cook/">Cooking ideas</a></nav>
     <h1>${esc(post.title)}</h1>
-    <p class="byline">By Miso, the chef cat in Mise · <time datetime="${post.date}">${prettyDate(post.date)}</time> · ${post.ideas.length} ideas</p>
+    <p class="byline">By Miso, the chef cat in Mise · <time datetime="${post.date}">${prettyDate(post.date)}</time>${post.updated ? ` · Updated <time datetime="${post.updated}">${prettyDate(post.updated)}</time>` : ""} · ${post.ideas.length} ideas</p>
 ${hero ? `    <img class="hero" src="${hero}" width="1024" height="1024" alt="${esc(post.heroAlt || post.keyword)}" fetchpriority="high" decoding="async">\n` : ""}${post.intro.map(p => `    <p>${esc(p)}</p>`).join("\n")}
     <nav class="picks" aria-label="Ideas on this page">
       <h2>On this page</h2>

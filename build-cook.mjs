@@ -133,7 +133,7 @@ const footer = l => `<footer>
     <div class="mise-width mise-links">
       <div><h3>Mise</h3><a href="${l.app}">Get started</a><a href="/#recipes">Recipes</a><a href="/cook/">Cooking ideas</a><a href="${l.plus}">Mise Plus</a></div>
       <div><h3>Get the app</h3><a href="${l.ios}">iOS</a><a href="${l.android}">Android</a></div>
-      <div><h3>Help &amp; support</h3><a href="/#faq">FAQ</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/featured-in/">Featured In</a></div>
+      <div><h3>Help &amp; support</h3><a href="/#faq">FAQ</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/featured-in/">Featured In</a><a href="https://www.instagram.com/misocooks.app/" target="_blank" rel="noopener noreferrer" aria-label="Miso Cooks on Instagram">Instagram</a></div>
     </div>
     <div class="mise-width copyright">© ${new Date().getUTCFullYear()} Digital Dojo LLC</div>
   </footer>`;
@@ -168,7 +168,7 @@ const head = ({ title, description, url, type, jsonld, image = IMAGE, imageSize 
 ${ga}
 </head>`;
 const org = { "@type": "Organization", "@id": `${SITE}/#organization`, name: "Mise", legalName: "Digital Dojo LLC", url: `${SITE}/`, logo: `${SITE}/assets/miso.png`,
-  sameAs: ["https://apps.apple.com/us/app/id6843461683", "https://play.google.com/store/apps/details?id=com.renderwise.mise", "https://renderwiseai.com"] };
+  sameAs: ["https://apps.apple.com/us/app/id6843461683", "https://play.google.com/store/apps/details?id=com.renderwise.mise", "https://renderwiseai.com", "https://www.instagram.com/misocooks.app/"] };
 const crumbs = items => ({ "@type": "BreadcrumbList", itemListElement: items.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) });
 const ideaId = (idea, i) => `idea-${i + 1}-` + idea.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 

@@ -124,7 +124,7 @@ const jsonld = {
       dateModified: data.updated,
     },
     { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: "Miso", publisher: { "@id": `${SITE}/#organization` } },
-    { "@type": "Organization", "@id": `${SITE}/#organization`, name: "Mise", legalName: "Digital Dojo LLC", url: `${SITE}/`, logo: `${SITE}/assets/miso.png` },
+    { "@type": "Organization", "@id": `${SITE}/#organization`, name: "Mise", legalName: "Digital Dojo LLC", url: `${SITE}/`, logo: `${SITE}/assets/miso.png`, sameAs: ["https://www.instagram.com/misocooks.app/"] },
     {
       "@type": "BreadcrumbList",
       "@id": `${data.page.canonical}#breadcrumb`,
@@ -204,7 +204,7 @@ const html = `<!doctype html>
     <div class="mise-width mise-links">
       <div><h3>Mise</h3><a href="https://mise.renderwiseai.com/first?start=1&amp;utm_source=misocooks&amp;utm_medium=site&amp;utm_campaign=featured-in">Get started</a><a href="/#recipes">Recipes</a><a href="/cook/">Cooking ideas</a><a href="https://mise.renderwiseai.com/plus?utm_source=misocooks&amp;utm_medium=site&amp;utm_campaign=featured-in">Mise Plus</a></div>
       <div><h3>Get the app</h3><a href="https://apps.apple.com/app/id6843461683?utm_source=misocooks&amp;utm_medium=site&amp;utm_campaign=featured-in">iOS</a><a href="https://play.google.com/store/apps/details?id=com.renderwise.mise&amp;utm_source=misocooks&amp;utm_medium=site&amp;utm_campaign=featured-in">Android</a></div>
-      <div><h3>Help &amp; support</h3><a href="/#faq">FAQ</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/featured-in/">Featured In</a></div>
+      <div><h3>Help &amp; support</h3><a href="/#faq">FAQ</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/featured-in/">Featured In</a><a href="https://www.instagram.com/misocooks.app/" target="_blank" rel="noopener noreferrer" aria-label="Miso Cooks on Instagram">Instagram</a></div>
     </div>
     <div class="mise-width copyright">© 2026 Digital Dojo LLC</div>
   </footer>

@@ -1,6 +1,6 @@
 // Cloudflare Pages: node build-pages.mjs, output dist/. No install or network step.
 // Use checked-in minified bundles. Run minify.sh separately after editing JS or CSS.
-import { copyFileSync, existsSync, mkdirSync, readFileSync, realpathSync, rmSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { INDEXNOW_KEY } from "./site.mjs";
@@ -50,4 +50,16 @@ for (const file of files) {
   mkdirSync(dirname(dest), { recursive: true });
   copyFileSync(src, dest);
 }
-console.log(`Built ${files.size} public files in dist/.`);
+
+// Rewrite only aliases of verified sitemap pages. A wildcard rewrite could
+// return a successful homepage for a missing, private or unpublished path.
+const rewrites = [];
+for (const path of paths) {
+  rewrites.push(`${path}index.html ${path} 200`);
+  if (path !== "/") rewrites.push(`${path.slice(0, -1)} ${path} 200`);
+}
+if (rewrites.length > 2000 || rewrites.some(line => line.length > 1000)) {
+  throw new Error("Alias list exceeds Cloudflare Pages static redirect limits");
+}
+writeFileSync(join(out, "_redirects"), rewrites.join("\n") + "\n");
+console.log(`Built ${files.size + 1} files in dist/ with ${rewrites.length} internal rewrites.`);

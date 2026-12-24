@@ -16,6 +16,7 @@ import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { matchesPublishedHtml } from "./indexnow-content.mjs";
 import { HOST, ORIGIN, INDEXNOW_KEY } from "./site.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -68,10 +69,9 @@ async function waitLive(live, gone, key, maxMs = 5 * 60_000) {
         if (body.trim() === key) pending.delete(u);
         continue;
       }
-      const path = new URL(u).pathname.replace(/index\.html$/, "");
-      if (!/^\/(?:[a-z0-9-]+\/)*$/.test(path)) throw new Error(`Unknown page path: ${path}`);
+      const path = new URL(u).pathname;
       const html = readFileSync(join(root, path, "index.html"), "utf8");
-      if (body === html && html.includes(`<link rel="canonical" href="${ORIGIN}${path}">`) &&
+      if (matchesPublishedHtml(path, html, body) && html.includes(`<link rel="canonical" href="${ORIGIN}${path}">`) &&
           !/\b(noindex|none)\b/i.test(r.headers.get("x-robots-tag") || "")) pending.delete(u);
     }
     if (pending.size) await new Promise((r) => setTimeout(r, 15_000));
@@ -112,6 +112,8 @@ if (args.includes("--changed")) {
 }
 for (const u of [...live, ...gone]) {
   if (!u.startsWith(`${ORIGIN}/`) || new URL(u).origin !== ORIGIN) throw new Error(`not a ${HOST} URL: ${u}`);
+  // A Pages alias can return 200 with canonical HTML. Never submit the alias.
+  if (!/^\/(?:[a-z0-9-]+\/)*$/.test(u.slice(ORIGIN.length))) throw new Error(`Not a canonical page URL: ${u}`);
 }
 
 const urls = [...live, ...gone];

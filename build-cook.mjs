@@ -134,7 +134,7 @@ const footer = l => `<footer>
     <div class="mise-width mise-links">
       <div><h3>Wiskr</h3><a href="${l.app}">Get started</a><a href="/#recipes">Recipes</a><a href="/cook/">Cooking ideas</a><a href="${l.plus}">Wiskr Plus</a></div>
       <div><h3>Get the app</h3><a href="${l.ios}">iOS</a><a href="${l.android}">Android</a></div>
-      <div><h3>Help &amp; support</h3><a href="/#faq">FAQ</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/featured-in/">Featured In</a><a href="https://www.instagram.com/misocooks.app/" target="_blank" rel="noopener noreferrer" aria-label="Miso Cooks on Instagram">Instagram</a></div>
+      <div><h3>Help &amp; support</h3><a href="/#faq">FAQ</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/featured-in/">Featured In</a><span class="footer-social"><a href="https://www.instagram.com/misocooks.app/" target="_blank" rel="noopener noreferrer" aria-label="Miso Cooks on Instagram">Instagram</a><a href="https://www.linkedin.com/company/miso-cooks/" target="_blank" rel="noopener noreferrer" aria-label="Miso Cooks on LinkedIn">LinkedIn</a><a href="https://x.com/MisoCookscocu" target="_blank" rel="noopener noreferrer" aria-label="Miso Cooks on X">X</a><a href="https://www.youtube.com/@misocooksapp" target="_blank" rel="noopener noreferrer" aria-label="Miso Cooks on YouTube">YouTube</a></span></div>
     </div>
     <div class="mise-width copyright">© ${new Date().getUTCFullYear()} Digital Dojo LLC</div>
   </footer>`;
@@ -166,13 +166,13 @@ const head = ({ title, description, url, type, jsonld, image = IMAGE, imageAlt =
   <link rel="icon" href="/assets/miso.png">
   <link rel="apple-touch-icon" href="/assets/miso.png">
   <link rel="preload" href="/assets/nunito.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.min.css?v=4">
+  <link rel="stylesheet" href="/style.min.css?v=5">
   <link rel="stylesheet" href="/cook.min.css?v=3">
   <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 ${ga}
 </head>`;
 const org = { "@type": "Organization", "@id": `${SITE}/#organization`, name: "Wiskr", legalName: "Digital Dojo LLC", url: `${SITE}/`, logo: `${SITE}/assets/miso.png`,
-  sameAs: ["https://apps.apple.com/us/app/id6843461683", "https://play.google.com/store/apps/details?id=com.renderwise.mise", "https://renderwiseai.com", "https://www.instagram.com/misocooks.app/"] };
+  sameAs: ["https://apps.apple.com/us/app/id6843461683", "https://play.google.com/store/apps/details?id=com.renderwise.mise", "https://renderwiseai.com", "https://www.instagram.com/misocooks.app/", "https://www.linkedin.com/company/miso-cooks/", "https://x.com/MisoCookscocu", "https://www.youtube.com/@misocooksapp", "https://www.indiehackers.com/product/miso-cooks", "https://www.producthunt.com/products/mise-by-miso-cooks"] };
 const crumbs = items => ({ "@type": "BreadcrumbList", itemListElement: items.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) });
 const ideaId = (idea, i) => `idea-${i + 1}-` + idea.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 

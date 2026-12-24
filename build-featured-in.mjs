@@ -124,7 +124,7 @@ const jsonld = {
       dateModified: data.updated,
     },
     { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: "Wiskr", publisher: { "@id": `${SITE}/#organization` } },
-    { "@type": "Organization", "@id": `${SITE}/#organization`, name: "Wiskr", legalName: "Digital Dojo LLC", url: `${SITE}/`, logo: `${SITE}/assets/miso.png`, sameAs: ["https://www.instagram.com/misocooks.app/"] },
+    { "@type": "Organization", "@id": `${SITE}/#organization`, name: "Wiskr", legalName: "Digital Dojo LLC", url: `${SITE}/`, logo: `${SITE}/assets/miso.png`, sameAs: ["https://www.instagram.com/misocooks.app/", "https://www.linkedin.com/company/miso-cooks/", "https://x.com/MisoCookscocu", "https://www.youtube.com/@misocooksapp", "https://www.indiehackers.com/product/miso-cooks", "https://www.producthunt.com/products/mise-by-miso-cooks"] },
     {
       "@type": "BreadcrumbList",
       "@id": `${data.page.canonical}#breadcrumb`,
@@ -161,7 +161,7 @@ const html = `<!doctype html>
   <link rel="icon" href="/assets/miso.png">
   <link rel="apple-touch-icon" href="/assets/miso.png">
   <link rel="preload" href="/assets/nunito.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.min.css?v=4">
+  <link rel="stylesheet" href="/style.min.css?v=5">
   <link rel="stylesheet" href="/cook.min.css?v=3">
   <link rel="stylesheet" href="/featured-in.min.css?v=1">
   <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
@@ -206,7 +206,7 @@ const html = `<!doctype html>
     <div class="mise-width mise-links">
       <div><h3>Wiskr</h3><a href="https://mise.renderwiseai.com/first?start=1&amp;utm_source=misocooks&amp;utm_medium=site&amp;utm_campaign=featured-in">Get started</a><a href="/#recipes">Recipes</a><a href="/cook/">Cooking ideas</a><a href="https://mise.renderwiseai.com/plus?utm_source=misocooks&amp;utm_medium=site&amp;utm_campaign=featured-in">Wiskr Plus</a></div>
       <div><h3>Get the app</h3><a href="https://apps.apple.com/app/id6843461683?utm_source=misocooks&amp;utm_medium=site&amp;utm_campaign=featured-in">iOS</a><a href="https://play.google.com/store/apps/details?id=com.renderwise.mise&amp;utm_source=misocooks&amp;utm_medium=site&amp;utm_campaign=featured-in">Android</a></div>
-      <div><h3>Help &amp; support</h3><a href="/#faq">FAQ</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/featured-in/">Featured In</a><a href="https://www.instagram.com/misocooks.app/" target="_blank" rel="noopener noreferrer" aria-label="Miso Cooks on Instagram">Instagram</a></div>
+      <div><h3>Help &amp; support</h3><a href="/#faq">FAQ</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/featured-in/">Featured In</a><span class="footer-social"><a href="https://www.instagram.com/misocooks.app/" target="_blank" rel="noopener noreferrer" aria-label="Miso Cooks on Instagram">Instagram</a><a href="https://www.linkedin.com/company/miso-cooks/" target="_blank" rel="noopener noreferrer" aria-label="Miso Cooks on LinkedIn">LinkedIn</a><a href="https://x.com/MisoCookscocu" target="_blank" rel="noopener noreferrer" aria-label="Miso Cooks on X">X</a><a href="https://www.youtube.com/@misocooksapp" target="_blank" rel="noopener noreferrer" aria-label="Miso Cooks on YouTube">YouTube</a></span></div>
     </div>
     <div class="mise-width copyright">© 2026 Digital Dojo LLC</div>
   </footer>

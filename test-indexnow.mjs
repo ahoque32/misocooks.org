@@ -23,6 +23,8 @@ for (const path of ["/support/", "/privacy/", "/terms/"]) {
       served.replace("#88e9", "#88ea"), served.replace("543530", "543531"),
       served.replace("543530", "54353"), served.replace("protected]", "locked]"),
       served.replace(decoder, ""), served.replace(decoder, decoder + decoder),
+      served.replace(decoder, "").replace("</footer>", decoder + "</footer>"),
+      served.replace(decoder, "").replace("</body>", decoder + "</body>"),
       served.replace(decoder, "") + decoder, served.replace("/cdn-cgi/scripts/", "/other/"),
       served.replace(protectedLink, original), served.replace("<h1>", "<h1>Old "),
       served.replace('rel="canonical"', 'rel="other"'), served + "<script>changed()</script>",

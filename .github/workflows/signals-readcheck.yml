@@ -1,0 +1,150 @@
+name: Signals read check (temporary)
+"on":
+  workflow_dispatch:
+    inputs:
+      reviewed_sha:
+        description: Full SHA of the reviewed workflow-only commit on main
+        required: true
+        type: string
+
+permissions: {}
+concurrency:
+  group: wiskr-signals-readcheck
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: >-
+      github.repository == 'ahoque32/misocooks.org' &&
+      github.repository_id == '1495868331' &&
+      github.actor_id == '133026851' &&
+      github.ref == 'refs/heads/main' &&
+      github.run_attempt == '1' &&
+      inputs.reviewed_sha == github.sha
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Verify the public revision and isolate reviewed sources
+        env:
+          DEBUG_ENABLED: ${{ runner.debug }}
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -euo pipefail
+          umask 077
+          [[ -z "$DEBUG_ENABLED" && -z "${RUNNER_DEBUG:-}" ]]
+          [[ "$GITHUB_WORKFLOW_SHA" == "$GITHUB_SHA" ]]
+          base=b314f98b35b6fa5ac7f07064da31ff998ad733d4
+          [[ $(stat -f -c %T /dev/shm) == tmpfs ]]
+          work="/dev/shm/signals-$GITHUB_RUN_ID"
+          mkdir -m 700 "$work"
+          cd "$RUNNER_TEMP"
+          git init --bare -q public.git
+          cd public.git
+          git -c credential.helper= fetch -q --no-tags --depth=2 https://github.com/ahoque32/misocooks.org.git refs/heads/main
+          [[ $(git rev-list --parents -1 FETCH_HEAD) == "$GITHUB_SHA $base" ]]
+          [[ $(git diff --name-status "$base" FETCH_HEAD) == $'A\t.github/workflows/signals-readcheck.yml' ]]
+          git archive "$base" signals.mjs site.mjs content/posts content/queue.json | tar -x -C "$work"
+          cd "$work"
+          echo 'c9e820bd0b0aefefd2b202d5156ff994516a319b8292a2552bd1776add77860e  signals.mjs' | sha256sum -c -
+          echo '2428cc6fbdd57104999a9d46dfd5126edefec8296041e75a043a06e2a0535c1c  site.mjs' | sha256sum -c -
+          [[ ! -e content/signals.json ]]
+          nodes=("$RUNNER_TOOL_CACHE"/node/22.*/x64/bin/node)
+          [[ -x "${nodes[0]}" ]]
+          ln -s "${nodes[0]}" node22
+
+      - name: Validate Google reads without publishing
+        env:
+          GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
+        run: |
+          set +x
+          set -euo pipefail
+          umask 077
+          ulimit -c 0
+          work="/dev/shm/signals-$GITHUB_RUN_ID"
+          cd "$work"
+          trap 'cd / && rm -rf -- "$work"' EXIT
+          unset GOOGLE_ACCESS_TOKEN GOOGLE_APPLICATION_CREDENTIALS MISO_GSC_SITE MISO_GA4_PROPERTY NODE_OPTIONS NODE_DEBUG
+          [[ -n "${GOOGLE_SERVICE_ACCOUNT_KEY:-}" ]]
+          rc=0
+          ./node22 --input-type=module - >/dev/null 2>&1 <<'NODE' || rc=$?
+          import assert from 'node:assert/strict';
+          import { createHash } from 'node:crypto';
+          import { readFileSync, writeFileSync } from 'node:fs';
+          const principal = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_KEY).client_email;
+          assert.equal(createHash('sha256').update(principal).digest('hex'),
+            '195e901e980f939c984b3e77203f384a00280185defff0d880686e28292d371c');
+          const site = 'sc-domain:wiskrchef.com', origin = 'https://wiskrchef.com';
+          const gsc = 'https://www.googleapis.com/webmasters/v3/sites/' + encodeURIComponent(site);
+          const send = globalThis.fetch;
+          const count = { token: 0, search: 0, maps: 0, inspect: 0, ga: 0 };
+          globalThis.fetch = async (url, options) => {
+            const auth = url === 'https://oauth2.googleapis.com/token';
+            const body = !auth && options.body ? JSON.parse(options.body) : {};
+            let kind;
+            if (auth) kind = 'token';
+            else if (url === gsc + '/searchAnalytics/query') kind = 'search';
+            else if (url === gsc + '/sitemaps') kind = 'maps';
+            else if (url === 'https://searchconsole.googleapis.com/v1/urlInspection/index:inspect') {
+              assert.equal(body.siteUrl, site);
+              assert(body.inspectionUrl.startsWith(origin + '/'));
+              kind = 'inspect';
+            } else if (url === 'https://analyticsdata.googleapis.com/v1beta/properties/569845718:runReport') {
+              assert.deepEqual(body.dimensionFilter, { filter: { fieldName: 'hostName',
+                stringFilter: { matchType: 'EXACT', value: 'wiskrchef.com' } } });
+              kind = 'ga';
+            } else throw Error('Unexpected endpoint');
+            assert.equal(options.method, kind === 'maps' ? 'GET' : 'POST');
+            const res = await send(url, { ...options, redirect: 'error', signal: AbortSignal.timeout(15000) });
+            assert.equal(res.status, 200);
+            const data = await res.clone().json();
+            assert(data && typeof data === 'object' && !Array.isArray(data) && !data.error);
+            if (kind === 'token') assert(data.access_token);
+            if (kind === 'search') {
+              assert(Array.isArray(data.rows ?? []));
+              for (const row of data.rows ?? []) {
+                assert.equal((row.keys ?? []).length, body.dimensions.length);
+                assert(Number.isFinite(row.clicks) && Number.isFinite(row.impressions));
+              }
+            }
+            if (kind === 'maps') assert(Array.isArray(data.sitemap ?? []) && (data.sitemap ?? []).every(s => typeof s.path === 'string'));
+            if (kind === 'inspect') assert(data.inspectionResult?.indexStatusResult?.verdict);
+            if (kind === 'ga') {
+              assert.deepEqual(data.dimensionHeaders.map(h => h.name), body.dimensions.map(h => h.name));
+              assert.deepEqual(data.metricHeaders.map(h => h.name), body.metrics.map(h => h.name));
+              assert(Array.isArray(data.rows ?? []));
+              for (const row of data.rows ?? []) {
+                assert.equal(row.dimensionValues.length, body.dimensions.length);
+                assert.equal(row.metricValues.length, body.metrics.length);
+                assert(row.metricValues.every(m => typeof m.value === 'string' && Number.isFinite(Number(m.value))));
+              }
+            }
+            count[kind]++;
+            return res;
+          };
+          await import('./signals.mjs');
+          assert.equal(count.token, 1);
+          if (count.search !== 3) process.exit(20);
+          if (count.maps !== 1) process.exit(21);
+          if (count.inspect !== 13) process.exit(22);
+          if (count.ga !== 2) process.exit(23);
+          const out = JSON.parse(readFileSync('content/signals.json', 'utf8'));
+          assert.equal(out.origin, origin);
+          assert.equal(out.searchProperty, site);
+          assert.equal(out.credentials, 'GOOGLE_SERVICE_ACCOUNT_KEY');
+          assert.deepEqual(out.notes, []);
+          assert.equal(Object.keys(out.searchConsole.inspections).length, 13);
+          assert(Array.isArray(out.analytics.pages) && Array.isArray(out.analytics.channels));
+          writeFileSync('passed', 'ok', { flag: 'wx' });
+          NODE
+          case "$rc" in
+            0) [[ -f passed ]] ;;
+            20) echo 'Search Analytics check failed.'; exit 1 ;;
+            21) echo 'Sitemap list check failed.'; exit 1 ;;
+            22) echo 'Index inspection check failed.'; exit 1 ;;
+            23) echo 'GA4 report check failed.'; exit 1 ;;
+            *) echo 'Identity, runtime or output check failed.'; exit 1 ;;
+          esac
+          echo 'Signals read checks passed.'

@@ -4,33 +4,23 @@
 // comes back. Google does not use IndexNow; the sitemap covers it.
 //
 // Usage:
-//   node indexnow.mjs https://misocooks.org/cook/x/ ...   submit these URLs
+//   node indexnow.mjs https://wiskrchef.com/cook/x/ ...   submit these URLs
 //   node indexnow.mjs --changed <base-sha> <head-sha>      pages changed between two commits
 //   node indexnow.mjs --sitemap                            every URL in sitemap.xml
-// Flags: --dry-run prints the request without sending it; --no-wait skips the
-// check that each page is live on GitHub Pages before submitting.
+// Offline unless INDEXNOW_LIVE_HOST matches the primary host exactly.
+// --dry-run always prints the request without network access.
 //
 // The key is read from the <key>.txt file at the site root (its content equals
 // its name). It is public by design: IndexNow verifies ownership by fetching it.
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { HOST, ORIGIN, INDEXNOW_KEY } from "./site.mjs";
 
-const HOST = "misocooks.org";
-const ORIGIN = `https://${HOST}`;
 const root = dirname(fileURLToPath(import.meta.url));
 
-function findKey() {
-  for (const f of readdirSync(root)) {
-    if (!/^[A-Za-z0-9-]{8,128}\.txt$/.test(f)) continue;
-    const body = readFileSync(join(root, f), "utf8").trim();
-    if (body === f.slice(0, -4)) return body;
-  }
-  throw new Error("no IndexNow key file at the site root (a <key>.txt whose content is the key)");
-}
-
-// cook/<slug>/index.html -> https://misocooks.org/cook/<slug>/, index.html -> the homepage.
+// cook/<slug>/index.html -> /cook/<slug>/, index.html -> the homepage.
 function urlForPath(p) {
   if (p === "index.html") return `${ORIGIN}/`;
   const m = p.match(/^([a-z0-9-]+(?:\/[a-z0-9-]+)*)\/index\.html$/);
@@ -57,18 +47,36 @@ function sitemapUrls() {
   return [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1]);
 }
 
-// GitHub Pages deploys a little after the push; wait until each page answers 200.
-async function waitLive(urls, maxMs = 5 * 60_000) {
-  const pending = new Set(urls);
+// Deployment can lag a push. A redirect, staging placeholder or previous build
+// must not count as a published page.
+async function waitLive(live, gone, key, maxMs = 5 * 60_000) {
+  const keyUrl = `${ORIGIN}/${key}.txt`;
+  const pending = new Set([keyUrl, ...live, ...gone]);
   const deadline = Date.now() + maxMs;
   while (pending.size && Date.now() < deadline) {
     for (const u of [...pending]) {
-      const r = await fetch(u, { method: "HEAD", redirect: "manual" }).catch(() => null);
-      if (r && r.status === 200) pending.delete(u);
+      if (Date.now() >= deadline) break;
+      const r = await fetch(u, { redirect: "manual", signal: AbortSignal.timeout(10_000) }).catch(() => null);
+      if (!r) continue;
+      if (gone.includes(u)) {
+        if (r.status === 404 || r.status === 410) pending.delete(u);
+        continue;
+      }
+      if (r.status !== 200) continue;
+      const body = await r.text().catch(() => "");
+      if (u === keyUrl) {
+        if (body.trim() === key) pending.delete(u);
+        continue;
+      }
+      const path = new URL(u).pathname.replace(/index\.html$/, "");
+      if (!/^\/(?:[a-z0-9-]+\/)*$/.test(path)) throw new Error(`Unknown page path: ${path}`);
+      const html = readFileSync(join(root, path, "index.html"), "utf8");
+      if (body === html && html.includes(`<link rel="canonical" href="${ORIGIN}${path}">`) &&
+          !/\b(noindex|none)\b/i.test(r.headers.get("x-robots-tag") || "")) pending.delete(u);
     }
     if (pending.size) await new Promise((r) => setTimeout(r, 15_000));
   }
-  return [...pending];
+  if (pending.size) throw new Error(`Deployment unverified. No submission for: ${[...pending].join(", ")}`);
 }
 
 async function submit(urls, key, dryRun) {
@@ -88,8 +96,8 @@ async function submit(urls, key, dryRun) {
 }
 
 const args = process.argv.slice(2);
-const dryRun = args.includes("--dry-run");
-const noWait = args.includes("--no-wait");
+const dryRun = args.includes("--dry-run") || process.env.INDEXNOW_LIVE_HOST !== HOST;
+if (args.includes("--no-wait")) throw new Error("Deployment checks cannot be skipped");
 const rest = args.filter((a) => !a.startsWith("--"));
 
 let live = [];
@@ -103,7 +111,7 @@ if (args.includes("--changed")) {
   live = rest;
 }
 for (const u of [...live, ...gone]) {
-  if (!u.startsWith(`${ORIGIN}/`)) throw new Error(`not a ${HOST} URL: ${u}`);
+  if (!u.startsWith(`${ORIGIN}/`) || new URL(u).origin !== ORIGIN) throw new Error(`not a ${HOST} URL: ${u}`);
 }
 
 const urls = [...live, ...gone];
@@ -113,8 +121,8 @@ if (!urls.length) {
 }
 console.log(`IndexNow: ${live.length} live page(s)${gone.length ? `, ${gone.length} removed` : ""}:\n  ${urls.join("\n  ")}`);
 
-if (!dryRun && !noWait && live.length) {
-  const notLive = await waitLive(live);
-  if (notLive.length) console.log(`warning: still not live after waiting, submitting anyway:\n  ${notLive.join("\n  ")}`);
-}
-await submit(urls, findKey(), dryRun);
+const key = readFileSync(join(root, `${INDEXNOW_KEY}.txt`), "utf8").trim();
+if (key !== INDEXNOW_KEY) throw new Error("IndexNow verification file does not match its name");
+if (dryRun) console.log("IndexNow dry run. No requests sent.");
+else await waitLive(live, gone, key);
+await submit(urls, key, dryRun);

@@ -6,9 +6,9 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { ORIGIN as SITE } from "./site.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
-const SITE = "https://misocooks.org";
 const checkOnly = process.argv.includes("--check");
 const data = JSON.parse(readFileSync(join(root, "content", "featured-in.json"), "utf8"));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -16,6 +16,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 const errors = [];
 const need = (cond, msg) => { if (!cond) errors.push(msg); };
 need(data.page?.title && data.page?.description && data.page?.canonical, "page needs title, description, and canonical");
+need(data.page?.canonical === `${SITE}/featured-in/`, "featured-in canonical must match the landing origin");
 need(Array.isArray(data.categories) && data.categories.length, "categories must be a non-empty list");
 need(Array.isArray(data.entries), "entries must be a list");
 const ids = new Set();

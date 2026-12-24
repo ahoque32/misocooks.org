@@ -17,6 +17,8 @@ concurrency:
 
 jobs:
   signals:
+    # Enable only after verifying the new Search Console property and reader access.
+    if: github.ref == 'refs/heads/main' && vars.SIGNALS_LIVE_HOST == 'wiskrchef.com'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -39,6 +41,15 @@ jobs:
           GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
         run: node signals.mjs
 
+      - name: Fail if a source errored
+        run: |
+          node -e '
+            const s = JSON.parse(require("fs").readFileSync("content/signals.json", "utf8"));
+            const notes = s.notes || [];
+            if (notes.length) { console.error("signals had errors:\n" + notes.join("\n")); process.exit(1); }
+            console.log("all sources read");
+          '
+
       - name: Commit the file
         run: |
           git config user.name "github-actions[bot]"
@@ -51,12 +62,3 @@ jobs:
           git commit -m "Signals: $(date -u +%Y-%m-%d)"
           git pull --rebase origin main
           git push origin main
-
-      - name: Fail if a source errored
-        run: |
-          node -e '
-            const s = JSON.parse(require("fs").readFileSync("content/signals.json", "utf8"));
-            const notes = s.notes || [];
-            if (notes.length) { console.error("signals had errors:\n" + notes.join("\n")); process.exit(1); }
-            console.log("all sources read");
-          '

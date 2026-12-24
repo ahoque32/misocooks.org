@@ -3,7 +3,7 @@
   "page": {
     "title": "Featured In \u00b7 Wiskr: Cooking with Miso",
     "description": "Directory listings and launch pages for Wiskr, the cooking app with Miso the chef cat. These are product listings, not press coverage.",
-    "canonical": "https://misocooks.org/featured-in/",
+    "canonical": "https://wiskrchef.com/featured-in/",
     "ogTitle": "Featured In \u00b7 Wiskr: Cooking with Miso"
   },
   "categories": [
@@ -30,7 +30,7 @@
     {
       "id": "web-directories",
       "title": "Web directories",
-      "description": "General and recipe directories that list misocooks.org."
+      "description": "General and recipe directories that list Wiskr."
     }
   ],
   "entries": [
@@ -362,7 +362,7 @@
       "logoAlt": "Zearches logo",
       "url": "https://zearches.com/site/food-recipes/misocooks-org-0b51f948e1",
       "category": "web-directories",
-      "description": "Food, cooking, and recipes directory listing for misocooks.org.",
+      "description": "Food, cooking, and recipes directory listing for Wiskr.",
       "status": "live",
       "section": "featured",
       "dateAdded": "2026-12-16",

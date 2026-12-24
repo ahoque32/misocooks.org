@@ -9,9 +9,9 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { ORIGIN as SITE } from "./site.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
-const SITE = "https://misocooks.org";
 const IMAGE = `${SITE}/assets/share.jpg?v=2`;
 // Photos are found by convention, so the daily task needs no image fields:
 // assets/cook/<slug>/hero.jpg is the ingredient, <n>.jpg is idea n. Both are

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://misocooks.org/sitemap.xml
+Sitemap: https://wiskrchef.com/sitemap.xml

@@ -19,6 +19,10 @@ permissions:
   contents: read
 jobs:
   submit:
+    # A preview, a branch dispatch or an unset variable must never start a submission.
+    if: github.ref == 'refs/heads/main' && vars.INDEXNOW_LIVE_HOST == 'wiskrchef.com'
+    env:
+      INDEXNOW_LIVE_HOST: ${{ vars.INDEXNOW_LIVE_HOST }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,6 +31,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check landing metadata offline
+        run: node check-site.mjs
       - name: Submit the pages this push changed
         if: github.event_name == 'push'
         env:
@@ -47,5 +53,6 @@ jobs:
           if [ -z "$URLS" ]; then
             node indexnow.mjs --sitemap
           else
-            node indexnow.mjs $URLS
+            read -r -a pages <<< "$URLS"
+            node indexnow.mjs "${pages[@]}"
           fi

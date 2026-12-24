@@ -1,8 +1,12 @@
-# Daily post playbook for misocooks.org
+# Daily post playbook for wiskrchef.com
 
 This is the procedure for publishing one cooking-idea page a day under
 `/cook/`. A cloud scheduled task follows it every morning. A person can
 follow it by hand too.
+
+Use the publishing steps only on the active production branch after the
+domain cutover. During migration, keep drafts local and do not push,
+deploy or request indexing from a preview. See the README for the release checks.
 
 ## What a post is
 
@@ -10,18 +14,18 @@ A post answers one search like "what to cook with ground beef" with a
 short intro and 5 to 7 dinner ideas. Every idea is a real mini recipe:
 a name, a one-paragraph summary, minutes, servings, a full ingredient
 list and numbered steps a home cook can follow. Posts end with Miso's
-tips, a call to action for Mise, a short FAQ and links to related posts.
+tips, a call to action for Wiskr, a short FAQ and links to related posts.
 
 Posts are JSON files in `content/posts/<slug>.json`. `build-cook.mjs`
 turns them into HTML, so never hand-edit anything under `cook/`.
 
 ## Voice
 
-Miso is the chef cat in Mise: warm, direct, practical, a little playful,
+Miso is the chef cat in Wiskr: warm, direct, practical, a little playful,
 never cutesy. Write like a good friend who cooks. Short sentences.
 Specific amounts, times and temperatures. No filler phrases ("in
 today's fast-paced world"), no exclamation marks in body text, no
-claims about health benefits or nutrition numbers. Mention Mise once in
+claims about health benefits or nutrition numbers. Mention Wiskr once in
 the intro or tips at most; the CTA block does the selling.
 
 ## Step by step
@@ -30,11 +34,12 @@ the intro or tips at most; the CTA block does the selling.
    workflow in `.github/workflows/signals.yml` writes it every day at
    09:30 UTC with the last 28 days of search and traffic numbers (see
    "Signals from Search Console and Analytics" below). Use it only when
-   its `generatedAt` is today or yesterday in UTC; otherwise, or when
+   its `origin` is `https://wiskrchef.com` and `generatedAt` is today
+   or yesterday in UTC. Otherwise, or when
    the file is missing, say "signals stale" or "signals missing" in
    your report and carry on without it. Do not run `signals.mjs`.
 2. Read `content/queue.json`. Take the first item whose `status` is
-   `todo`, unless `signals.json` has a `queueHints` entry with 20 or
+   `todo`, unless a snapshot that passed step 1 has a `queueHints` entry with 20 or
    more impressions: then take the `todo` item with the most
    impressions. Its `keyword` is the primary keyword; `also` holds
    secondary phrasings to use naturally once or twice each.
@@ -85,7 +90,8 @@ the intro or tips at most; the CTA block does the selling.
    rebuilds `cook/index.html`, `sitemap.xml`, the ideas list in
    `llms.txt` and the "Tonight's ideas" list on the homepage
    (`index.html`, between the `ideas:start` and `ideas:end` markers).
-7. Open `cook/<slug>/index.html` and read it once as a visitor would.
+7. Run `node check-site.mjs` and fix any metadata or path errors before
+   publication. Open `cook/<slug>/index.html` and read it once as a visitor would.
    Check the title, that each idea has ingredients and steps, and that
    the related links point at pages that exist.
 8. In `content/queue.json`, set the item's `status` to `done` and add
@@ -101,7 +107,7 @@ the intro or tips at most; the CTA block does the selling.
 ## Keeping the queue full
 
 When fewer than 7 items are `todo`, add 10 more before you finish.
-Start with `newQueryIdeas` from `content/signals.json` when it exists:
+Start with `newQueryIdeas` only if the snapshot passed step 1:
 each query with 10 or more impressions becomes an item with
 `"source": "gsc"` and its `impressions`, because Google already shows
 the site for it. Then prefer searches of the form "what to cook with
@@ -115,10 +121,10 @@ Skip anything about word games, cooking oil, products or brands.
 
 ## Signals from Search Console and Analytics
 
-`signals.mjs` reads Search Console (sc-domain:misocooks.org) and GA4
-(property 569845718) as the `miso-analytics-reader` Google service
+`signals.mjs` reads Search Console (sc-domain:wiskrchef.com) and GA4
+(property 569845718, filtered to wiskrchef.com) as the `miso-analytics-reader` Google service
 account and writes `content/signals.json`. The GitHub Actions workflow
-`.github/workflows/signals.yml` runs it every day at 09:30 UTC, before
+`.github/workflows/signals.yml` runs it after the `SIGNALS_LIVE_HOST` gate opens, every day at 09:30 UTC before
 this task, and commits the file. The key is the repository's Actions
 secret `GOOGLE_SERVICE_ACCOUNT_KEY` and exists nowhere else: this task
 has no Google credentials and only reads the committed file. For a run

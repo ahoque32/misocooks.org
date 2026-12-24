@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // signals.mjs: pull the last few weeks of Search Console and Google Analytics
-// numbers for misocooks.org, match them to the /cook/ posts and the keyword
+// numbers for wiskrchef.com, match them to the /cook/ posts and the keyword
 // queue, and write content/signals.json (committed daily by the Signals workflow) plus a short summary.
 //
 //   node signals.mjs            last 28 days (Search Console ends 2 days ago: its data lags)
@@ -17,11 +17,11 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { createSign } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { HOST, ORIGIN } from "./site.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
-const SITE = process.env.MISO_GSC_SITE || "sc-domain:misocooks.org";
+const SITE = process.env.MISO_GSC_SITE || `sc-domain:${HOST}`;
 const PROPERTY = process.env.MISO_GA4_PROPERTY || "569845718";
-const ORIGIN = "https://misocooks.org";
 const SCOPES = [
   "https://www.googleapis.com/auth/analytics.readonly",
   "https://www.googleapis.com/auth/webmasters.readonly",
@@ -119,7 +119,7 @@ function matches(query, keyword) {
   const have = new Set(words(query).map(stem));
   return need.every((w) => have.has(w));
 }
-const isBrand = (q) => /\b(miso|mise|misocooks|renderwise)\b/i.test(q);
+const isBrand = (q) => /\b(wiskr|wiskrchef|miso|mise|misocooks|renderwise)\b/i.test(q);
 
 // ---------- main ----------
 const notes = [];
@@ -157,6 +157,8 @@ for (const url of toInspect) {
 // GA4
 const gaBase = `https://analyticsdata.googleapis.com/v1beta/properties/${PROPERTY}:runReport`;
 const gaReport = (dims, metrics, limit) => api(gaBase, token, {
+  // Both domains share one property during the move. Keep their page paths separate.
+  dimensionFilter: { filter: { fieldName: "hostName", stringFilter: { matchType: "EXACT", value: HOST } } },
   dateRanges: [{ startDate: gaStart, endDate: "today" }],
   dimensions: dims.map((name) => ({ name })), metrics: metrics.map((name) => ({ name })),
   limit, orderBys: [{ metric: { metricName: metrics[0] }, desc: true }],
@@ -210,7 +212,7 @@ const newQueryIdeas = unserved.filter((q) => !queueKeywords.some((k) => matches(
   .slice(0, 25).map((q) => ({ query: q.query, impressions: q.impressions, clicks: q.clicks, position: q.position, source: "gsc" }));
 const brandQueries = queries.filter((q) => isBrand(q.query)).slice(0, 10);
 
-const sitemap = sitemaps[0];
+const sitemap = sitemaps.find(s => s.path === `${ORIGIN}/sitemap.xml`);
 const sitemapSummary = sitemap ? {
   path: sitemap.path, lastDownloaded: sitemap.lastDownloaded || null, errors: Number(sitemap.errors || 0), warnings: Number(sitemap.warnings || 0),
   submitted: Number(sitemap.contents?.[0]?.submitted || 0), indexed: Number(sitemap.contents?.[0]?.indexed || 0),
@@ -218,6 +220,7 @@ const sitemapSummary = sitemap ? {
 
 const out = {
   generatedAt: new Date().toISOString(), credentials: creds.via,
+  origin: ORIGIN, searchProperty: SITE,
   windows: { searchConsole: { start: gscStart, end: gscEnd }, analytics: { start: gaStart, end: iso(today) } },
   searchConsole: {
     totals: totalsRow ? { clicks: totalsRow.clicks, impressions: totalsRow.impressions, ctr: round(totalsRow.ctr * 100), position: round(totalsRow.position) } : { clicks: 0, impressions: 0, ctr: 0, position: null },

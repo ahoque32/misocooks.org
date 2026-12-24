@@ -1,40 +1,41 @@
-# Miso
+# Wiskr: Cooking with Miso
 
-> Miso is the chef cat in Mise, a cooking app that turns the ingredients you have into a personal recipe and walks you through it one step at a time. misocooks.org is Miso's welcome page: it introduces the app and lets visitors cook three sample dinners for two in the browser, in English, Spanish, and French, without an account.
+> Miso is the chef cat in Wiskr, a cooking app that turns the ingredients you have into a personal recipe and walks you through it one step at a time. wiskrchef.com is Miso's welcome page: it introduces the app and lets visitors cook three sample dinners for two in the browser, in English, Spanish, and French, without an account.
 
-Mise is free to download with optional in-app purchases. It runs on the web, iOS, and Android. Mise is made by Digital Dojo LLC.
+Wiskr is free to download with optional in-app purchases. It runs on the web, iOS, and Android. Wiskr is made by Digital Dojo LLC.
 
-## Mise
+## Wiskr
 
-- [Get started with Mise on the web](https://mise.renderwiseai.com/first?start=1): tell Miso what you have on hand and cook along step by step
-- [Mise Plus](https://mise.renderwiseai.com/plus): illustrated cooking guides that show how each step should look
-- [Mise on the App Store](https://apps.apple.com/us/app/mise-ai-cooking/id6843461683)
-- [Mise on Google Play](https://play.google.com/store/apps/details?id=com.renderwise.mise)
+- [Get started with Wiskr on the web](https://mise.renderwiseai.com/first?start=1): tell Miso what you have on hand and cook along step by step
+- [Wiskr Plus](https://mise.renderwiseai.com/plus): illustrated cooking guides that show how each step should look
+- [Wiskr on the App Store](https://apps.apple.com/us/app/mise-ai-cooking/id6843461683)
+- [Wiskr on Google Play](https://play.google.com/store/apps/details?id=com.renderwise.mise)
 
 ## Help
 
-- [Help & support](https://misocooks.org/support/): common questions about Mise and how to reach the team by email
-- [Privacy policy](https://misocooks.org/privacy/): what Mise collects, what stays on your device, and how to delete your data
-- [Terms of use](https://misocooks.org/terms/): who can use Mise, AI-generated recipes and pictures, optional accounts, Mise Plus subscriptions and refunds
-- [Featured In](https://misocooks.org/featured-in/): live directory and launch listings for Mise
+- [Help & support](https://wiskrchef.com/support/): common questions about Wiskr and how to reach the team by email
+- [Privacy policy](https://wiskrchef.com/privacy/): what Wiskr collects, what stays on your device, and how to delete your data
+- [Terms of use](https://wiskrchef.com/terms/): who can use Wiskr, AI-generated recipes and pictures, optional accounts, Wiskr Plus subscriptions and refunds
+- [Featured In](https://wiskrchef.com/featured-in/): live directory and launch listings for Wiskr
 
 <!-- cook:start -->
 ## Cooking ideas
 
-- [What to cook with the ingredients you have](https://misocooks.org/cook/): every idea page
-- [Pantry Meals: 6 Easy Dinners From Staples](https://misocooks.org/cook/pantry-meals/): Easy pantry meals you can cook tonight without a store run: six dinners built on pasta, beans, rice, canned tomatoes and eggs, with full steps.
-- [What to Cook With Salmon: 6 Easy Dinners for Tonight](https://misocooks.org/cook/what-to-cook-with-salmon/): Wondering what to cook with salmon? Six quick dinners, from sheet pan salmon to salmon patties, each with honest amounts, times and steps.
-- [What to Cook With Leftover Rotisserie Chicken: 6 Dinners](https://misocooks.org/cook/what-to-cook-with-leftover-rotisserie-chicken/): Not sure what to cook with leftover rotisserie chicken? Six quick dinners, from chicken noodle soup to quesadillas, each with ingredients and steps.
-- [What to Cook With Ground Turkey: 6 Easy Dinners](https://misocooks.org/cook/what-to-cook-with-ground-turkey/): Not sure what to cook with ground turkey? Six easy dinners with few ingredients, from taco skillet to meatballs, each with amounts, times and steps.
-- [What Can I Make With Ground Chicken? 6 Easy Dinners](https://misocooks.org/cook/what-can-i-make-with-ground-chicken/): What can I make with ground chicken? Six quick dinners, from lettuce wraps to meatballs, each with honest amounts, times and steps.
-- [Easy Chicken Recipes for Dinner With Few Ingredients: 6 Dinners](https://misocooks.org/cook/easy-chicken-recipes-for-dinner-with-few-ingredients/): Six easy chicken recipes for dinner with few ingredients. Each uses six items or fewer, plus salt and oil, with full amounts, times and steps.
-- [Easy Ground Beef Recipes With Few Ingredients: 8 Dinners](https://misocooks.org/cook/easy-ground-beef-recipes-with-few-ingredients/): Easy ground beef recipes with few ingredients: eight dinners, four of them with five ingredients or fewer, each with amounts, times and steps.
-- [What to Cook With Shredded Chicken: 6 Easy Dinners](https://misocooks.org/cook/what-to-cook-with-shredded-chicken/): Not sure what to cook with shredded chicken? Six easy dinners, from tacos to fried rice, each with ingredients, timing and steps. Miso's picks for leftovers.
-- [What to Cook With Chicken Breast: 6 Easy Dinners](https://misocooks.org/cook/what-to-cook-with-chicken-breast/): Not sure what to cook with chicken breast? Six easy dinners with full ingredients and steps, from a 20-minute pan sauce to sheet pan fajitas.
-- [What to Cook With Ground Beef: 7 Easy Dinners](https://misocooks.org/cook/what-to-cook-with-ground-beef/): Not sure what to cook with ground beef? Seven easy dinners, from smash burgers to beef and broccoli, each with real amounts, times and steps.
-- [What to Cook With Eggs: 7 Easy Dinners for Tonight](https://misocooks.org/cook/what-to-cook-with-eggs/): Wondering what to cook with eggs? Seven quick dinners, from egg fried rice to shakshuka, each with ingredients and steps. Miso’s picks for an eggs-only night.
+- [What to cook with the ingredients you have](https://wiskrchef.com/cook/): every idea page
+- [What Can I Make With Canned Chicken? 6 Easy Dinners](https://wiskrchef.com/cook/what-can-i-make-with-canned-chicken/): What can I make with canned chicken? Six real dinners, from buffalo chicken quesadillas to pantry noodle soup, each with amounts, times and steps.
+- [Pantry Meals: 6 Easy Dinners From Staples](https://wiskrchef.com/cook/pantry-meals/): Easy pantry meals you can cook tonight without a store run: six dinners built on pasta, beans, rice, canned tomatoes and eggs, with full steps.
+- [What to Cook With Salmon: 6 Easy Dinners for Tonight](https://wiskrchef.com/cook/what-to-cook-with-salmon/): Wondering what to cook with salmon? Six quick dinners, from sheet pan salmon to salmon patties, each with honest amounts, times and steps.
+- [What to Cook With Leftover Rotisserie Chicken: 6 Dinners](https://wiskrchef.com/cook/what-to-cook-with-leftover-rotisserie-chicken/): Not sure what to cook with leftover rotisserie chicken? Six quick dinners, from chicken noodle soup to quesadillas, each with ingredients and steps.
+- [What to Cook With Ground Turkey: 6 Easy Dinners](https://wiskrchef.com/cook/what-to-cook-with-ground-turkey/): Not sure what to cook with ground turkey? Six easy dinners with few ingredients, from taco skillet to meatballs, each with amounts, times and steps.
+- [What Can I Make With Ground Chicken? 6 Easy Dinners](https://wiskrchef.com/cook/what-can-i-make-with-ground-chicken/): What can I make with ground chicken? Six quick dinners, from lettuce wraps to meatballs, each with honest amounts, times and steps.
+- [Easy Chicken Recipes for Dinner With Few Ingredients: 6 Dinners](https://wiskrchef.com/cook/easy-chicken-recipes-for-dinner-with-few-ingredients/): Six easy chicken recipes for dinner with few ingredients. Each uses six items or fewer, plus salt and oil, with full amounts, times and steps.
+- [Easy Ground Beef Recipes With Few Ingredients: 8 Dinners](https://wiskrchef.com/cook/easy-ground-beef-recipes-with-few-ingredients/): Easy ground beef recipes with few ingredients: eight dinners, four of them with five ingredients or fewer, each with amounts, times and steps.
+- [What to Cook With Shredded Chicken: 6 Easy Dinners](https://wiskrchef.com/cook/what-to-cook-with-shredded-chicken/): Not sure what to cook with shredded chicken? Six easy dinners, from tacos to fried rice, each with ingredients, timing and steps. Miso's picks for leftovers.
+- [What to Cook With Chicken Breast: 6 Easy Dinners](https://wiskrchef.com/cook/what-to-cook-with-chicken-breast/): Not sure what to cook with chicken breast? Six easy dinners with full ingredients and steps, from a 20-minute pan sauce to sheet pan fajitas.
+- [What to Cook With Ground Beef: 7 Easy Dinners](https://wiskrchef.com/cook/what-to-cook-with-ground-beef/): Not sure what to cook with ground beef? Seven easy dinners, from smash burgers to beef and broccoli, each with real amounts, times and steps.
+- [What to Cook With Eggs: 7 Easy Dinners for Tonight](https://wiskrchef.com/cook/what-to-cook-with-eggs/): Wondering what to cook with eggs? Seven quick dinners, from egg fried rice to shakshuka, each with ingredients and steps. Miso’s picks for an eggs-only night.
 <!-- cook:end -->
 
 ## Optional
 
-- [Sign in to Mise](https://mise.renderwiseai.com/signin)
+- [Sign in to Wiskr](https://mise.renderwiseai.com/signin)

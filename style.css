@@ -227,6 +227,51 @@ details[open] summary::after { content: "−" }
 #faq p { margin-top: 0; padding: 0 26px 20px 0 }
 #faq a { color: #0079b0; text-decoration: underline; text-underline-offset: 3px }
 .copyright { margin-top: 42px; font-size: 14px }
+.directory-partners {
+  margin-top: 34px; padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,.22);
+}
+.directory-partners-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px; margin-bottom: 12px;
+}
+.directory-partners-head p {
+  margin: 0; font: 800 12px/1.3 var(--font);
+  letter-spacing: .08em; text-transform: uppercase; opacity: .78;
+}
+.directory-partners-head a { font: 800 13px/1.3 var(--font); opacity: .92 }
+.directory-partners ul {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+}
+.directory-partners li { margin: 0 }
+.directory-partners ul a {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 30px; padding: 5px 10px;
+  border: 1px solid rgba(255,255,255,.34); border-radius: 999px;
+  background: rgba(255,255,255,.08);
+  font: 800 12px/1.2 var(--font); color: #fff;
+}
+.directory-partners .directory-badge {
+  padding: 0; border: 0; background: none; min-height: 0;
+}
+.directory-partners .directory-badge img {
+  display: block; height: 30px; width: auto; max-width: 148px;
+}
+.mise-landing footer:has(.directory-partners) .copyright { margin-top: 18px }
+@media (hover:hover) {
+  .directory-partners a:hover { text-decoration: underline }
+  .directory-partners ul a:hover { background: rgba(255,255,255,.16); text-decoration: none }
+  .directory-partners .directory-badge:hover { background: none }
+}
+@media (max-width: 760px) {
+  .directory-partners { margin-top: 28px; padding-top: 18px }
+  .directory-partners-head { margin-bottom: 10px }
+  .directory-partners ul { gap: 7px }
+  .directory-partners ul a { min-height: 30px; padding: 5px 9px; font-size: 12px }
+  .directory-partners .directory-badge img { height: 30px; max-width: 136px }
+  .mise-landing .directory-partners-head p { margin-top: 0 }
+}
 dialog {
   color: #4b4b4b; background: white; border: 0; border-radius: 24px;
   width: min(92vw,540px); padding: 0; max-height: 88vh; max-height: 88svh; overscroll-behavior: contain;

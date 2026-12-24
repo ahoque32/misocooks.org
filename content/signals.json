@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T07:44:39.658Z",
+  "generatedAt": "2026-12-24T09:33:53.600Z",
   "credentials": "GOOGLE_SERVICE_ACCOUNT_KEY",
   "origin": "https://wiskrchef.com",
   "searchProperty": "sc-domain:wiskrchef.com",
@@ -37,19 +37,19 @@
       },
       "https://wiskrchef.com/cook/": {
         "verdict": "NEUTRAL",
-        "coverage": "Discovered - currently not indexed",
+        "coverage": "URL is unknown to Google",
         "lastCrawl": null,
         "canonical": null
       },
       "https://wiskrchef.com/cook/pantry-meals/": {
         "verdict": "NEUTRAL",
-        "coverage": "URL is unknown to Google",
+        "coverage": "Discovered - currently not indexed",
         "lastCrawl": null,
         "canonical": null
       },
       "https://wiskrchef.com/cook/what-to-cook-with-salmon/": {
         "verdict": "NEUTRAL",
-        "coverage": "Discovered - currently not indexed",
+        "coverage": "URL is unknown to Google",
         "lastCrawl": null,
         "canonical": null
       },
@@ -61,13 +61,13 @@
       },
       "https://wiskrchef.com/cook/what-to-cook-with-ground-turkey/": {
         "verdict": "NEUTRAL",
-        "coverage": "Discovered - currently not indexed",
+        "coverage": "URL is unknown to Google",
         "lastCrawl": null,
         "canonical": null
       },
       "https://wiskrchef.com/cook/what-can-i-make-with-ground-chicken/": {
         "verdict": "NEUTRAL",
-        "coverage": "Discovered - currently not indexed",
+        "coverage": "URL is unknown to Google",
         "lastCrawl": null,
         "canonical": null
       },
@@ -91,7 +91,7 @@
       },
       "https://wiskrchef.com/cook/what-to-cook-with-ground-beef/": {
         "verdict": "NEUTRAL",
-        "coverage": "Discovered - currently not indexed",
+        "coverage": "URL is unknown to Google",
         "lastCrawl": null,
         "canonical": null
       },
@@ -133,7 +133,7 @@
       "sessions": 0,
       "users": 0,
       "indexed": false,
-      "coverage": "URL is unknown to Google",
+      "coverage": "Discovered - currently not indexed",
       "topQueries": [],
       "attention": []
     },
@@ -150,7 +150,7 @@
       "sessions": 0,
       "users": 0,
       "indexed": false,
-      "coverage": "Discovered - currently not indexed",
+      "coverage": "URL is unknown to Google",
       "topQueries": [],
       "attention": []
     },
@@ -184,7 +184,7 @@
       "sessions": 0,
       "users": 0,
       "indexed": false,
-      "coverage": "Discovered - currently not indexed",
+      "coverage": "URL is unknown to Google",
       "topQueries": [],
       "attention": []
     },
@@ -201,7 +201,7 @@
       "sessions": 0,
       "users": 0,
       "indexed": false,
-      "coverage": "Discovered - currently not indexed",
+      "coverage": "URL is unknown to Google",
       "topQueries": [],
       "attention": []
     },
@@ -273,10 +273,10 @@
       "sessions": 0,
       "users": 0,
       "indexed": false,
-      "coverage": "Discovered - currently not indexed",
+      "coverage": "URL is unknown to Google",
       "topQueries": [],
       "attention": [
-        "not indexed after 9 days (Discovered - currently not indexed)"
+        "not indexed after 9 days (URL is unknown to Google)"
       ]
     },
     {

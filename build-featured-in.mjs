@@ -76,8 +76,7 @@ const card = entry => {
         ${logo}
         <div>
           <h3>${link(entry, esc(entry.name))}</h3>
-          ${listed}
-          <p>${esc(entry.description)}</p>
+          ${listed ? listed + "\n          " : ""}<p>${esc(entry.description)}</p>
           ${badge}
           <p class="card-link">${link(entry, entry.section === "partners" ? `Visit ${esc(entry.name)}` : `View the ${esc(entry.name)} listing`)}</p>
         </div>
@@ -103,7 +102,7 @@ const optionalSection = (id, title, intro, items) => items.length ? `<section cl
 const itemList = featured.map((e, i) => ({
   "@type": "ListItem",
   position: i + 1,
-  name: `${e.name}: ${e.listingName || e.name}`,
+  name: e.listingName ? `${e.name}: ${e.listingName}` : e.name,
   url: e.url,
 }));
 
@@ -123,17 +122,17 @@ const jsonld = {
       breadcrumb: { "@id": `${data.page.canonical}#breadcrumb` },
       dateModified: data.updated,
     },
-    { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: "Miso", publisher: { "@id": `${SITE}/#organization` } },
-    { "@type": "Organization", "@id": `${SITE}/#organization`, name: "Mise", legalName: "Digital Dojo LLC", url: `${SITE}/`, logo: `${SITE}/assets/miso.png`, sameAs: ["https://www.instagram.com/misocooks.app/"] },
+    { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: "Wiskr", publisher: { "@id": `${SITE}/#organization` } },
+    { "@type": "Organization", "@id": `${SITE}/#organization`, name: "Wiskr", legalName: "Digital Dojo LLC", url: `${SITE}/`, logo: `${SITE}/assets/miso.png`, sameAs: ["https://www.instagram.com/misocooks.app/"] },
     {
       "@type": "BreadcrumbList",
       "@id": `${data.page.canonical}#breadcrumb`,
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Miso", item: `${SITE}/` },
+        { "@type": "ListItem", position: 1, name: "Wiskr", item: `${SITE}/` },
         { "@type": "ListItem", position: 2, name: "Featured In", item: data.page.canonical },
       ],
     },
-    { "@type": "ItemList", name: "Directory listings for Mise", numberOfItems: featured.length, itemListElement: itemList },
+    { "@type": "ItemList", name: "Directory listings for Wiskr", numberOfItems: featured.length, itemListElement: itemList },
   ],
 };
 
@@ -151,11 +150,13 @@ const html = `<!doctype html>
   <meta property="og:description" content="${esc(data.page.description)}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="${esc(data.page.canonical)}">
-  <meta property="og:image" content="${SITE}/assets/share.jpg">
+  <meta property="og:image" content="${SITE}/assets/share.jpg?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Miso the chef cat beside a creamy tomato pasta recipe in Wiskr.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(data.page.ogTitle || data.page.title)}">
+  <meta name="twitter:image" content="${SITE}/assets/share.jpg?v=2">
   <link rel="icon" href="/assets/miso.png">
   <link rel="apple-touch-icon" href="/assets/miso.png">
   <link rel="preload" href="/assets/nunito.woff2" as="font" type="font/woff2" crossorigin>
@@ -169,7 +170,7 @@ const html = `<!doctype html>
 <body class="mise-landing cook featured-in">
   <header>
     <div class="mise-width">
-      <a href="/" class="brand-link" aria-label="Mise home"><span class="mise-wordmark" aria-hidden="true">
+      <a href="/" class="brand-link" aria-label="Wiskr home"><span class="mise-wordmark" aria-hidden="true">
       <svg viewBox="0 0 58 58" aria-hidden="true">
         <g transform="rotate(-14 29 29)" fill="currentColor">
           <path d="M8 34 10 14 24 24Q29 22 34 24L48 14 50 34Q56 53 29 55T8 34" />
@@ -178,22 +179,22 @@ const html = `<!doctype html>
           <path d="M19 35v2m20-2v2m-14 6q2 3 4 0 2 3 4 0" fill="none" stroke="white" stroke-width="3.7" stroke-linecap="round"/>
         </g>
       </svg>
-      mise<span>.</span>
+      Wiskr<span>.</span>
     </span></a>
       <a class="mise-cta compact" href="https://mise.renderwiseai.com/first?start=1&amp;utm_source=misocooks&amp;utm_medium=site&amp;utm_campaign=featured-in">Get started</a>
     </div>
   </header>
   <main class="mise-width cook-article featured-main">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Miso</a> › Featured In</nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wiskr</a> › Featured In</nav>
     <h1>Featured In</h1>
-    <p class="byline">Mise · Digital Dojo LLC</p>
-    <p>Mise is the cooking app. Miso is the chef cat. These are live directory and launch listings for the app. They are product pages, not press coverage.</p>
-    <p>Each card links to the listing. Names follow the title each directory uses, so some pages say Miso Cooks, some say Mise, and many say Mise by Miso Cooks.</p>
+    <p class="byline">Wiskr · Digital Dojo LLC</p>
+    <p>Wiskr is the cooking app. Miso is the chef cat. These are live directory and launch listings for the app. They are product pages, not press coverage.</p>
+    <p>Some directories still show an earlier name for Wiskr.</p>
     ${categoryBlocks}
     ${optionalSection("upcoming", "Upcoming launches", "These launches are scheduled and are not live yet.", upcoming)}
-    ${optionalSection("partners", "Directory Partners &amp; Resources", "These directories are not featuring Mise yet. A free listing asks for a visible link back. They are listed here so the link can be checked, and they are not presented as current features.", partners)}
+    ${optionalSection("partners", "Directory Partners &amp; Resources", "These directories are not featuring Wiskr yet. A free listing asks for a visible link back. They are listed here so the link can be checked, and they are not presented as current features.", partners)}
     ${optionalSection("profiles", "Our profiles", "These are our own accounts, not third-party features.", profiles)}
-    ${optionalSection("media", "Media Coverage", "Press and articles about Mise.", media)}
+    ${optionalSection("media", "Media Coverage", "Press and articles about Wiskr.", media)}
     <section class="cook-cta">
       <h2>Cook it with Miso</h2>
       <p>Tell Miso what’s in your fridge and get a recipe built for you, one step at a time. Free to start, in your browser.</p>
@@ -202,7 +203,7 @@ const html = `<!doctype html>
   </main>
   <footer>
     <div class="mise-width mise-links">
-      <div><h3>Mise</h3><a href="https://mise.renderwiseai.com/first?start=1&amp;utm_source=misocooks&amp;utm_medium=site&amp;utm_campaign=featured-in">Get started</a><a href="/#recipes">Recipes</a><a href="/cook/">Cooking ideas</a><a href="https://mise.renderwiseai.com/plus?utm_source=misocooks&amp;utm_medium=site&amp;utm_campaign=featured-in">Mise Plus</a></div>
+      <div><h3>Wiskr</h3><a href="https://mise.renderwiseai.com/first?start=1&amp;utm_source=misocooks&amp;utm_medium=site&amp;utm_campaign=featured-in">Get started</a><a href="/#recipes">Recipes</a><a href="/cook/">Cooking ideas</a><a href="https://mise.renderwiseai.com/plus?utm_source=misocooks&amp;utm_medium=site&amp;utm_campaign=featured-in">Wiskr Plus</a></div>
       <div><h3>Get the app</h3><a href="https://apps.apple.com/app/id6843461683?utm_source=misocooks&amp;utm_medium=site&amp;utm_campaign=featured-in">iOS</a><a href="https://play.google.com/store/apps/details?id=com.renderwise.mise&amp;utm_source=misocooks&amp;utm_medium=site&amp;utm_campaign=featured-in">Android</a></div>
       <div><h3>Help &amp; support</h3><a href="/#faq">FAQ</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/featured-in/">Featured In</a><a href="https://www.instagram.com/misocooks.app/" target="_blank" rel="noopener noreferrer" aria-label="Miso Cooks on Instagram">Instagram</a></div>
     </div>

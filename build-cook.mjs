@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const SITE = "https://misocooks.org";
-const IMAGE = `${SITE}/assets/share.jpg`;
+const IMAGE = `${SITE}/assets/share.jpg?v=2`;
 // Photos are found by convention, so the daily task needs no image fields:
 // assets/cook/<slug>/hero.jpg is the ingredient, <n>.jpg is idea n. Both are
 // square JPEGs (hero 1024px, ideas 900px). A missing file falls back to the share image.
@@ -108,7 +108,7 @@ if (checkOnly) process.exit(0);
 // ---------- shared markup ----------
 const ga = `  <script async src="https://www.googletagmanager.com/gtag/js?id=G-J2WYK3QXDJ"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-J2WYK3QXDJ');</script>`;
-// Reports clicks into Mise and the app stores as GA4 events, as landing.js does on the homepage.
+// Reports clicks into Wiskr and the app stores as GA4 events, as landing.js does on the homepage.
 const track = `<script>document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||typeof gtag!=='function')return;const page_path=location.pathname;if(a.hostname==='mise.renderwiseai.com')gtag('event','start_mise',{link_url:a.href,page_path});else if(a.hostname==='apps.apple.com')gtag('event','store_click',{store:'app_store',page_path});else if(a.hostname==='play.google.com')gtag('event','store_click',{store:'google_play',page_path})});</script>`;
 const icons = `<svg width="0" height="0" hidden xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.5 2"/></symbol>
@@ -116,7 +116,7 @@ const icons = `<svg width="0" height="0" hidden xmlns="http://www.w3.org/2000/sv
   </svg>`;
 const header = l => `<header>
     <div class="mise-width">
-      <a href="/" class="brand-link" aria-label="Mise home"><span class="mise-wordmark" aria-hidden="true">
+      <a href="/" class="brand-link" aria-label="Wiskr home"><span class="mise-wordmark" aria-hidden="true">
       <svg viewBox="0 0 58 58" aria-hidden="true">
         <g transform="rotate(-14 29 29)" fill="currentColor">
           <path d="M8 34 10 14 24 24Q29 22 34 24L48 14 50 34Q56 53 29 55T8 34" />
@@ -125,14 +125,14 @@ const header = l => `<header>
           <path d="M19 35v2m20-2v2m-14 6q2 3 4 0 2 3 4 0" fill="none" stroke="white" stroke-width="3.7" stroke-linecap="round"/>
         </g>
       </svg>
-      mise<span>.</span>
+      Wiskr<span>.</span>
     </span></a>
       <a class="mise-cta compact" href="${l.app}">Get started</a>
     </div>
   </header>`;
 const footer = l => `<footer>
     <div class="mise-width mise-links">
-      <div><h3>Mise</h3><a href="${l.app}">Get started</a><a href="/#recipes">Recipes</a><a href="/cook/">Cooking ideas</a><a href="${l.plus}">Mise Plus</a></div>
+      <div><h3>Wiskr</h3><a href="${l.app}">Get started</a><a href="/#recipes">Recipes</a><a href="/cook/">Cooking ideas</a><a href="${l.plus}">Wiskr Plus</a></div>
       <div><h3>Get the app</h3><a href="${l.ios}">iOS</a><a href="${l.android}">Android</a></div>
       <div><h3>Help &amp; support</h3><a href="/#faq">FAQ</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/featured-in/">Featured In</a><a href="https://www.instagram.com/misocooks.app/" target="_blank" rel="noopener noreferrer" aria-label="Miso Cooks on Instagram">Instagram</a></div>
     </div>
@@ -143,23 +143,26 @@ const cta = l => `<section class="cook-cta">
       <p>Tell Miso what’s in your fridge and get a recipe built for you, one step at a time. Free to start, in your browser.</p>
       <a class="mise-cta" href="${l.app}">Get started</a>
     </section>`;
-const head = ({ title, description, url, type, jsonld, image = IMAGE, imageSize = [1200, 630] }) => `<!doctype html>
+const head = ({ title, description, url, type, jsonld, image = IMAGE, imageAlt = "Miso the chef cat beside a creamy tomato pasta recipe in Wiskr.", imageSize = [1200, 630] }) => `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>${esc(title)} · Miso</title>
+  <title>${esc(title)} · Wiskr: Cooking with Miso</title>
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${url}">
-  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:title" content="${esc(title)} · Wiskr: Cooking with Miso">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:type" content="${type}">
   <meta property="og:url" content="${url}">
   <meta property="og:image" content="${image}">
   <meta property="og:image:width" content="${imageSize[0]}">
   <meta property="og:image:height" content="${imageSize[1]}">
+  <meta property="og:image:alt" content="${esc(imageAlt)}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${esc(title)} · Wiskr: Cooking with Miso">
+  <meta name="twitter:image" content="${image}">
   <link rel="icon" href="/assets/miso.png">
   <link rel="apple-touch-icon" href="/assets/miso.png">
   <link rel="preload" href="/assets/nunito.woff2" as="font" type="font/woff2" crossorigin>
@@ -168,7 +171,7 @@ const head = ({ title, description, url, type, jsonld, image = IMAGE, imageSize 
   <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 ${ga}
 </head>`;
-const org = { "@type": "Organization", "@id": `${SITE}/#organization`, name: "Mise", legalName: "Digital Dojo LLC", url: `${SITE}/`, logo: `${SITE}/assets/miso.png`,
+const org = { "@type": "Organization", "@id": `${SITE}/#organization`, name: "Wiskr", legalName: "Digital Dojo LLC", url: `${SITE}/`, logo: `${SITE}/assets/miso.png`,
   sameAs: ["https://apps.apple.com/us/app/id6843461683", "https://play.google.com/store/apps/details?id=com.renderwise.mise", "https://renderwiseai.com", "https://www.instagram.com/misocooks.app/"] };
 const crumbs = items => ({ "@type": "BreadcrumbList", itemListElement: items.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) });
 const ideaId = (idea, i) => `idea-${i + 1}-` + idea.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -188,22 +191,22 @@ for (const post of posts) {
     { "@type": "Article", "@id": `${url}#article`, headline: post.title, description: post.description, image: heroUrl,
       datePublished: post.date, dateModified: post.updated || post.date, inLanguage: "en", mainEntityOfPage: url,
       keywords: [post.keyword, ...(post.keywords || [])].join(", "),
-      author: { "@type": "Organization", name: "Mise", url: `${SITE}/` }, publisher: org },
-    crumbs([["Miso", `${SITE}/`], ["Cooking ideas", `${SITE}/cook/`], [post.title, url]]),
+      author: { "@type": "Organization", name: "Wiskr", url: `${SITE}/` }, publisher: org },
+    crumbs([["Wiskr", `${SITE}/`], ["Cooking ideas", `${SITE}/cook/`], [post.title, url]]),
     { "@type": "ItemList", name: post.title, itemListElement: post.ideas.map((idea, i) => ({ "@type": "ListItem", position: i + 1, item: {
-      "@type": "Recipe", name: idea.name, url: `${url}#${ideaId(idea, i)}`, description: idea.summary, image: dishUrl(i), author: { "@type": "Organization", name: "Mise", url: `${SITE}/` },
+      "@type": "Recipe", name: idea.name, url: `${url}#${ideaId(idea, i)}`, description: idea.summary, image: dishUrl(i), author: { "@type": "Organization", name: "Wiskr", url: `${SITE}/` },
       datePublished: post.date, totalTime: `PT${idea.minutes}M`, recipeYield: `${idea.serves || 2} servings`, recipeCategory: "Dinner",
       recipeIngredient: idea.ingredients, recipeInstructions: idea.steps.map(text => ({ "@type": "HowToStep", text })) } })) },
     { "@type": "FAQPage", mainEntity: post.faq.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
   ] };
-  const html = `${head({ title: post.title, description: post.description, url, type: "article", jsonld, image: heroUrl, imageSize: hero ? [1024, 1024] : [1200, 630] })}
+  const html = `${head({ title: post.title, description: post.description, url, type: "article", jsonld, image: heroUrl, imageAlt: hero ? post.heroAlt || post.keyword : undefined, imageSize: hero ? [1024, 1024] : [1200, 630] })}
 <body class="mise-landing cook">
   ${icons}
   ${header(l)}
   <main class="mise-width cook-article">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Miso</a> › <a href="/cook/">Cooking ideas</a></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wiskr</a> › <a href="/cook/">Cooking ideas</a></nav>
     <h1>${esc(post.title)}</h1>
-    <p class="byline">By Miso, the chef cat in Mise · <time datetime="${post.date}">${prettyDate(post.date)}</time>${post.updated ? ` · Updated <time datetime="${post.updated}">${prettyDate(post.updated)}</time>` : ""} · ${post.ideas.length} ideas</p>
+    <p class="byline">By Miso, the chef cat in Wiskr · <time datetime="${post.date}">${prettyDate(post.date)}</time>${post.updated ? ` · Updated <time datetime="${post.updated}">${prettyDate(post.updated)}</time>` : ""} · ${post.ideas.length} ideas</p>
 ${hero ? `    <img class="hero" src="${hero}" width="1024" height="1024" alt="${esc(post.heroAlt || post.keyword)}" fetchpriority="high" decoding="async">\n` : ""}${post.intro.map(p => `    <p>${esc(p)}</p>`).join("\n")}
     <nav class="picks" aria-label="Ideas on this page">
       <h2>On this page</h2>
@@ -239,18 +242,18 @@ ${more.length ? `    <section class="related"><h2>More ideas</h2><ul>${more.map(
   const title = "What to cook with the ingredients you have";
   const description = "Ideas for what to cook with what is already in your fridge and pantry: eggs, ground beef, chicken, leftovers and more, each with a quick recipe from Miso.";
   const jsonld = { "@context": "https://schema.org", "@graph": [
-    { "@type": "CollectionPage", "@id": url, url, name: title, description, inLanguage: "en", isPartOf: { "@type": "WebSite", url: `${SITE}/`, name: "Miso" } },
-    crumbs([["Miso", `${SITE}/`], ["Cooking ideas", url]]),
+    { "@type": "CollectionPage", "@id": url, url, name: title, description, inLanguage: "en", isPartOf: { "@type": "WebSite", url: `${SITE}/`, name: "Wiskr" } },
+    crumbs([["Wiskr", `${SITE}/`], ["Cooking ideas", url]]),
     { "@type": "ItemList", itemListElement: posts.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/cook/${p.slug}/`, name: p.title })) },
   ] };
   const html = `${head({ title, description, url, type: "website", jsonld })}
 <body class="mise-landing cook">
   ${header(l)}
   <main class="mise-width cook-article">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Miso</a> › Cooking ideas</nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Wiskr</a> › Cooking ideas</nav>
     <h1>${esc(title)}</h1>
     <p>Not sure what to cook with the ingredients you have? Start with whatever is in the fridge. Each page below takes one ingredient or one situation, like a pack of ground beef or an empty-looking pantry, and gives you a handful of dinners with real ingredient lists and steps.</p>
-    <p>When you want a recipe built around exactly what you have, tell Miso, the chef cat in Mise. Miso turns your ingredients into a personal recipe and cooks along with you one step at a time.</p>
+    <p>When you want a recipe built around exactly what you have, tell Miso, the chef cat in Wiskr. Miso turns your ingredients into a personal recipe and cooks along with you one step at a time.</p>
     <ul class="post-list">
 ${posts.map(p => `      <li>${photo(p.slug, "hero") ? `<a href="/cook/${p.slug}/" tabindex="-1" aria-hidden="true"><img src="${photo(p.slug, "hero")}" width="88" height="88" alt="" loading="lazy" decoding="async"></a>` : ""}<div><h2><a href="/cook/${p.slug}/">${esc(p.title)}</a></h2><p>${esc(p.description)}</p><time datetime="${p.date}">${prettyDate(p.date)}</time></div></li>`).join("\n")}
     </ul>

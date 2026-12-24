@@ -10,18 +10,18 @@ A post answers one search like "what to cook with ground beef" with a
 short intro and 5 to 7 dinner ideas. Every idea is a real mini recipe:
 a name, a one-paragraph summary, minutes, servings, a full ingredient
 list and numbered steps a home cook can follow. Posts end with Miso's
-tips, a call to action for Mise, a short FAQ and links to related posts.
+tips, a call to action for Wiskr, a short FAQ and links to related posts.
 
 Posts are JSON files in `content/posts/<slug>.json`. `build-cook.mjs`
 turns them into HTML, so never hand-edit anything under `cook/`.
 
 ## Voice
 
-Miso is the chef cat in Mise: warm, direct, practical, a little playful,
+Miso is the chef cat in Wiskr: warm, direct, practical, a little playful,
 never cutesy. Write like a good friend who cooks. Short sentences.
 Specific amounts, times and temperatures. No filler phrases ("in
 today's fast-paced world"), no exclamation marks in body text, no
-claims about health benefits or nutrition numbers. Mention Mise once in
+claims about health benefits or nutrition numbers. Mention Wiskr once in
 the intro or tips at most; the CTA block does the selling.
 
 ## Step by step

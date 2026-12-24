@@ -1,12 +1,12 @@
-# Miso
+# Wiskr: Cooking with Miso
 
-[misocooks.org](https://misocooks.org/) introduces Miso, the chef cat in Mise. Its welcome screen shares the artwork, copy, and layout of [Mise for the web](https://mise.renderwiseai.com/first). The three recipes run entirely in the browser in English, Spanish, and French. This page uses Google Analytics and has no API credentials. The page loads minified copies of `style.css`, `landing.js` and `preview.js`. After editing any of them, run `./minify.sh` (needs Node; it fetches a pinned esbuild from npm) and bump the `?v=` query on the three tags in `index.html` so browsers fetch the new files.
+[misocooks.org](https://misocooks.org/) introduces Miso, the chef cat in Wiskr. Its welcome screen shares the artwork, copy, and layout of [Wiskr for the web](https://mise.renderwiseai.com/first). The three recipes run entirely in the browser in English, Spanish, and French. This page uses Google Analytics and has no API credentials. The page loads minified copies of `style.css`, `landing.js` and `preview.js`. After editing any of them, run `./minify.sh` (needs Node; it fetches a pinned esbuild from npm) and bump the `?v=` query on the three tags in `index.html` so browsers fetch the new files.
 
 ## App links
 
 Get started opens `https://mise.renderwiseai.com/first?start=1`. Cuisine links add a code such as `&cuisine=mx` from the supported list in the app. Only the app handles sign-in or saves cooking preferences. The site remembers the selected language locally. Visitors can open, swipe, and read all three recipes without an account.
 
-Keep the cuisine codes, translations, illustrations, and layout aligned with the Mise app’s `apps/app/src/components/landing` and `apps/app/public/meet-miso` directories. The recipe preview and FAQ are specific to this site.
+Keep the cuisine codes, translations, illustrations, and layout aligned with the Wiskr app’s `apps/app/src/components/landing` and `apps/app/public/meet-miso` directories. The recipe preview and FAQ are specific to this site.
 
 ## Cooking ideas
 
@@ -20,7 +20,7 @@ Pages under `/cook/` answer searches such as "what to cook with eggs" with a sho
 
 ## Featured In
 
-`/featured-in/` lists live directory pages for Mise. The listings live in `content/featured-in.json`. Edit that file, then run `node build-featured-in.mjs` to rewrite `featured-in/index.html`. Set `visible` to false to hide an entry. Only `status: "live"` entries with `section: "featured"` belong in the featured groups. Directories that still need a link back use `section: "partners"`. Scheduled launches, pending submissions, and our own profiles stay in the file with `visible` set to false. After editing `featured-in.css`, run `./minify.sh`. `build-cook.mjs` keeps `/featured-in/` in `sitemap.xml`.
+`/featured-in/` lists live directory pages for Wiskr. The listings live in `content/featured-in.json`. Edit that file, then run `node build-featured-in.mjs` to rewrite `featured-in/index.html`. Keep the original directory URLs. Use `originalListingName` to retain a previous app name without displaying it on the card and `listingName` for a public listing label. Set `visible` to false to hide an entry. Only `status: "live"` entries with `section: "featured"` belong in the featured groups. Directories that still need a link back use `section: "partners"`. Scheduled launches, pending submissions, and our own profiles stay in the file with `visible` set to false. After editing `featured-in.css`, run `./minify.sh`. `build-cook.mjs` keeps `/featured-in/` in `sitemap.xml`.
 
 ## Preview and publish
 
@@ -30,7 +30,7 @@ GitHub Pages publishes the repository root from `main`. Keep the `CNAME` file an
 
 ## Assets
 
-The character and dish photographs are from Mise. Store badges come from Apple and Google. The page uses locally served [Nunito](assets/nunito-LICENSE.txt). The original share image uses [Fredoka](assets/fredoka-LICENSE.txt). Both fonts use the SIL Open Font License. The cuisine flags come from [flag-icons](assets/flags/LICENSE.txt) under the MIT license.
+The character and dish photographs are from Wiskr. Store badges come from Apple and Google. The page uses locally served [Nunito](assets/nunito-LICENSE.txt). The original share image uses [Fredoka](assets/fredoka-LICENSE.txt). Both fonts use the SIL Open Font License. The cuisine flags come from [flag-icons](assets/flags/LICENSE.txt) under the MIT license.
 
 ## IndexNow
 

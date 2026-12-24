@@ -1,22 +1,22 @@
-# Miso
+# Wiskr: Cooking with Miso
 
-> Miso is the chef cat in Mise, a cooking app that turns the ingredients you have into a personal recipe and walks you through it one step at a time. misocooks.org is Miso's welcome page: it introduces the app and lets visitors cook three sample dinners for two in the browser, in English, Spanish, and French, without an account.
+> Miso is the chef cat in Wiskr, a cooking app that turns the ingredients you have into a personal recipe and walks you through it one step at a time. misocooks.org is Miso's welcome page: it introduces the app and lets visitors cook three sample dinners for two in the browser, in English, Spanish, and French, without an account.
 
-Mise is free to download with optional in-app purchases. It runs on the web, iOS, and Android. Mise is made by Digital Dojo LLC.
+Wiskr is free to download with optional in-app purchases. It runs on the web, iOS, and Android. Wiskr is made by Digital Dojo LLC.
 
-## Mise
+## Wiskr
 
-- [Get started with Mise on the web](https://mise.renderwiseai.com/first?start=1): tell Miso what you have on hand and cook along step by step
-- [Mise Plus](https://mise.renderwiseai.com/plus): illustrated cooking guides that show how each step should look
-- [Mise on the App Store](https://apps.apple.com/us/app/mise-ai-cooking/id6843461683)
-- [Mise on Google Play](https://play.google.com/store/apps/details?id=com.renderwise.mise)
+- [Get started with Wiskr on the web](https://mise.renderwiseai.com/first?start=1): tell Miso what you have on hand and cook along step by step
+- [Wiskr Plus](https://mise.renderwiseai.com/plus): illustrated cooking guides that show how each step should look
+- [Wiskr on the App Store](https://apps.apple.com/us/app/mise-ai-cooking/id6843461683)
+- [Wiskr on Google Play](https://play.google.com/store/apps/details?id=com.renderwise.mise)
 
 ## Help
 
-- [Help & support](https://misocooks.org/support/): common questions about Mise and how to reach the team by email
-- [Privacy policy](https://misocooks.org/privacy/): what Mise collects, what stays on your device, and how to delete your data
-- [Terms of use](https://misocooks.org/terms/): who can use Mise, AI-generated recipes and pictures, optional accounts, Mise Plus subscriptions and refunds
-- [Featured In](https://misocooks.org/featured-in/): live directory and launch listings for Mise
+- [Help & support](https://misocooks.org/support/): common questions about Wiskr and how to reach the team by email
+- [Privacy policy](https://misocooks.org/privacy/): what Wiskr collects, what stays on your device, and how to delete your data
+- [Terms of use](https://misocooks.org/terms/): who can use Wiskr, AI-generated recipes and pictures, optional accounts, Wiskr Plus subscriptions and refunds
+- [Featured In](https://misocooks.org/featured-in/): live directory and launch listings for Wiskr
 
 <!-- cook:start -->
 ## Cooking ideas
@@ -37,4 +37,4 @@ Mise is free to download with optional in-app purchases. It runs on the web, iOS
 
 ## Optional
 
-- [Sign in to Mise](https://mise.renderwiseai.com/signin)
+- [Sign in to Wiskr](https://mise.renderwiseai.com/signin)

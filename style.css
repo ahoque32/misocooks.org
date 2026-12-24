@@ -240,7 +240,7 @@ html:has(dialog[open]) { overflow: hidden }
 .instructions :is(ul,ol) { padding-left: 22px; margin: 6px 0 0 }
 .instructions li { padding: 3px 0 5px 4px }
 .instructions li::marker { color: #37820c; font-weight: 900 }
-.instructions .mise-cta { margin-top: 24px }
+.instructions .mise-cta { margin-top: 24px; padding-block: 10px; text-align: center; text-wrap: balance }
 @media (max-width: 960px) {
   .chef { width: 28%; left: -7% }
   .phone { padding-inline: 14px }

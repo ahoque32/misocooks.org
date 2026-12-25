@@ -3,7 +3,7 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { INDEXNOW_KEY } from "./site.mjs";
+import { INDEXNOW_KEY, ORIGIN } from "./site.mjs";
 import "./build-cook.mjs";
 import "./build-featured-in.mjs";
 import { paths } from "./check-site.mjs";
@@ -25,7 +25,7 @@ const files = new Set([
 const read = path => readFileSync(join(root, path), "utf8");
 if (read(`${INDEXNOW_KEY}.txt`).trim() !== INDEXNOW_KEY) throw new Error("Invalid IndexNow verification file");
 
-for (const [, flag] of read("index.html").matchAll(/src="(assets\/flags\/[a-z]{2}\.svg)"/g)) files.add(flag);
+for (const [, image] of read("index.html").matchAll(/src="(assets\/(?:flags|badges)\/[a-z0-9-]+\.(?:svg|png))"/g)) files.add(image);
 for (const { logo, badge } of JSON.parse(read("content/featured-in.json")).entries) {
   for (const path of [logo, badge]) {
     if (path && /^\/assets\/featured-in\/[a-z0-9-]+\.(png|svg)$/.test(path)) files.add(path.slice(1));
@@ -38,6 +38,15 @@ for (const path of paths) {
   for (const name of ["hero", ...ideas.map((_, i) => i + 1)]) {
     const file = `assets/cook/${slug}/${name}.jpg`;
     if (existsSync(join(root, file))) files.add(file);
+  }
+}
+
+// Every local image, script and stylesheet a page asks for must ship with it.
+for (const path of paths) {
+  for (const [, ref] of read(path.slice(1) + "index.html").matchAll(/<(?:img|script|link)\b[^>]*?\s(?:src|href)="([^"]+)"/g)) {
+    const url = new URL(ref, ORIGIN + path);
+    if (url.origin !== ORIGIN || url.pathname.endsWith("/")) continue;
+    if (!files.has(url.pathname.slice(1))) throw new Error(`${path} uses ${url.pathname}, which is not in the release`);
   }
 }
 

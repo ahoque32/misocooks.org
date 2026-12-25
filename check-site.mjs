@@ -4,7 +4,7 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { ORG, ORIGIN } from "./site.mjs";
 
 const read = path => readFileSync(new URL(path, import.meta.url), "utf8");
-assert.equal(read("robots.txt").trim(), `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml`);
+assert.equal(read("robots.txt").trim(), `User-agent: *\nAllow: /\nDisallow: /cdn-cgi/\n\nSitemap: ${ORIGIN}/sitemap.xml`);
 const sitemap = read("sitemap.xml");
 const llms = read("llms.txt");
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);

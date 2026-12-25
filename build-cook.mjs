@@ -149,7 +149,7 @@ const head = ({ title, description, url, type, jsonld, image = IMAGE, imageAlt =
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>${esc(title)} · Wiskr: Cooking with Miso</title>
+  <title>${esc(title)} · Wiskr</title>
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${url}">
   <meta property="og:title" content="${esc(title)} · Wiskr: Cooking with Miso">

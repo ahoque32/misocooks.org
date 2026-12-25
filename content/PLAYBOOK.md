@@ -179,6 +179,14 @@ End your run report with one line from the file: Search Console clicks
 and impressions, GA4 sessions, the indexed count, and the `attention`
 items. If the file is missing or stale, say that instead.
 
+## Live check
+
+The IndexNow workflow in GitHub Actions opens every page a push changed and
+fails unless it is live with the right canonical link. The cloud task's own
+network may refuse wiskrchef.com. If it does, make one request only, do not
+look for another route, and report "live check left to the IndexNow
+workflow". That is not a failed publish.
+
 ## Semrush
 
 The Semrush project for wiskrchef.com is 32491393. Its Position Tracking
@@ -186,8 +194,8 @@ campaign is `32491393_6043016` (Google, United States, desktop). Project
 32371677 keeps the history of misocooks.org: never add to it. Never create
 another project or campaign.
 
-- Once the new post is live, add its `keyword` to the campaign with the tag
-  `post`, using the `add_position_tracking_keywords` action. One keyword
+- Once the new post is pushed to main, add its `keyword` to the campaign with
+  the tag `post`, using the `add_position_tracking_keywords` action. One keyword
   per run; it costs 100 API units.
 - On Mondays, add two lines to the report. From the `info` report for the
   project: errors, warnings, notices, pages crawled and the date of the

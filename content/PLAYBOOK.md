@@ -107,7 +107,8 @@ the intro or tips at most; the CTA block does the selling.
    as things to fix unless there is a reason not to. A `note:` line is
    not a warning: the "no photos yet" note is expected (see Photos).
 6. Run `node build-cook.mjs`. It writes `cook/<slug>/index.html`,
-   rebuilds `cook/index.html`, `sitemap.xml`, the ideas list in
+   rebuilds `cook/index.html`, the recipe finder in
+   `ai-recipe-generator/index.html`, `sitemap.xml`, the ideas list in
    `llms.txt` and the "Tonight's ideas" list on the homepage
    (`index.html`, between the `ideas:start` and `ideas:end` markers).
 7. Run `node check-site.mjs` and fix any metadata or path errors before
@@ -117,7 +118,8 @@ the intro or tips at most; the CTA block does the selling.
 8. In `content/queue.json`, set the item's `status` to `done` and add
    `slug` and `date`.
 9. Commit only your files: the new post JSON, `content/queue.json`, the
-   generated `cook/` pages, `sitemap.xml`, `llms.txt` and the
+   generated `cook/` pages, `ai-recipe-generator/index.html`,
+   `sitemap.xml`, `llms.txt` and the
    `index.html` the build rewrote. Message:
    `Publish: <post title>`. Push to `main`. If the push is rejected
    because main moved, run `git pull --rebase origin main` and push

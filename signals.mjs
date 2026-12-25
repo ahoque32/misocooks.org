@@ -145,7 +145,7 @@ const pageRows = await safe("search console pages", async () => (await gscQuery(
 const queryRows = await safe("search console queries", async () => (await gscQuery(["query", "page"], 1000)).rows || [], []);
 const sitemaps = await safe("search console sitemaps", async () => (await api(`${gscBase}/sitemaps`, token)).sitemap || [], []);
 
-const toInspect = [`${ORIGIN}/`, `${ORIGIN}/cook/`, ...posts.map((p) => p.url)].slice(0, MAX_INSPECTIONS);
+const toInspect = [`${ORIGIN}/`, `${ORIGIN}/ai-recipe-generator/`, `${ORIGIN}/cook/`, ...posts.map((p) => p.url)].slice(0, MAX_INSPECTIONS);
 const inspections = new Map();
 for (const url of toInspect) {
   const r = await safe(`inspect ${url}`, () =>

@@ -9,7 +9,7 @@ const sitemap = read("sitemap.xml");
 const llms = read("llms.txt");
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
 const posts = readdirSync(new URL("./content/posts/", import.meta.url)).filter(f => f.endsWith(".json"));
-export const paths = ["/", "/support/", "/privacy/", "/terms/", "/featured-in/", "/cook/",
+export const paths = ["/", "/ai-recipe-generator/", "/support/", "/privacy/", "/terms/", "/featured-in/", "/cook/",
   ...posts.map(f => `/cook/${JSON.parse(read("content/posts/" + f)).slug}/`)];
 assert.deepEqual(urls.sort(), paths.map(p => ORIGIN + p).sort(), "Sitemap routes differ from published content");
 

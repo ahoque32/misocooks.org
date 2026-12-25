@@ -14,6 +14,10 @@ Pages under `/cook/` answer searches such as "what to cook with eggs" with a sho
 
 `signals.mjs` pulls the last 28 days of Search Console and GA4 numbers for the site and each `/cook/` page into `content/signals.json` and prints a summary. The workflow in `.github/workflows/signals.yml` runs it on `main` at 09:30 UTC once `SIGNALS_LIVE_HOST` is set to `wiskrchef.com` as the `miso-analytics-reader` service account, using the repository's Actions secret `GOOGLE_SERVICE_ACCOUNT_KEY` (the key file's JSON as one line), and commits the file; the daily post task then reads it, so the queue order and the run report reflect real search demand. For a run on a laptop the script also accepts `GOOGLE_APPLICATION_CREDENTIALS` or `GOOGLE_ACCESS_TOKEN`; with no credentials it prints `skipped` and exits 0. The key lives only in that secret, never in the repo or in a cloud environment's variables.
 
+## AI recipe generator page
+
+`/ai-recipe-generator/` targets people looking for an AI recipe generator or app. `ai-page.mjs` holds its copy, app facts and recipe finder, and `build-cook.mjs` writes the page with every build so the finder includes each new post. The finder searches the recipes on this site and is not AI, so keep saying that on the page. Take app facts only from the store listings, the privacy policy and the app itself. Change `UPDATED` in `ai-page.mjs` when the copy changes. Never edit the generated HTML by hand.
+
 ## Support, privacy and terms
 
 `support/index.html`, `privacy/index.html` and `terms/index.html` are hand-written like `index.html`. They share the header, footer and stylesheets of the `/cook/` pages (the `legal` rules at the end of `cook.css`), and `build-cook.mjs` lists them in `sitemap.xml` through its `PAGES` constant. The privacy and terms pages carry the policy and terms published for the app word for word; when either changes, update the page, its `Last updated` line and the `dateModified` in its JSON-LD.

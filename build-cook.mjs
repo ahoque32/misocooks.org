@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Renders the cooking-idea pages under /cook/ from content/posts/*.json,
-// then rewrites cook/index.html, sitemap.xml (which also lists the hand-written
+// then rewrites cook/index.html, ai-recipe-generator/index.html, sitemap.xml (which also lists the hand-written
 // support and privacy pages), the ideas list in llms.txt and the Tonight's
 // ideas list in index.html.
 //   node build-cook.mjs          build everything
@@ -10,6 +10,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ORG, ORIGIN as SITE } from "./site.mjs";
+import { PATH as AI_PAGE, UPDATED as AI_UPDATED, render as renderAiPage } from "./ai-page.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const IMAGE = `${SITE}/assets/share.jpg?v=2`;
@@ -20,12 +21,12 @@ const photo = (slug, name) => existsSync(join(root, "assets", "cook", slug, `${n
 // Hand-written pages outside /cook/ that the sitemap lists after the homepage.
 const PAGES = ["/support/", "/privacy/", "/terms/", "/featured-in/"];
 // Every link into the web app and the stores carries UTM parameters so GA4 can tell these pages apart.
-const utm = campaign => `utm_source=misocooks&amp;utm_medium=cook&amp;utm_campaign=${campaign}`;
-const links = campaign => ({
-  app: `https://mise.renderwiseai.com/first?start=1&amp;${utm(campaign)}`,
-  plus: `https://mise.renderwiseai.com/plus?${utm(campaign)}`,
-  ios: `https://apps.apple.com/app/id6843461683?${utm(campaign)}`,
-  android: `https://play.google.com/store/apps/details?id=com.renderwise.mise&amp;${utm(campaign)}`,
+const utm = (campaign, medium) => `utm_source=misocooks&amp;utm_medium=${medium}&amp;utm_campaign=${campaign}`;
+const links = (campaign, medium = "cook") => ({
+  app: `https://mise.renderwiseai.com/first?start=1&amp;${utm(campaign, medium)}`,
+  plus: `https://mise.renderwiseai.com/plus?${utm(campaign, medium)}`,
+  ios: `https://apps.apple.com/app/id6843461683?${utm(campaign, medium)}`,
+  android: `https://play.google.com/store/apps/details?id=com.renderwise.mise&amp;${utm(campaign, medium)}`,
 });
 const postsDir = join(root, "content", "posts");
 const checkOnly = process.argv.includes("--check");
@@ -132,7 +133,7 @@ const header = l => `<header>
   </header>`;
 const footer = l => `<footer>
     <div class="mise-width mise-links">
-      <div><h3>Wiskr</h3><a href="${l.app}">Get started</a><a href="/#recipes">Recipes</a><a href="/cook/">Cooking ideas</a><a href="${l.plus}">Wiskr Plus</a></div>
+      <div><h3>Wiskr</h3><a href="${l.app}">Get started</a><a href="/#recipes">Recipes</a><a href="/cook/">Cooking ideas</a><a href="${AI_PAGE}">AI recipe generator</a><a href="${l.plus}">Wiskr Plus</a></div>
       <div><h3>Get the app</h3><a href="${l.ios}">iOS</a><a href="${l.android}">Android</a></div>
       <div><h3>Help &amp; support</h3><a href="/#faq">FAQ</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/featured-in/">Featured In</a><a href="https://www.instagram.com/misocooks.app/" target="_blank" rel="noopener noreferrer" aria-label="Miso Cooks on Instagram">Instagram</a></div>
     </div>
@@ -142,6 +143,7 @@ const cta = l => `<section class="cook-cta">
       <h2>Cook it with Miso</h2>
       <p>Tell Miso what’s in your fridge and get a recipe built for you, one step at a time. Free to start, in your browser.</p>
       <a class="mise-cta" href="${l.app}">Get started</a>
+      <p class="more"><a href="${AI_PAGE}">How the AI recipe generator works</a></p>
     </section>`;
 const head = ({ title, description, url, type, jsonld, image = IMAGE, imageAlt = "Miso the chef cat beside a creamy tomato pasta recipe in Wiskr.", imageSize = [1200, 630] }) => `<!doctype html>
 <html lang="en">
@@ -167,7 +169,7 @@ const head = ({ title, description, url, type, jsonld, image = IMAGE, imageAlt =
   <link rel="apple-touch-icon" href="/assets/miso.png">
   <link rel="preload" href="/assets/nunito.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.min.css?v=4">
-  <link rel="stylesheet" href="/cook.min.css?v=3">
+  <link rel="stylesheet" href="/cook.min.css?v=4">
   <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 ${ga}
 </head>`;
@@ -266,11 +268,19 @@ ${posts.map(p => `      <li>${photo(p.slug, "hero") ? `<a href="/cook/${p.slug}/
   writeFileSync(join(root, "cook", "index.html"), html);
 }
 
+// ---------- AI recipe generator page ----------
+{
+  const dir = join(root, AI_PAGE.slice(1));
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, "index.html"), renderAiPage({ posts, ideaId, esc, head, header, footer, track, crumbs, links }));
+}
+
 // ---------- sitemap ----------
 {
   const latest = posts[0]?.date;
   const rows = [
     `  <url><loc>${SITE}/</loc></url>`,
+    `  <url><loc>${SITE}${AI_PAGE}</loc><lastmod>${AI_UPDATED}</lastmod></url>`,
     ...PAGES.map(p => `  <url><loc>${SITE}${p}</loc></url>`),
     `  <url><loc>${SITE}/cook/</loc>${latest ? `<lastmod>${latest}</lastmod>` : ""}</url>`,
     ...posts.map(p => `  <url><loc>${SITE}/cook/${p.slug}/</loc><lastmod>${p.updated || p.date}</lastmod></url>`),
@@ -299,4 +309,4 @@ ${posts.map(p => `      <li>${photo(p.slug, "hero") ? `<a href="/cook/${p.slug}/
   const items = posts.slice(0, 5).map(p => `          <li><a href="/cook/${p.slug}/">${esc(p.title)}</a><span>${p.ideas.length} ideas · ${range(p.ideas)}</span></li>`);
   writeFileSync(path, text.slice(0, a) + `${start}\n${items.join("\n")}\n          ${end}` + text.slice(b + end.length));
 }
-console.log(`Built cook/index.html, ${posts.length} post page(s), sitemap.xml, llms.txt and the ideas list in index.html.`);
+console.log(`Built cook/index.html, ${posts.length} post page(s), the AI recipe generator page, sitemap.xml, llms.txt and the ideas list in index.html.`);

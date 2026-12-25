@@ -38,10 +38,42 @@
 .cook .legal strong { color: #2d2d2d; font-weight: 800 }
 .cook .legal ul { padding-left: 22px; margin: 12px 0 0; color: var(--gray); line-height: 1.55 }
 .cook .legal code { font: 600 .9em ui-monospace, Menlo, monospace; background: #f3f3f3; border-radius: 5px; padding: 1px 5px }
+/* AI recipe generator page: intro with art, the recipe finder and the Free and Plus table. */
+.cook .cook-cta p.more { margin: 18px auto 0; font-size: 15px }
+.cook .cook-cta .more a, .ai-page :is(p, li) a:not(.mise-cta) { color: #0079b0; text-decoration: underline; text-underline-offset: 3px }
+.ai-page .ai-intro { display: grid; grid-template-columns: 1fr 230px; gap: 28px; align-items: center }
+.ai-page .ai-intro img { width: 100%; height: auto }
+.ai-page .ai-start { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 26px }
+.ai-page .ai-start p { margin: 0; font-size: 15px; flex: 1 1 260px }
+.ai-page strong { color: #2d2d2d; font-weight: 800 }
+.ai-page section > :is(ul, ol):not(.idea-list) { padding-left: 22px; margin: 14px 0 0; color: var(--gray); line-height: 1.55 }
+.ai-page .related ul { padding-left: 0 }
+.ai-page .finder { background: #f6fbef; border: 2px solid #e3f1d2; border-radius: 24px; padding: 28px; margin-top: 40px }
+.ai-page .finder h2 { margin-top: 0 }
+.ai-page .foods:not([hidden]) { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px }
+.ai-page .foods button { font: 800 15px/1.2 var(--font); min-height: 44px; padding: 0 16px; border: 2px solid #d5dfc9; border-radius: 22px; background: white; color: #2d2d2d; cursor: pointer }
+.ai-page .foods button[aria-pressed=true] { background: #337f14; border-color: #337f14; color: white }
+.ai-page .foods .clear { border-color: transparent; background: none; color: #0079b0; text-decoration: underline; text-underline-offset: 3px }
+.ai-page .found { color: #2d2d2d; font-weight: 800; min-height: 1.43em }
+.ai-page .finder .idea-list { margin-top: 12px }
+.ai-page .finder .idea-list li { background: white; margin: 0; padding: 14px 18px }
+.ai-page .finder .idea-list li a { color: #2d2d2d; text-decoration: none }
+.ai-page .finder .idea-list span { white-space: normal }
+.ai-page table { width: 100%; border-collapse: collapse; margin-top: 18px; line-height: 1.35 }
+.ai-page :is(th, td) { border-bottom: 2px solid var(--line); padding: 12px 8px 12px 0; text-align: left; font-weight: 600; color: var(--gray) }
+.ai-page thead th, .ai-page tbody th { color: #2d2d2d; font-weight: 800 }
+.ai-page :is(th, td) + :is(th, td) { width: 64px; text-align: center; padding-right: 0 }
 .cook .mise-links { grid-template-columns: repeat(3, 1fr) }
-@media (hover: hover) { .cook .post-list a:hover { text-decoration: underline } }
+@media (hover: hover) {
+  .cook .post-list a:hover, .ai-page .finder .idea-list li a:hover { text-decoration: underline }
+  .ai-page .foods button:not([aria-pressed=true], .clear):hover { border-color: #337f14 }
+}
 @media (max-width: 760px) {
   .cook .mise-links { grid-template-columns: repeat(2, 1fr) }
   .cook h2 { font-size: 24px }
+  .ai-page .ai-intro { grid-template-columns: 1fr }
+  .ai-page .ai-intro img { width: 170px; margin: 0 auto; order: -1 }
+  .ai-page .ai-start .mise-cta { width: 100% }
+  .ai-page .finder { padding: 22px 16px; border-radius: 20px }
 }
 @media (max-width: 420px) { .cook .mise-cta.compact { display: none } }

@@ -9,6 +9,7 @@ The app's full name is Wiskr: Cooking with Miso. It was called Mise until Decemb
 ## Wiskr
 
 - [Get started with Wiskr on the web](https://mise.renderwiseai.com/first?start=1): tell Miso what you have on hand and cook along step by step
+- [AI recipe generator](https://wiskrchef.com/ai-recipe-generator/): how Miso writes a recipe from your ingredients, what is free and what is in Wiskr Plus, how to check an AI recipe, and a finder for the recipes on this site
 - [Wiskr Plus](https://mise.renderwiseai.com/plus): illustrated cooking guides that show how each step should look
 - [Wiskr on the App Store](https://apps.apple.com/us/app/id6843461683)
 - [Wiskr on Google Play](https://play.google.com/store/apps/details?id=com.renderwise.mise)

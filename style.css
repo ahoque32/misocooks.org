@@ -316,7 +316,7 @@ html:has(dialog[open]) { overflow: hidden }
 .idea-list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; border: 2px solid var(--line); border-radius: 14px; padding: 14px 18px; line-height: 1.35 }
 .idea-list a { font-weight: 800; color: #2d2d2d }
 .idea-list span { font-size: 14px; color: var(--gray); white-space: nowrap }
-.mise-ideas > a { display: inline-block; margin-top: 18px; font-weight: 800; color: #0079b0; text-decoration: underline; text-underline-offset: 3px }
+:is(.mise-ideas, .mise-how) > a { display: inline-block; margin-top: 18px; font-weight: 800; color: #0079b0; text-decoration: underline; text-underline-offset: 3px }
 @media (hover:hover) { .idea-list a:hover { text-decoration: underline } }
 @media (max-width: 760px) {
   .mise-more { display: block; max-width: 500px; padding-bottom: 40px }

@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "ai-recipe-generator/index.html"
       - "cook/**/index.html"
       - "support/index.html"
       - "privacy/index.html"

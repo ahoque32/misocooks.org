@@ -77,6 +77,8 @@ const translations = {
     "how3": "Wiskr es gratis para empezar en la web, iOS y Android, y Wiskr Plus añade guías ilustradas para cada paso. No necesitas una cuenta para probar las tres recetas de esta página. Cuando quieras una cena pensada para tu propia cocina, abre Wiskr y dile a Miso qué tienes.",
     "ideasTitle": "ideas para esta noche",
     "ideasIntro": "Qué cocinar con los ingredientes que ya tienes, con recetas completas de Miso (en inglés).",
+    "aiPage": "Generador de recetas con IA",
+    "aiMore": "Más sobre el generador de recetas con IA (en inglés)",
     "allIdeas": "Todas las ideas de cocina"
   },
   "fr": {
@@ -156,6 +158,8 @@ const translations = {
     "how3": "Wiskr est gratuit pour commencer sur le web, iOS et Android, et Wiskr Plus ajoute des guides illustrés pour chaque étape. Pas besoin de compte pour essayer les trois recettes de cette page. Quand tu veux un dîner pensé pour ta propre cuisine, ouvre Wiskr et dis à Miso ce que tu as.",
     "ideasTitle": "idées pour ce soir",
     "ideasIntro": "Quoi cuisiner avec les ingrédients que tu as déjà, avec les recettes complètes de Miso (en anglais).",
+    "aiPage": "Générateur de recettes IA",
+    "aiMore": "En savoir plus sur le générateur de recettes IA (en anglais)",
     "allIdeas": "Toutes les idées de cuisine"
   }
 };

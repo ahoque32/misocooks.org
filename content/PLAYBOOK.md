@@ -4,9 +4,29 @@ This is the procedure for publishing one cooking-idea page a day under
 `/cook/`. A cloud scheduled task follows it every morning. A person can
 follow it by hand too.
 
-Use the publishing steps only on the active production branch after the
-domain cutover. During migration, keep drafts local and do not push,
-deploy or request indexing from a preview. See the README for the release checks.
+The site moved from misocooks.org to wiskrchef.com on 24 December 2026
+and the move is complete. Publish normally: Cloudflare Pages deploys every
+push to `main`. Never repeat a migration step.
+
+## Brand
+
+- App: **Wiskr: Cooking with Miso**. Short name: Wiskr. Paid plan: Wiskr Plus.
+- Miso is the AI chef cat in the app. Website: https://wiskrchef.com.
+  Maker: Digital Dojo LLC.
+- App Store: https://apps.apple.com/us/app/id6843461683
+- Google Play: https://play.google.com/store/apps/details?id=com.renderwise.mise
+- Never use the old names (Mise, Miso Cooks, misocooks.org) in a post,
+  title, description or keyword.
+- Some identifiers keep an old name on purpose, so analytics stay
+  comparable and links keep working: the repository name,
+  `utm_source=misocooks`, the `start_mise` event, `mise.renderwiseai.com`
+  links, the Google Play ID and the social handles. Do not "fix" them.
+- **Wiskr: Home Chef** (wiskr.app) is another developer's app. Never link
+  to it, borrow its wording or describe its features as ours. In a
+  listing, bio or byline, use our full name first so readers can tell the
+  two apart.
+- Posts target cooking searches. The homepage and app pages carry the
+  brand and "AI recipe app" searches, so keep those out of the post queue.
 
 ## What a post is
 
@@ -124,7 +144,7 @@ Skip anything about word games, cooking oil, products or brands.
 `signals.mjs` reads Search Console (sc-domain:wiskrchef.com) and GA4
 (property 569845718, filtered to wiskrchef.com) as the `miso-analytics-reader` Google service
 account and writes `content/signals.json`. The GitHub Actions workflow
-`.github/workflows/signals.yml` runs it after the `SIGNALS_LIVE_HOST` gate opens, every day at 09:30 UTC before
+`.github/workflows/signals.yml` runs it every day at 09:30 UTC, before
 this task, and commits the file. The key is the repository's Actions
 secret `GOOGLE_SERVICE_ACCOUNT_KEY` and exists nowhere else: this task
 has no Google credentials and only reads the committed file. For a run
@@ -146,7 +166,14 @@ What the file holds and how to use it:
   post or queue item covers. Use them first when refilling the queue.
 - `searchConsole.sitemap`: submitted versus indexed URLs. If a post is
   older than 7 days and still not indexed, say so in the report.
+- `migration`: daily clicks and impressions for misocooks.org and
+  wiskrchef.com side by side. The old domain should fall as the new one
+  rises, over several weeks. Report both totals. It is background only:
+  never pick a topic from it.
 - `notes[]`: anything that failed. Report it; do not retry in a loop.
+
+"Not indexed" counts days from the later of the post's date and the move,
+so older posts are not flagged for time spent on the old domain.
 
 End your run report with one line from the file: Search Console clicks
 and impressions, GA4 sessions, the indexed count, and the `attention`

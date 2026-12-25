@@ -1,7 +1,7 @@
 // Offline checks for the static files that will be served at the public origin.
 import assert from "node:assert/strict";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
-import { ORIGIN } from "./site.mjs";
+import { ORG, ORIGIN } from "./site.mjs";
 
 const read = path => readFileSync(new URL(path, import.meta.url), "utf8");
 assert.equal(read("robots.txt").trim(), `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml`);
@@ -46,5 +46,6 @@ for (const path of paths) {
   assert(html.includes(`name="twitter:image" content="${image}"`), `Wrong Twitter image: ${url}`);
   const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
   assert(graph.some(item => item.url === url || item.mainEntityOfPage === url), `Missing page in JSON-LD: ${url}`);
+  if (path === "/") assert.deepEqual(graph.find(item => item["@type"] === "Organization"), ORG, "Homepage Organization differs from ORG in site.mjs");
 }
 console.log(`Checked ${paths.length} pages for ${ORIGIN} offline.`);

@@ -6,7 +6,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { ORIGIN as SITE } from "./site.mjs";
+import { ORG, ORIGIN as SITE } from "./site.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const checkOnly = process.argv.includes("--check");
@@ -124,7 +124,7 @@ const jsonld = {
       dateModified: data.updated,
     },
     { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: "Wiskr", publisher: { "@id": `${SITE}/#organization` } },
-    { "@type": "Organization", "@id": `${SITE}/#organization`, name: "Wiskr", legalName: "Digital Dojo LLC", url: `${SITE}/`, logo: `${SITE}/assets/miso.png`, sameAs: ["https://www.instagram.com/misocooks.app/"] },
+    ORG,
     {
       "@type": "BreadcrumbList",
       "@id": `${data.page.canonical}#breadcrumb`,

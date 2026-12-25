@@ -28,7 +28,7 @@ Run `node build-pages.mjs` followed by `python3 -m http.server 8000 --bind 127.0
 
 ### Cloudflare Pages migration
 
-The target is `https://wiskrchef.com`. GitHub Pages serves `misocooks.org` from the root of `main`. Keep that project, its `CNAME`, DNS, certificate and publishing branch intact during parallel verification. This branch can be tested locally. Pushing to a Git-connected project may trigger a deployment.
+**Status: complete on 24 December 2026.** Cloudflare Pages publishes `main` to `https://wiskrchef.com`, so every push to `main` deploys. Each `misocooks.org` URL answers with one 301 to the same path and query on the new domain. GitHub Pages keeps a rollback copy from the `rollback/misocooks-459ff7a` branch, so leave that branch, `CNAME` and the old domain's DNS in place. The rest of this section records how the move was done. Do not repeat it.
 
 | Setting in the staged Cloudflare Pages project | Value after deployment approval |
 | --- | --- |
@@ -42,7 +42,7 @@ The target is `https://wiskrchef.com`. GitHub Pages serves `misocooks.org` from 
 
 The build regenerates the pages and validates their metadata. It recreates `dist/` from a list of public files, including the checked-in minified bundles, images, fonts, licenses, root IndexNow verification file, 404 page and Pages header rules. Keep the output directory disposable. Never publish the repository root on Cloudflare. The GitHub Pages `CNAME`, dotfiles, source files, workflows, analytics snapshot, content JSON and documentation stay outside the artifact. The public Git repository remains independently readable. Keep credentials out of it.
 
-`site.mjs` supplies the origin for both generators, Signals and IndexNow. Keep the handwritten pages, `content/featured-in.json`, `robots.txt`, `llms.txt` and share image aligned. The new host uses the same route tree, campaign parameters, app links and store IDs. Keep the historical `utm_source=misocooks`, third-party directory slugs and social handles.
+`site.mjs` supplies the origin for both generators, Signals and IndexNow, and the `ORG` record that describes the app in structured data. `check-site.mjs` fails if the homepage's copy differs. Keep the handwritten pages, `content/featured-in.json`, `robots.txt`, `llms.txt` and share image aligned. The new host uses the same route tree, campaign parameters, app links and store IDs. Keep the historical `utm_source=misocooks`, third-party directory slugs and social handles.
 
 #### Local release checks
 

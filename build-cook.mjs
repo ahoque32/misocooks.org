@@ -9,7 +9,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { ORIGIN as SITE } from "./site.mjs";
+import { ORG, ORIGIN as SITE } from "./site.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const IMAGE = `${SITE}/assets/share.jpg?v=2`;
@@ -171,8 +171,6 @@ const head = ({ title, description, url, type, jsonld, image = IMAGE, imageAlt =
   <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 ${ga}
 </head>`;
-const org = { "@type": "Organization", "@id": `${SITE}/#organization`, name: "Wiskr", legalName: "Digital Dojo LLC", url: `${SITE}/`, logo: `${SITE}/assets/miso.png`,
-  sameAs: ["https://apps.apple.com/us/app/id6843461683", "https://play.google.com/store/apps/details?id=com.renderwise.mise", "https://renderwiseai.com", "https://www.instagram.com/misocooks.app/"] };
 const crumbs = items => ({ "@type": "BreadcrumbList", itemListElement: items.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) });
 const ideaId = (idea, i) => `idea-${i + 1}-` + idea.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
@@ -191,7 +189,7 @@ for (const post of posts) {
     { "@type": "Article", "@id": `${url}#article`, headline: post.title, description: post.description, image: heroUrl,
       datePublished: post.date, dateModified: post.updated || post.date, inLanguage: "en", mainEntityOfPage: url,
       keywords: [post.keyword, ...(post.keywords || [])].join(", "),
-      author: { "@type": "Organization", name: "Wiskr", url: `${SITE}/` }, publisher: org },
+      author: { "@type": "Organization", name: "Wiskr", url: `${SITE}/` }, publisher: ORG },
     crumbs([["Wiskr", `${SITE}/`], ["Cooking ideas", `${SITE}/cook/`], [post.title, url]]),
     { "@type": "ItemList", name: post.title, itemListElement: post.ideas.map((idea, i) => ({ "@type": "ListItem", position: i + 1, item: {
       "@type": "Recipe", name: idea.name, url: `${url}#${ideaId(idea, i)}`, description: idea.summary, image: dishUrl(i), author: { "@type": "Organization", name: "Wiskr", url: `${SITE}/` },

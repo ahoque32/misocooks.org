@@ -4,11 +4,13 @@
 
 Wiskr is free to download with optional in-app purchases. It runs on the web, iOS, and Android. Wiskr is made by Digital Dojo LLC.
 
+The app's full name is Wiskr: Cooking with Miso. It was called Mise until December 2026, and an app store may still show that name. It is not connected with Wiskr: Home Chef, a separate app from another developer.
+
 ## Wiskr
 
 - [Get started with Wiskr on the web](https://mise.renderwiseai.com/first?start=1): tell Miso what you have on hand and cook along step by step
 - [Wiskr Plus](https://mise.renderwiseai.com/plus): illustrated cooking guides that show how each step should look
-- [Wiskr on the App Store](https://apps.apple.com/us/app/mise-ai-cooking/id6843461683)
+- [Wiskr on the App Store](https://apps.apple.com/us/app/id6843461683)
 - [Wiskr on Google Play](https://play.google.com/store/apps/details?id=com.renderwise.mise)
 
 ## Help

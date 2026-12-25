@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T00:02:52.967Z",
+  "generatedAt": "2026-12-25T09:34:11.376Z",
   "credentials": "GOOGLE_SERVICE_ACCOUNT_KEY",
   "origin": "https://wiskrchef.com",
   "searchProperty": "sc-domain:wiskrchef.com",
@@ -18,14 +18,14 @@
       "clicks": 0,
       "impressions": 0,
       "ctr": 0,
-      "position": null
+      "position": 0
     },
     "sitemap": {
       "path": "https://wiskrchef.com/sitemap.xml",
-      "lastDownloaded": "2026-12-24T06:13:21.103Z",
+      "lastDownloaded": "2026-12-25T04:38:26.047Z",
       "errors": 0,
       "warnings": 0,
-      "submitted": 17,
+      "submitted": 19,
       "indexed": 0
     },
     "inspections": {
@@ -34,6 +34,12 @@
         "coverage": "Submitted and indexed",
         "lastCrawl": "2026-12-24T11:16:10Z",
         "canonical": "https://wiskrchef.com/"
+      },
+      "https://wiskrchef.com/ai-recipe-generator/": {
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "lastCrawl": "2026-12-25T00:44:38Z",
+        "canonical": "https://wiskrchef.com/ai-recipe-generator/"
       },
       "https://wiskrchef.com/cook/": {
         "verdict": "PASS",
@@ -119,19 +125,24 @@
   },
   "analytics": {
     "totals": {
-      "sessions": 33,
-      "users": 33
+      "sessions": 55,
+      "users": 53
     },
     "channels": [
       {
         "channel": "Direct",
-        "sessions": 26,
-        "users": 26
+        "sessions": 43,
+        "users": 42
       },
       {
         "channel": "Unassigned",
-        "sessions": 6,
-        "users": 6
+        "sessions": 9,
+        "users": 8
+      },
+      {
+        "channel": "Organic Social",
+        "sessions": 2,
+        "users": 2
       },
       {
         "channel": "Organic Search",
@@ -142,26 +153,32 @@
     "pages": [
       {
         "path": "/",
-        "sessions": 29,
-        "users": 28,
-        "engagementRate": 27.6
+        "sessions": 46,
+        "users": 44,
+        "engagementRate": 23.9
       },
       {
         "path": "/privacy/",
-        "sessions": 5,
-        "users": 5,
-        "engagementRate": 80
+        "sessions": 6,
+        "users": 6,
+        "engagementRate": 83.3
+      },
+      {
+        "path": "/ai-recipe-generator/",
+        "sessions": 4,
+        "users": 3,
+        "engagementRate": 0
       },
       {
         "path": "/support/",
-        "sessions": 3,
-        "users": 3,
-        "engagementRate": 100
+        "sessions": 4,
+        "users": 4,
+        "engagementRate": 75
       },
       {
         "path": "/terms/",
-        "sessions": 3,
-        "users": 3,
+        "sessions": 4,
+        "users": 4,
         "engagementRate": 100
       },
       {
@@ -385,7 +402,7 @@
     },
     {
       "slug": "easy-chicken-recipes-for-dinner-with-few-ingredients",
-      "title": "Easy Chicken Recipes for Dinner With Few Ingredients: 6 Dinners",
+      "title": "Easy Chicken Recipes for Dinner With Few Ingredients: 6 Ideas",
       "date": "2026-12-18",
       "liveDays": 7,
       "url": "https://wiskrchef.com/cook/easy-chicken-recipes-for-dinner-with-few-ingredients/",
@@ -494,8 +511,8 @@
     "liveSince": "2026-12-24",
     "totals": {
       "previous": {
-        "clicks": 1,
-        "impressions": 128
+        "clicks": 2,
+        "impressions": 184
       },
       "current": {
         "clicks": 0,
@@ -596,6 +613,17 @@
         "previous": {
           "clicks": 0,
           "impressions": 27
+        },
+        "current": {
+          "clicks": 0,
+          "impressions": 0
+        }
+      },
+      {
+        "date": "2026-12-23",
+        "previous": {
+          "clicks": 1,
+          "impressions": 56
         },
         "current": {
           "clicks": 0,

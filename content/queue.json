@@ -137,7 +137,9 @@
       ],
       "volume": 1000,
       "kd": 32,
-      "status": "todo"
+      "status": "done",
+      "slug": "what-to-cook-with-potatoes",
+      "date": "2026-12-25"
     },
     {
       "keyword": "what to cook with ground pork",

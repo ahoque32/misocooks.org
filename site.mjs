@@ -20,6 +20,11 @@ export const ORG = {
     "https://apps.apple.com/us/app/id6843461683",
     "https://play.google.com/store/apps/details?id=com.renderwise.mise",
     "https://renderwiseai.com",
-    "https://www.instagram.com/misocooks.app/",
+    "https://www.instagram.com/wiskrchef/",
+    "https://www.linkedin.com/company/wiskrchef/",
+    "https://x.com/wiskrchef",
+    "https://www.youtube.com/@wiskrchef",
+    "https://www.indiehackers.com/product/miso-cooks",
+    "https://www.producthunt.com/products/mise-by-miso-cooks",
   ],
 };

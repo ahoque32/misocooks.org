@@ -120,6 +120,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 70px }
 .mise-links { display: grid; grid-template-columns: repeat(4,1fr); gap: 32px }
 .mise-links h3 { font-size: 18px; margin-bottom: 10px }
 .mise-links :is(a,button) { display: block; text-align: start; padding: 5px 0; font: 800 15px/1.5 var(--font) }
+.mise-links .footer-social { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 4px }
+.mise-links .footer-social a { display: inline; padding: 5px 0 }
 .mise-links button[aria-pressed=true] { text-decoration: underline }
 @media (hover:hover) {
   .mise-cta:hover { filter: brightness(.94) }

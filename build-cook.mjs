@@ -135,7 +135,7 @@ const footer = l => `<footer>
     <div class="mise-width mise-links">
       <div><h3>Wiskr</h3><a href="${l.app}">Get started</a><a href="/#recipes">Recipes</a><a href="/cook/">Cooking ideas</a><a href="${AI_PAGE}">AI recipe generator</a><a href="${l.plus}">Wiskr Plus</a></div>
       <div><h3>Get the app</h3><a href="${l.ios}">iOS</a><a href="${l.android}">Android</a></div>
-      <div><h3>Help &amp; support</h3><a href="/#faq">FAQ</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/featured-in/">Featured In</a><a href="https://www.instagram.com/misocooks.app/" target="_blank" rel="noopener noreferrer" aria-label="Miso Cooks on Instagram">Instagram</a></div>
+      <div><h3>Help &amp; support</h3><a href="/#faq">FAQ</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/featured-in/">Featured In</a><span class="footer-social"><a href="https://www.instagram.com/wiskrchef/" target="_blank" rel="noopener noreferrer" aria-label="Wiskr on Instagram">Instagram</a><a href="https://www.linkedin.com/company/wiskrchef/" target="_blank" rel="noopener noreferrer" aria-label="Wiskr on LinkedIn">LinkedIn</a><a href="https://x.com/wiskrchef" target="_blank" rel="noopener noreferrer" aria-label="Wiskr on X">X</a><a href="https://www.youtube.com/@wiskrchef" target="_blank" rel="noopener noreferrer" aria-label="Wiskr on YouTube">YouTube</a></span></div>
     </div>
     <div class="mise-width copyright">© ${new Date().getUTCFullYear()} Digital Dojo LLC</div>
   </footer>`;
@@ -168,7 +168,7 @@ const head = ({ title, description, url, type, jsonld, image = IMAGE, imageAlt =
   <link rel="icon" href="/assets/miso.png">
   <link rel="apple-touch-icon" href="/assets/miso.png">
   <link rel="preload" href="/assets/nunito.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.min.css?v=4">
+  <link rel="stylesheet" href="/style.min.css?v=5">
   <link rel="stylesheet" href="/cook.min.css?v=4">
   <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 ${ga}

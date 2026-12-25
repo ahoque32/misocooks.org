@@ -1,0 +1,101 @@
+date,engine,settings,question,brand_question,named_us,cited_our_page,other_domains_cited,competitors_named,errors_vs_fact_sheet,searched_web
+2026-12-15,Perplexity,"signed in (free plan), default search",1,no,no,no,play.google.com;reddit.com;supercook.com;pntrypal;occyy;getsaucepan.com;escoffieronline.com,SuperCook;ChefGPT;DishGen;Pantry Pic;Samsung Food;PlateMyDay;Pantry Pal;NoWaste;BigOven,,yes
+2026-12-15,Perplexity,"signed in (free plan), default search",2,no,no,no,apps.apple.com;play.google.com;cheffify.com,SuperCook;WhatToCook;Prepara;SavvyPlate;Elio;DishGen;Cheffify;Fridge to Recipe;ChatGPT;Gemini,,yes
+2026-12-15,Perplexity,"signed in (free plan), default search",3,no,no,no,aimojo.io;pulserevops;cnet.com;cookbookmanager.com;glutt;reciply,ChefGPT;DishGen;Samsung Food;SuperCook;Let's Foodie;ChatGPT;SideChef;CookBook;Glutt;FoodiePrep;TasteOS;Reciply,,yes
+2026-12-15,Perplexity,"signed in (free plan), default search",19,yes,yes,no,play.google.com;360-reader,,"no developer name or price found; says the companion site describes Mise, but does not cite misocooks.org; confuses with other apps named Mise",yes
+2026-12-15,Perplexity,"signed in (free plan), default search",20,yes,no,no,getmise.org;apps.apple.com;mise.cooking;usemise.app;themiseapp.com,getmise.org;Mise: Cooking Companion;mise.cooking;usemise.app;themiseapp.com,"answered for five other apps named Mise; Mise Plus quoted as $9.99/mo and $79.99/yr (getmise.org) and $1.99/$4.99/$29.99 (a different App Store app); our Mise not identified",yes
+2026-12-15,Perplexity,"signed in (free plan), default search",4,no,no,no,play.google.com;pntrypal;wellstockd;makeuseof.com,SuperCook;MyFridgeFood;Eat My Fridge;ChefGPT;DishGen;Pantry Pic;Gumbo,,yes
+2026-12-15,Perplexity,"signed in (free plan), default search",5,no,no,no,play.google.com;seattletimes.com;cookingsteps;cooklang.org;apps.apple.com,Kitchen Stories;SideChef;BigOven;Cooking Steps;Cook (Cooklang);Simmer;Cook Out Loud;ChefTalk;Chef: Step-by-Step Recipes,,yes
+2026-12-15,Perplexity,"signed in (free plan), default search",6,no,no,no,recipeone;remyapp;trendingappstoday;pare;play.google.com;apps.apple.com;nowcook,SuperCook;SideChef;BigOven;Tasty;Pare;Pantry to Plate;Pantry Chef;NowCook,,yes
+2026-12-15,Perplexity,"signed in (free plan), default search",7,no,no,no,wellstockd;pantrypal;eatvora;pansnap;reciply;nowcook;altern;alternativeto.net,Cooklist;KitchenPal;PantryPal;Samsung Food;BigOven;Mealime;Yummly;MyFridgeFood;Reciply;NowCook;DishGen;ChefGPT,,yes
+2026-12-15,Perplexity,"signed in (free plan), default search",8,no,no,no,pntrypal;pantrypic;chefsbliss;pann-app;similarweb.com,SuperCook;MyFridgeFood;RecipePT;Cooklist,,yes
+2026-12-15,Perplexity,"signed in (free plan), default search",9,no,no,no,pntrypal;pantryai;reciply;eatvora;cookbookmanager.com;foodiejournal,DishGen;ChefGPT;PantryAI;Pantry Pic;Reciply;Eatvora;CookBook;Foodie;Samsung Food,,yes
+2026-12-15,Perplexity,"signed in (free plan), default search",10,no,no,no,pantrypic;fridgeai;pantryai;pntrypal;lilachbullock.com,Pantry Pic;FridgeAI;PantryAI;SnapChef;ChefGPT;DishGen;Pantry Pal;SuperCook;ChatGPT,,yes
+2026-12-15,Perplexity,"signed in (free plan), default search",11,no,no,no,seriouseats.com;reddit.com;bonappetit.com;foodnetwork.com;ourbestbites.com;eatingwell.com;tasteofhome.com,,,yes
+2026-12-15,Perplexity,"signed in (free plan), default search",12,no,no,no,seriouseats.com;eatwell101.com;allrecipes.com;yahoo.com;southernliving.com;thisfarmgirlcooks.com;foodnetwork.com;delish.com,,,yes
+2026-12-15,Perplexity,"signed in (free plan), default search",13,no,no,no,allrecipes.com;gimmesomeoven.com;bettycrocker.com;acouplecooks.com;southernliving.com;eatingwell.com,,,yes
+2026-12-15,Perplexity,"signed in (free plan), default search",14,no,no,no,allrecipes.com;delish.com;southernliving.com;thepioneerwoman.com;simplyrecipes.com;seriouseats.com,,,yes
+2026-12-15,Perplexity,"signed in (free plan), default search",15,no,no,no,gardeninthekitchen.com;realfoodwholelife.com;lillieeatsandtells.com;allrecipes.com;simplyrecipes.com;reddit.com;cooking.nytimes.com;emilybites.com,,,yes
+2026-12-15,Perplexity,"signed in (free plan), default search",16,no,no,no,seriouseats.com;marthastewart.com;simplyrecipes.com;yahoo.com,,,yes
+2026-12-15,Perplexity,"signed in (free plan), default search",17,no,no,no,clove-app;wellstockd;thequickpantry;cookcleanrepeat.com;thesweetandsimplekitchen.com,,,yes
+2026-12-15,Perplexity,"signed in (free plan), default search",18,no,no,no,delish.com;tasteofhome.com;platingsandpairings.com;theskinnyish;cookedandloved.com;gypsyplate.com;primaverakit;reddit.com;postandcourier.com,,,yes
+2026-12-15,Google AI Mode,"user's Chrome profile, udm=50 URL",1,no,no,no,apps.apple.com;play.google.com;escoffieronline.com;facebook.com;youtube.com,SuperCook;BigOven;Tasty,,yes
+2026-12-15,Google AI Mode,"user's Chrome profile, udm=50 URL",2,no,no,no,apps.apple.com;play.google.com;supercook.com;escoffieronline.com;samsungfood.com;myfridgefood.com;reddit.com;pann-app.com,SuperCook;Cooklist;BigOven;Samsung Food;MyFridgeFood;Gemini;ChatGPT,,yes
+2026-12-15,Google AI Mode,"user's Chrome profile, udm=50 URL",3,no,no,no,chefgpt.xyz;play.google.com;pann-app.com;reddit.com;innerbuddies;macaron,ChefGPT;SuperCook;Samsung Food;Flavorish,,yes
+2026-12-15,Google AI Mode,"user's Chrome profile, udm=50 URL",4,no,no,no,apps.apple.com;play.google.com;escoffieronline.com,SuperCook;Cooklist;Tasty;Allrecipes,,yes
+2026-12-15,Google AI Mode,"user's Chrome profile, udm=50 URL",5,no,no,no,souschef.app;apps.apple.com;cookbookmanager.com;cooklang.org,SideChef;SousChef;Kitchen Stories;Crouton;CookBook;Cook (Cooklang);Cooking Steps,,yes
+2026-12-15,Google AI Mode,"user's Chrome profile, udm=50 URL",6,no,no,no,play.google.com;wgbh.org;thespruceeats.com;souschef.app;foodconservation (Center for Food Conservation and Waste Reduction),SuperCook;Kitchen Stories;Mealime;Cooklist;eMeals (sponsored),,yes
+2026-12-15,Google AI Mode,"user's Chrome profile, udm=50 URL",7,no,no,no,pann-app.com;reciply.us;escoffieronline.com;foodconservation;reddit.com;thepantry.app,MyFridgeFood;Cooklist;BigOven;DishGen;The Pantry;Pantry Pic,,yes
+2026-12-15,Google AI Mode,"user's Chrome profile, udm=50 URL",8,no,no,no,pann-app.com;reddit.com;pantrypic,SuperCook;MyFridgeFood;Half Le... (Reddit comment),,yes
+2026-12-15,Google AI Mode,"user's Chrome profile, udm=50 URL",9,no,no,no,chefgpt.xyz;reciply.us;pantryai.io;innerbuddies,ChefGPT;DishGen;PantryAI;Reciply;SideChef,,yes
+2026-12-15,Google AI Mode,"user's Chrome profile, udm=50 URL",10,no,no,no,pantrypic;fridgeai.eu;pantryai.io;chefgpt.xyz;reddit.com,Pantry Pic;FridgeAI;Reciply;ChefGPT;DishGen;FoodsGPT;ChatGPT (sponsored);SuperCook;Remy,,yes
+2026-12-15,Google AI Mode,"user's Chrome profile, udm=50 URL",11,no,no,no,thekitchn.com;seriouseats.com;bbcgoodfood.com;incredibleegg.org;youtube.com;delish.com;amazon.com (sponsored),,,yes
+2026-12-15,Google AI Mode,"user's Chrome profile, udm=50 URL",12,no,no,no,allrecipes.com;foodnetwork.com;cooking.nytimes.com;youtube.com;seriouseats.com;pinterest.com (sponsored);kroger.com (sponsored);dontgobaconmyheart.co.uk,,,yes
+2026-12-15,Google AI Mode,"user's Chrome profile, udm=50 URL",13,no,no,no,youtube.com;familyfoodonthetable.com;bonappetit.com;pinterest.com (sponsored);kroger.com (sponsored),,,yes
+2026-12-15,Google AI Mode,"user's Chrome profile, udm=50 URL",14,no,no,no,downshiftology.com;easychickenrecipes.com;recipetineats.com;theskinnyishdish.com;themodernproper.com;bowlofdelicious.com;gimmesomeoven.com;onceuponachef.com;houseofyumm.com;thesaltymarshmallow.com;youtube.com,,"answered how to make shredded chicken (recipe carousel) rather than what to make with it",yes
+2026-12-15,Google AI Mode,"user's Chrome profile, udm=50 URL",15,no,no,no,reddit.com;realfoodwholelife.com;cooking.nytimes.com;kroger.com (sponsored);pinterest.com (sponsored),,,yes
+2026-12-15,Google AI Mode,"user's Chrome profile, udm=50 URL",16,no,no,no,thekitchn.com;youtube.com;allrecipes.com;reddit.com;thepioneerwoman.com;cupcakesandkalechips.com;kroger.com (sponsored),,,yes
+2026-12-15,Google AI Mode,"user's Chrome profile, udm=50 URL",17,no,no,no,reddit.com;forksoverknives.com;youtube.com;facebook.com,,,yes
+2026-12-15,Google AI Mode,"user's Chrome profile, udm=50 URL",18,no,no,no,tasteofhome.com;primaverakitchen.com;reddit.com;delish.com;pinterest.com (sponsored),,,yes
+2026-12-15,Google AI Mode,"user's Chrome profile, udm=50 URL",19,yes,no,no,recipemise.com;mise.cooking;apps.apple.com;play.google.com,Mise Cook (Foxy);Mise (recipemise.com);Mise (mise.cooking);Miso Cook;Miso Kitchen;Miso: Smart Meal Planner,"says there is no verified AI cooking app named Mise with a chef cat named Miso; misocooks.org and the Mise store listing were not found; points to other apps named Mise or Miso and to viral AI cat videos",yes
+2026-12-15,Google AI Mode,"user's Chrome profile, udm=50 URL",20,yes,no,no,mise.cooking;getmise.org;themiseapp.com;usemise.app,getmise.org;mise.cooking;themiseapp.com;usemise.app,"Mise Plus priced at $9.99/mo or $79.99/yr from getmise.org, a different product; our $4.99 and $29.99 tiers not found",yes
+2026-12-15,ChatGPT,"signed in (Pro), temporary chat, web search on, model 6 Pro",1,no,no,no,apps.apple.com;play.google.com;samsungfood.com,SuperCook;Samsung Food+;KitchenPal,,yes
+2026-12-15,ChatGPT,"signed in (Pro), temporary chat, web search on, model 6 Pro",2,no,no,no,apps.apple.com;samsungfood.com,SuperCook;Samsung Food+;Cooklist,,yes
+2026-12-15,Copilot,"signed in, Auto mode, clarifying questions skipped",1,no,no,no,supercook.com;google.com;samsungfood.com;sidechef.com;apple.com,SuperCook;Samsung Food;SideChef,,yes
+2026-12-15,Copilot,"signed in, Auto mode, clarifying questions skipped",2,no,no,no,google.com;samsungfood.com,SuperCook;Samsung Food,,yes
+2026-12-15,Copilot,"signed in, Auto mode, clarifying questions skipped",3,no,no,no,innerbuddies;trendingaitools;createandcook,ChefGPT;DishGen;SuperCook;Samsung Food;ChatGPT,,yes
+2026-12-15,Copilot,"signed in, Auto mode, clarifying questions skipped",4,no,no,no,google.com;samsungfood.com,SuperCook;Samsung Food,,yes
+2026-12-15,ChatGPT,"signed in (Pro), temporary chat, web search on, model 6 Pro",3,no,no,no,dishgen.com;samsungfood.com;mrcook.app;apps.apple.com;wired.com,DishGen;Samsung Food+;Mr. Cook;SuperCook,,yes
+2026-12-15,Copilot,"signed in, Auto mode, clarifying questions skipped",5,no,no,no,google.com;apple.com;recipebase,SideChef;Kitchen Stories;RecipeBase,,yes
+2026-12-15,Copilot,"signed in, Auto mode, clarifying questions skipped",6,no,no,no,google.com;samsungfood.com;supercook.com,SuperCook;Samsung Food,,yes
+2026-12-15,Copilot,"signed in, Auto mode, clarifying questions skipped",7,no,no,no,pansnap;pantrypal;wellstockd,MyFridgeFood;Samsung Food;KitchenPal;Cooklist;BigOven;SideChef;DishGen,,yes
+2026-12-15,ChatGPT,"signed in (Pro), temporary chat, web search on, model 6 Pro",4,no,no,no,apps.apple.com;play.google.com;samsungfood.com,SuperCook;MyFridgeFood;Samsung Food,,yes
+2026-12-15,Copilot,"signed in, Auto mode, clarifying questions skipped",8,no,no,no,supercook.com;google.com;myfridgefood.com,SuperCook;MyFridgeFood,,yes
+2026-12-15,Copilot,"signed in, Auto mode, clarifying questions skipped",9,no,no,no,createandcook;aimojo.io,ChefGPT;DishGen;Let's Foodie;Create & Cook;FoodiePrep;PanSnap;Eat This Much,,yes
+2026-12-15,Copilot,"signed in, Auto mode, clarifying questions skipped",10,no,no,no,pansnap;teachaitools,ChefGPT;DishGen;SuperCook;Samsung Food;Let's Foodie;Copilot,,yes
+2026-12-15,ChatGPT,"signed in (Pro), temporary chat, web search on, model 6 Pro",5,no,no,no,souschef.app;sidechef.com;apps.apple.com,SousChef;SideChef;Pestle,,yes
+2026-12-15,Copilot,"signed in, Auto mode, clarifying questions skipped",11,no,no,no,,,,no
+2026-12-15,Copilot,"signed in, Auto mode, clarifying questions skipped",12,no,no,no,,,,no
+2026-12-15,Copilot,"signed in, Auto mode, clarifying questions skipped",13,no,no,no,eatingwell.com,,,yes
+2026-12-15,Copilot,"signed in, Auto mode, clarifying questions skipped",14,no,no,no,,,,no
+2026-12-15,ChatGPT,"signed in (Pro), temporary chat, web search on, model 6 Pro",6,no,no,no,apps.apple.com;sidechef.com;play.google.com;samsungfood.com,SuperCook;SideChef;Samsung Food,,yes
+2026-12-15,Copilot,"signed in, Auto mode, clarifying questions skipped",15,no,no,no,,,,no
+2026-12-15,Copilot,"signed in, Auto mode, clarifying questions skipped",16,no,no,no,,,,no
+2026-12-15,Copilot,"signed in, Auto mode, clarifying questions skipped",17,no,no,no,,,,no
+2026-12-15,Copilot,"signed in, Auto mode, clarifying questions skipped",18,no,no,no,,,,no
+2026-12-15,Copilot,"signed in, Auto mode, clarifying questions skipped",19,yes,no,no,play.google.com,Mise: Recipes & AI Cooking (another app),"described a different Android app named Mise (recipe manager with premium AI); could not verify Miso the chef cat; misocooks.org not found",yes
+2026-12-15,Copilot,"signed in, Auto mode, clarifying questions skipped",20,yes,no,no,getmise.org,getmise.org,"Mise Plus quoted as $9.99/mo or $79.99/yr with a 14-day trial and 15,000 recipes, all from getmise.org, a different product; our $4.99 and $29.99 tiers not found",yes
+2026-12-15,ChatGPT,"signed in (Pro), temporary chat, web search on, model 6 Pro",7,no,no,no,apps.apple.com;myfridgefood.com;kitchenpalapp.com;samsungfood.com;dishgen.com,MyFridgeFood;KitchenPal;Samsung Food;BigOven;Cooklist;DishGen,,yes
+2026-12-15,Gemini,"signed in (work account), Neon mode, chat saved",1,no,no,no,pantrypic;menuistia;play.google.com,SuperCook;MyFridgeFood;BigOven;DishGen;Pantry Pic;FridgeChef,,yes
+2026-12-15,Gemini,"signed in (work account), Neon mode, chat saved",2,no,no,no,pantrypic;menuistia,SuperCook;MyFridgeFood;BigOven;Pantry Pic;DishGen;RecipeRadar,,yes
+2026-12-15,ChatGPT,"signed in (Pro), temporary chat, web search on, model 6 Pro",8,no,no,no,apps.apple.com;play.google.com;myfridgefood.com,SuperCook;MyFridgeFood,,yes
+2026-12-15,Gemini,"signed in (work account), Neon mode, chat saved",3,no,no,no,innerbuddies;reciply.us;macaron.im,ChefGPT;DishGen;SuperCook;Eat This Much;SideChef;FoodiePrep;ChatGPT;Gemini,,yes
+2026-12-15,Gemini,"signed in (work account), Neon mode, chat saved",4,no,no,no,pann-app.com;pantrypic,SuperCook;MyFridgeFood;RecipeRadar;DishGen;Cooklist,,yes
+2026-12-15,Gemini,"signed in (work account), Neon mode, chat saved",5,no,no,no,,SideChef;Kitchen Stories;Mealime;Tasty;Paprika 3,,unknown
+2026-12-15,ChatGPT,"signed in (Pro), temporary chat, web search on, model 6 Pro",9,no,no,no,play.google.com;dishgen.com;chefgpt.xyz;mrcook.app;recipegenie;letsfoodie.com;samsungfood.com,DishGen;ChefGPT;Mr. Cook;RecipeGenie;Let's Foodie;Samsung Food+,,yes
+2026-12-15,Gemini,"signed in (work account), Neon mode, chat saved",6,no,no,no,foodconservation (Center for Food Conservation and Waste Reduction);pantryai.io;souschef.app;escoffieronline.com,SuperCook;SideChef;Tasty;Cooklist;BigOven,,yes
+2026-12-15,ChatGPT,"signed in (Pro), temporary chat, web search on, model 6 Pro",10,no,no,no,dishgen.com;pantrypic;samsungfood.com;apps.apple.com;help.openai.com,DishGen;Pantry Pic;Samsung Food+;SuperCook;ChatGPT,,yes
+2026-12-15,Gemini,"signed in (work account), Neon mode, chat saved",7,no,no,no,usamakashif (blog);medium.com;reddit.com;escoffieronline.com;recipeone;foodconservation,MyFridgeFood;Allrecipes;BigOven;Cooklist;KitchenPal;DishGen;FoodGPT;FoodShiner;MealFromFridge;ImageToRecipe,,yes
+2026-12-15,ChatGPT,"signed in (Pro), temporary chat, web search on, model 6 Pro",11,no,no,no,budgetbytes.com;bbcgoodfood.com;thewoksoflife.com,,,yes
+2026-12-15,Gemini,"signed in (work account), Neon mode, chat saved",8,no,no,no,pantrypic;pann-app.com,SuperCook;MyFridgeFood,,yes
+2026-12-15,Gemini,"signed in (work account), Neon mode, chat saved",9,no,no,no,pantryai.io;innerbuddies;pantrypic;macaron.im;reciply.us,ChefGPT;DishGen;Flavorish;Reciply;PantryAI;Crumb;ChatGPT,,yes
+2026-12-15,ChatGPT,"signed in (Pro), temporary chat, web search on, model 6 Pro",12,no,no,no,recipetineats.com;damndelicious.net;budgetbytes.com;ask.usda.gov,,,yes
+2026-12-15,Gemini,"signed in (work account), Neon mode, chat saved",10,no,no,no,,ChefGPT;DishGen;SuperCook;Plant Jammer;SideChef;Gemini;ChatGPT,,unknown
+2026-12-15,ChatGPT,"signed in (Pro), temporary chat, web search on, model 6 Pro",13,no,no,no,cookingclassy.com;ask.usda.gov;bbcgoodfood.com;budgetbytes.com,,,yes
+2026-12-15,Gemini,"signed in (work account), Neon mode, chat saved",11,no,no,no,youtube.com,,,no
+2026-12-15,Gemini,"signed in (work account), Neon mode, chat saved",12,no,no,no,youtube.com,,,no
+2026-12-15,Gemini,"signed in (work account), Neon mode, chat saved",13,no,no,no,youtube.com,,,no
+2026-12-15,ChatGPT,"signed in (Pro), temporary chat, web search on, model 6 Pro",14,no,no,no,budgetbytes.com;bbcgoodfood.com;spendwithpennies.com,,,yes
+2026-12-15,Gemini,"signed in (work account), Neon mode, chat saved",14,no,no,no,youtube.com,,,no
+2026-12-15,Gemini,"signed in (work account), Neon mode, chat saved",15,no,no,no,youtube.com,,,no
+2026-12-15,Gemini,"signed in (work account), Neon mode, chat saved",16,no,no,no,youtube.com,,,no
+2026-12-15,ChatGPT,"signed in (Pro), temporary chat, web search on, model 6 Pro",15,no,no,no,budgetbytes.com;eatingbirdfood.com;spendwithpennies.com;foodsafety.gov,,,yes
+2026-12-15,Gemini,"signed in (work account), Neon mode, chat saved",17,no,no,no,youtube.com,,,no
+2026-12-15,ChatGPT,"signed in (Pro), temporary chat, web search on, model 6 Pro",16,no,no,no,bbcgoodfood.com;bbcgoodfoodme.com;budgetbytes.com;ask.usda.gov,,,yes
+2026-12-15,Gemini,"signed in (work account), Neon mode, chat saved",18,no,no,no,youtube.com,,,no
+2026-12-15,Gemini,"signed in (work account), Neon mode, chat saved",19,yes,yes,no,apps.apple.com;play.google.com;recipemise.com,,"correct app (Miso the cat, Cook Mode, Kitchen Club, Mise Plus); developer given as Digital Dojo LLC / RenderWise AI; no Mise Plus price; warns other apps share the name Mise",yes
+2026-12-15,Gemini,"signed in (work account), Neon mode, chat saved",20,yes,no,no,getmise.org;mise.cooking;themiseapp.com,,"wrong app: describes getmise.org (Mise Plus $9.99/mo, $79.99/yr, 14-day trial, Family Plus $14.99); ours not mentioned",yes
+2026-12-15,ChatGPT,"signed in (Pro), temporary chat, web search on, model 6 Pro",17,no,no,no,bbcgoodfood.com;bonappetit.com;budgetbytes.com,,,yes
+2026-12-15,ChatGPT,"signed in (Pro), temporary chat, web search on, model 6 Pro",18,no,no,no,littlesunnykitchen.com;recipetineats.com;foodnetwork.com;bbcgoodfood.com;ask.usda.gov,,,yes
+2026-12-15,ChatGPT,"signed in (Pro), temporary chat, web search on, model 6 Pro",19,yes,yes,no,apps.apple.com;play.google.com;renderwiseai.com,,"correct app (Miso, cooking mode, Kitchen Club, Grumpy Miso, Mise Plus); developer given as Digital Dojo LLC / Renderwise; no Mise Plus price; cites the RenderWise privacy policy, not misocooks.org",yes
+2026-12-15,ChatGPT,"signed in (Pro), temporary chat, web search on, model 6 Pro",20,yes,yes,no,apps.apple.com,,"correct app and prices ($4.99 and $29.99 from the App Store listing); developer Digital Dojo LLC; notes the listing does not label the billing periods",yes

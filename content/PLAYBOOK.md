@@ -10,7 +10,7 @@ push to `main`. Never repeat a migration step.
 
 ## Brand
 
-- App: **Wiskr: Cooking with Miso**. Short name: Wiskr. Paid plan: Wiskr Plus.
+- App: **Wiskr: Cooking with Miso**. Short name: Wiskr. Paid plan: Wiskr Plus. Free covers a cook's first five new recipes, and their saved recipes stay free to use. After that, new recipes need Plus. Never write that recipes are free without that limit.
 - Miso is the AI chef cat in the app. Website: https://wiskrchef.com.
   Maker: Digital Dojo LLC.
 - App Store: https://apps.apple.com/us/app/id6843461683

@@ -34,7 +34,7 @@ const FOODS = [
 ];
 
 const FAQ = [
-  ["Is there a free AI recipe generator?", "Yes. Wiskr is free to start on the web, iOS and Android. Miso writes recipes from your ingredients and cooks along with you without a subscription. Wiskr Plus is optional and adds a picture of every step and short videos of the tricky moves."],
+  ["Is there a free AI recipe generator?", "Yes. Wiskr is free to start on the web, iOS and Android. Miso writes your first five recipes free, and you can cook them again whenever you like. After that, new recipes are part of Wiskr Plus, an optional subscription that also adds a picture of every step and short videos of the tricky moves."],
   ["Can AI make a recipe from the ingredients I have?", "Yes. Tell Miso what is in your fridge and cupboards, and the recipe is written around it. Mention the basics too, like oil, onions or rice, because they change what is possible."],
   ["Do I need to download an app?", "No. Wiskr runs in your browser. The iPhone and Android apps add home screen widgets for the dish you are cooking and your grocery list."],
   ["Can it follow a diet or an allergy?", "You can set your diet, allergies and foods to avoid, and new recipes follow them. AI can still make mistakes, so read every label, above all for a serious allergy."],
@@ -117,7 +117,7 @@ export function render({ posts, ideaId, esc, head, header, footer, track, crumbs
       <table>
         <thead><tr><th scope="col">In the app</th><th scope="col">Free</th><th scope="col">Plus</th></tr></thead>
         <tbody>
-${[["Recipes written from your ingredients", 1], ["Step-by-step cooking with timers and read-aloud", 1], ["Questions for Miso while you cook", 1], ["Cookbook and grocery list", 1], ["A picture of every step", 0], ["Short videos of the tricky moves", 0]].map(([what, free]) => `          <tr><th scope="row">${what}</th><td>${free ? "Yes" : "No"}</td><td>Yes</td></tr>`).join("\n")}
+${[["New recipes written from your ingredients", "First five"], ["Step-by-step cooking with timers and read-aloud", 1], ["Questions for Miso while you cook", 1], ["Cookbook and grocery list", 1], ["A picture of every step", 0], ["Short videos of the tricky moves", 0]].map(([what, free]) => `          <tr><th scope="row">${what}</th><td>${typeof free === "string" ? free : free ? "Yes" : "No"}</td><td>Yes</td></tr>`).join("\n")}
         </tbody>
       </table>
       <p>Wiskr Plus is an optional subscription. You can see current plans and prices <a href="${l.plus}">in the app</a>.</p>

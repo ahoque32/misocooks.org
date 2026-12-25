@@ -179,6 +179,26 @@ End your run report with one line from the file: Search Console clicks
 and impressions, GA4 sessions, the indexed count, and the `attention`
 items. If the file is missing or stale, say that instead.
 
+## Semrush
+
+The Semrush project for wiskrchef.com is 32491393. Its Position Tracking
+campaign is `32491393_6043016` (Google, United States, desktop). Project
+32371677 keeps the history of misocooks.org: never add to it. Never create
+another project or campaign.
+
+- Once the new post is live, add its `keyword` to the campaign with the tag
+  `post`, using the `add_position_tracking_keywords` action. One keyword
+  per run; it costs 100 API units.
+- On Mondays, add two lines to the report. From the `info` report for the
+  project: errors, warnings, notices, pages crawled and the date of the
+  last audit (Semrush runs the audit itself every Monday). From
+  `tracking_overview_organic` for the campaign, with the URL
+  `*.wiskrchef.com/*`: how many keywords rank in the top 10 and top 100.
+- Never run the Site Audit reports `snapshot` or `history`. They cost
+  10,000 units each.
+- If Semrush is missing or refuses a call, say so in the report and carry
+  on. A post never waits for Semrush.
+
 ## Photos
 
 Each post can have photos at `assets/cook/<slug>/`: `hero.jpg` (the ingredient, 1024 square) and `1.jpg`, `2.jpg` ... (one finished dish per idea, 900 square, numbered in the order of `ideas`). The build finds them by convention: the hero becomes the page image, the `og:image` and the Article image, each dish photo becomes its idea's Recipe image, and a missing file falls back to `assets/share.jpg`. The optional `heroAlt` field in the post JSON is the hero's alt text.

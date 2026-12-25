@@ -16,7 +16,7 @@ Pages under `/cook/` answer searches such as "what to cook with eggs" with a sho
 
 ## AI recipe generator page
 
-`/ai-recipe-generator/` targets people looking for an AI recipe generator or app. `ai-page.mjs` holds its copy, app facts and recipe finder, and `build-cook.mjs` writes the page with every build so the finder includes each new post. The finder searches the recipes on this site and is not AI, so keep saying that on the page. Take app facts only from the store listings, the privacy policy and the app itself. Change `UPDATED` in `ai-page.mjs` when the copy changes. Never edit the generated HTML by hand.
+`/ai-recipe-generator/` targets people looking for an AI recipe generator or app. `ai-page.mjs` holds its copy, app facts and recipe finder, and `build-cook.mjs` writes the page with every build so the finder includes each new post. The finder searches the recipes on this site and is not AI, so keep saying that on the page. Links to the app's start page carry the picked foods as `&have=eggs,rice`, which the app reads in `apps/app/src/lib/linkedPantry.ts` in the `mise-kitchen` repository. Take app facts only from the store listings, the privacy policy and the app itself. Change `UPDATED` in `ai-page.mjs` when the copy changes. Never edit the generated HTML by hand.
 
 ## Support, privacy and terms
 

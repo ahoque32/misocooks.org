@@ -165,14 +165,18 @@ ${FAQ.map(([q, a]) => `      <details><summary>${esc(q)}</summary><p>${esc(a)}</
 
 // Runs in the page. Ranks by how many picked foods a recipe uses, then by how few
 // other main foods it needs, then by time. Two posts can share a dish, so repeats are dropped.
+// Every link to the app's start page carries the picks as &have=eggs,rice. An app version that
+// does not know the setting ignores it.
 const finder = `(()=>{
 const {foods,posts,recipes}=JSON.parse(document.getElementById('finder-data').textContent);
 const box=document.querySelector('.foods'),list=document.querySelector('.finder .idea-list'),found=document.querySelector('.found'),clear=box.querySelector('.clear');
 const first=[...list.childNodes],firstText=found.textContent,picked=new Set();
+const starts=document.querySelectorAll('a[href*=".renderwiseai.com/first?"]');
 const and=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 const id=(i,name)=>'idea-'+(i+1)+'-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
 function show(){
   clear.hidden=!picked.size;
+  starts.forEach(a=>{const u=new URL(a.href);picked.size?u.searchParams.set('have',[...picked].map(n=>foods[n]).join(',')):u.searchParams.delete('have');a.href=u});
   if(!picked.size){list.replaceChildren(...first);found.textContent=firstText;return}
   const ranked=recipes.map(r=>({r,hit:r[4].filter(n=>picked.has(n))})).filter(x=>x.hit.length)
     .sort((a,b)=>b.hit.length-a.hit.length||a.r[4].length-b.r[4].length||a.r[3]-b.r[3])

@@ -4,9 +4,29 @@ This is the procedure for publishing one cooking-idea page a day under
 `/cook/`. A cloud scheduled task follows it every morning. A person can
 follow it by hand too.
 
-Use the publishing steps only on the active production branch after the
-domain cutover. During migration, keep drafts local and do not push,
-deploy or request indexing from a preview. See the README for the release checks.
+The site moved from misocooks.org to wiskrchef.com on 24 December 2026
+and the move is complete. Publish normally: Cloudflare Pages deploys every
+push to `main`. Never repeat a migration step.
+
+## Brand
+
+- App: **Wiskr: Cooking with Miso**. Short name: Wiskr. Paid plan: Wiskr Plus.
+- Miso is the AI chef cat in the app. Website: https://wiskrchef.com.
+  Maker: Digital Dojo LLC.
+- App Store: https://apps.apple.com/us/app/id6843461683
+- Google Play: https://play.google.com/store/apps/details?id=com.renderwise.mise
+- Never use the old names (Mise, Miso Cooks, misocooks.org) in a post,
+  title, description or keyword.
+- Some identifiers keep an old name on purpose, so analytics stay
+  comparable and links keep working: the repository name,
+  `utm_source=misocooks`, the `start_mise` event, `mise.renderwiseai.com`
+  links, the Google Play ID and the social handles. Do not "fix" them.
+- **Wiskr: Home Chef** (wiskr.app) is another developer's app. Never link
+  to it, borrow its wording or describe its features as ours. In a
+  listing, bio or byline, use our full name first so readers can tell the
+  two apart.
+- Posts target cooking searches. The homepage and app pages carry the
+  brand and "AI recipe app" searches, so keep those out of the post queue.
 
 ## What a post is
 
@@ -87,7 +107,8 @@ the intro or tips at most; the CTA block does the selling.
    as things to fix unless there is a reason not to. A `note:` line is
    not a warning: the "no photos yet" note is expected (see Photos).
 6. Run `node build-cook.mjs`. It writes `cook/<slug>/index.html`,
-   rebuilds `cook/index.html`, `sitemap.xml`, the ideas list in
+   rebuilds `cook/index.html`, the recipe finder in
+   `ai-recipe-generator/index.html`, `sitemap.xml`, the ideas list in
    `llms.txt` and the "Tonight's ideas" list on the homepage
    (`index.html`, between the `ideas:start` and `ideas:end` markers).
 7. Run `node check-site.mjs` and fix any metadata or path errors before
@@ -97,7 +118,8 @@ the intro or tips at most; the CTA block does the selling.
 8. In `content/queue.json`, set the item's `status` to `done` and add
    `slug` and `date`.
 9. Commit only your files: the new post JSON, `content/queue.json`, the
-   generated `cook/` pages, `sitemap.xml`, `llms.txt` and the
+   generated `cook/` pages, `ai-recipe-generator/index.html`,
+   `sitemap.xml`, `llms.txt` and the
    `index.html` the build rewrote. Message:
    `Publish: <post title>`. Push to `main`. If the push is rejected
    because main moved, run `git pull --rebase origin main` and push
@@ -124,7 +146,7 @@ Skip anything about word games, cooking oil, products or brands.
 `signals.mjs` reads Search Console (sc-domain:wiskrchef.com) and GA4
 (property 569845718, filtered to wiskrchef.com) as the `miso-analytics-reader` Google service
 account and writes `content/signals.json`. The GitHub Actions workflow
-`.github/workflows/signals.yml` runs it after the `SIGNALS_LIVE_HOST` gate opens, every day at 09:30 UTC before
+`.github/workflows/signals.yml` runs it every day at 09:30 UTC, before
 this task, and commits the file. The key is the repository's Actions
 secret `GOOGLE_SERVICE_ACCOUNT_KEY` and exists nowhere else: this task
 has no Google credentials and only reads the committed file. For a run
@@ -146,11 +168,46 @@ What the file holds and how to use it:
   post or queue item covers. Use them first when refilling the queue.
 - `searchConsole.sitemap`: submitted versus indexed URLs. If a post is
   older than 7 days and still not indexed, say so in the report.
+- `migration`: daily clicks and impressions for misocooks.org and
+  wiskrchef.com side by side. The old domain should fall as the new one
+  rises, over several weeks. Report both totals. It is background only:
+  never pick a topic from it.
 - `notes[]`: anything that failed. Report it; do not retry in a loop.
+
+"Not indexed" counts days from the later of the post's date and the move,
+so older posts are not flagged for time spent on the old domain.
 
 End your run report with one line from the file: Search Console clicks
 and impressions, GA4 sessions, the indexed count, and the `attention`
 items. If the file is missing or stale, say that instead.
+
+## Live check
+
+The IndexNow workflow in GitHub Actions opens every page a push changed and
+fails unless it is live with the right canonical link. The cloud task's own
+network may refuse wiskrchef.com. If it does, make one request only, do not
+look for another route, and report "live check left to the IndexNow
+workflow". That is not a failed publish.
+
+## Semrush
+
+The Semrush project for wiskrchef.com is 32491393. Its Position Tracking
+campaign is `32491393_6043016` (Google, United States, desktop). Project
+32371677 keeps the history of misocooks.org: never add to it. Never create
+another project or campaign.
+
+- Once the new post is pushed to main, add its `keyword` to the campaign with
+  the tag `post`, using the `add_position_tracking_keywords` action. One keyword
+  per run; it costs 100 API units.
+- On Mondays, add two lines to the report. From the `info` report for the
+  project: errors, warnings, notices, pages crawled and the date of the
+  last audit (Semrush runs the audit itself every Monday). From
+  `tracking_overview_organic` for the campaign, with the URL
+  `*.wiskrchef.com/*`: how many keywords rank in the top 10 and top 100.
+- Never run the Site Audit reports `snapshot` or `history`. They cost
+  10,000 units each.
+- If Semrush is missing or refuses a call, say so in the report and carry
+  on. A post never waits for Semrush.
 
 ## Photos
 

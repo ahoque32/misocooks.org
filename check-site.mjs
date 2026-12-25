@@ -1,15 +1,15 @@
 // Offline checks for the static files that will be served at the public origin.
 import assert from "node:assert/strict";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
-import { ORIGIN } from "./site.mjs";
+import { ORG, ORIGIN } from "./site.mjs";
 
 const read = path => readFileSync(new URL(path, import.meta.url), "utf8");
-assert.equal(read("robots.txt").trim(), `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml`);
+assert.equal(read("robots.txt").trim(), `User-agent: *\nAllow: /\nDisallow: /cdn-cgi/\n\nSitemap: ${ORIGIN}/sitemap.xml`);
 const sitemap = read("sitemap.xml");
 const llms = read("llms.txt");
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
 const posts = readdirSync(new URL("./content/posts/", import.meta.url)).filter(f => f.endsWith(".json"));
-export const paths = ["/", "/support/", "/privacy/", "/terms/", "/featured-in/", "/cook/",
+export const paths = ["/", "/ai-recipe-generator/", "/support/", "/privacy/", "/terms/", "/featured-in/", "/cook/",
   ...posts.map(f => `/cook/${JSON.parse(read("content/posts/" + f)).slug}/`)];
 assert.deepEqual(urls.sort(), paths.map(p => ORIGIN + p).sort(), "Sitemap routes differ from published content");
 
@@ -46,5 +46,6 @@ for (const path of paths) {
   assert(html.includes(`name="twitter:image" content="${image}"`), `Wrong Twitter image: ${url}`);
   const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
   assert(graph.some(item => item.url === url || item.mainEntityOfPage === url), `Missing page in JSON-LD: ${url}`);
+  if (path === "/") assert.deepEqual(graph.find(item => item["@type"] === "Organization"), ORG, "Homepage Organization differs from ORG in site.mjs");
 }
 console.log(`Checked ${paths.length} pages for ${ORIGIN} offline.`);

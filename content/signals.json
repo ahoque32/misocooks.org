@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-24T09:33:53.600Z",
+  "generatedAt": "2026-12-25T00:02:52.967Z",
   "credentials": "GOOGLE_SERVICE_ACCOUNT_KEY",
   "origin": "https://wiskrchef.com",
   "searchProperty": "sc-domain:wiskrchef.com",
   "windows": {
     "searchConsole": {
-      "start": "2026-11-25",
-      "end": "2026-12-22"
+      "start": "2026-11-26",
+      "end": "2026-12-23"
     },
     "analytics": {
-      "start": "2026-11-27",
-      "end": "2026-12-24"
+      "start": "2026-11-28",
+      "end": "2026-12-25"
     }
   },
   "searchConsole": {
@@ -30,82 +30,88 @@
     },
     "inspections": {
       "https://wiskrchef.com/": {
-        "verdict": "NEUTRAL",
-        "coverage": "Discovered - currently not indexed",
-        "lastCrawl": null,
-        "canonical": null
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "lastCrawl": "2026-12-24T11:16:10Z",
+        "canonical": "https://wiskrchef.com/"
       },
       "https://wiskrchef.com/cook/": {
-        "verdict": "NEUTRAL",
-        "coverage": "URL is unknown to Google",
-        "lastCrawl": null,
-        "canonical": null
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "lastCrawl": "2026-12-24T13:52:11Z",
+        "canonical": "https://wiskrchef.com/cook/"
+      },
+      "https://wiskrchef.com/cook/what-can-i-make-with-canned-chicken/": {
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "lastCrawl": "2026-12-24T12:03:56Z",
+        "canonical": "https://wiskrchef.com/cook/what-can-i-make-with-canned-chicken/"
       },
       "https://wiskrchef.com/cook/pantry-meals/": {
-        "verdict": "NEUTRAL",
-        "coverage": "Discovered - currently not indexed",
-        "lastCrawl": null,
-        "canonical": null
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "lastCrawl": "2026-12-24T18:42:11Z",
+        "canonical": "https://wiskrchef.com/cook/pantry-meals/"
       },
       "https://wiskrchef.com/cook/what-to-cook-with-salmon/": {
-        "verdict": "NEUTRAL",
-        "coverage": "URL is unknown to Google",
-        "lastCrawl": null,
-        "canonical": null
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "lastCrawl": "2026-12-24T12:42:57Z",
+        "canonical": "https://wiskrchef.com/cook/what-to-cook-with-salmon/"
       },
       "https://wiskrchef.com/cook/what-to-cook-with-leftover-rotisserie-chicken/": {
-        "verdict": "NEUTRAL",
-        "coverage": "Discovered - currently not indexed",
-        "lastCrawl": null,
-        "canonical": null
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "lastCrawl": "2026-12-24T12:59:47Z",
+        "canonical": "https://wiskrchef.com/cook/what-to-cook-with-leftover-rotisserie-chicken/"
       },
       "https://wiskrchef.com/cook/what-to-cook-with-ground-turkey/": {
-        "verdict": "NEUTRAL",
-        "coverage": "URL is unknown to Google",
-        "lastCrawl": null,
-        "canonical": null
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "lastCrawl": "2026-12-24T12:16:55Z",
+        "canonical": "https://wiskrchef.com/cook/what-to-cook-with-ground-turkey/"
       },
       "https://wiskrchef.com/cook/what-can-i-make-with-ground-chicken/": {
-        "verdict": "NEUTRAL",
-        "coverage": "URL is unknown to Google",
-        "lastCrawl": null,
-        "canonical": null
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "lastCrawl": "2026-12-24T11:50:54Z",
+        "canonical": "https://wiskrchef.com/cook/what-can-i-make-with-ground-chicken/"
       },
       "https://wiskrchef.com/cook/easy-chicken-recipes-for-dinner-with-few-ingredients/": {
-        "verdict": "NEUTRAL",
-        "coverage": "URL is unknown to Google",
-        "lastCrawl": null,
-        "canonical": null
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "lastCrawl": "2026-12-24T14:13:30Z",
+        "canonical": "https://wiskrchef.com/cook/easy-chicken-recipes-for-dinner-with-few-ingredients/"
       },
       "https://wiskrchef.com/cook/easy-ground-beef-recipes-with-few-ingredients/": {
-        "verdict": "NEUTRAL",
-        "coverage": "Discovered - currently not indexed",
-        "lastCrawl": null,
-        "canonical": null
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "lastCrawl": "2026-12-24T12:29:56Z",
+        "canonical": "https://wiskrchef.com/cook/easy-ground-beef-recipes-with-few-ingredients/"
       },
       "https://wiskrchef.com/cook/what-to-cook-with-shredded-chicken/": {
-        "verdict": "NEUTRAL",
-        "coverage": "Discovered - currently not indexed",
-        "lastCrawl": null,
-        "canonical": null
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "lastCrawl": "2026-12-24T11:33:32Z",
+        "canonical": "https://wiskrchef.com/cook/what-to-cook-with-shredded-chicken/"
       },
       "https://wiskrchef.com/cook/what-to-cook-with-ground-beef/": {
-        "verdict": "NEUTRAL",
-        "coverage": "URL is unknown to Google",
-        "lastCrawl": null,
-        "canonical": null
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "lastCrawl": "2026-12-24T10:58:47Z",
+        "canonical": "https://wiskrchef.com/cook/what-to-cook-with-ground-beef/"
       },
       "https://wiskrchef.com/cook/what-to-cook-with-chicken-breast/": {
-        "verdict": "NEUTRAL",
-        "coverage": "Discovered - currently not indexed",
-        "lastCrawl": null,
-        "canonical": null
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "lastCrawl": "2026-12-24T14:23:58Z",
+        "canonical": "https://wiskrchef.com/cook/what-to-cook-with-chicken-breast/"
       },
       "https://wiskrchef.com/cook/what-to-cook-with-eggs/": {
-        "verdict": "NEUTRAL",
-        "coverage": "Discovered - currently not indexed",
-        "lastCrawl": null,
-        "canonical": null
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "lastCrawl": "2026-12-24T13:16:38Z",
+        "canonical": "https://wiskrchef.com/cook/what-to-cook-with-eggs/"
       }
     },
     "pages": [],
@@ -113,27 +119,199 @@
   },
   "analytics": {
     "totals": {
-      "sessions": 0,
-      "users": 0
+      "sessions": 33,
+      "users": 33
     },
-    "channels": [],
-    "pages": []
+    "channels": [
+      {
+        "channel": "Direct",
+        "sessions": 26,
+        "users": 26
+      },
+      {
+        "channel": "Unassigned",
+        "sessions": 6,
+        "users": 6
+      },
+      {
+        "channel": "Organic Search",
+        "sessions": 1,
+        "users": 1
+      }
+    ],
+    "pages": [
+      {
+        "path": "/",
+        "sessions": 29,
+        "users": 28,
+        "engagementRate": 27.6
+      },
+      {
+        "path": "/privacy/",
+        "sessions": 5,
+        "users": 5,
+        "engagementRate": 80
+      },
+      {
+        "path": "/support/",
+        "sessions": 3,
+        "users": 3,
+        "engagementRate": 100
+      },
+      {
+        "path": "/terms/",
+        "sessions": 3,
+        "users": 3,
+        "engagementRate": 100
+      },
+      {
+        "path": "/cook/pantry-meals",
+        "sessions": 2,
+        "users": 2,
+        "engagementRate": 100
+      },
+      {
+        "path": "/cook/pantry-meals/",
+        "sessions": 2,
+        "users": 2,
+        "engagementRate": 100
+      },
+      {
+        "path": "/cook",
+        "sessions": 1,
+        "users": 1,
+        "engagementRate": 100
+      },
+      {
+        "path": "/cook/",
+        "sessions": 1,
+        "users": 1,
+        "engagementRate": 100
+      },
+      {
+        "path": "/cook/what-can-i-make-with-canned-chicken",
+        "sessions": 1,
+        "users": 1,
+        "engagementRate": 100
+      },
+      {
+        "path": "/cook/what-can-i-make-with-canned-chicken/",
+        "sessions": 1,
+        "users": 1,
+        "engagementRate": 100
+      },
+      {
+        "path": "/cook/what-to-cook-with-ground-turkey",
+        "sessions": 1,
+        "users": 1,
+        "engagementRate": 100
+      },
+      {
+        "path": "/cook/what-to-cook-with-ground-turkey/",
+        "sessions": 1,
+        "users": 1,
+        "engagementRate": 100
+      },
+      {
+        "path": "/cook/what-to-cook-with-leftover-rotisserie-chicken",
+        "sessions": 1,
+        "users": 1,
+        "engagementRate": 100
+      },
+      {
+        "path": "/cook/what-to-cook-with-leftover-rotisserie-chicken/",
+        "sessions": 1,
+        "users": 1,
+        "engagementRate": 100
+      },
+      {
+        "path": "/cook/what-to-cook-with-salmon",
+        "sessions": 1,
+        "users": 1,
+        "engagementRate": 100
+      },
+      {
+        "path": "/cook/what-to-cook-with-salmon/",
+        "sessions": 1,
+        "users": 1,
+        "engagementRate": 100
+      },
+      {
+        "path": "/cook/what-to-cook-with-shredded-chicken/",
+        "sessions": 1,
+        "users": 1,
+        "engagementRate": 100
+      },
+      {
+        "path": "/featured-in",
+        "sessions": 1,
+        "users": 1,
+        "engagementRate": 100
+      },
+      {
+        "path": "/featured-in/",
+        "sessions": 1,
+        "users": 1,
+        "engagementRate": 100
+      },
+      {
+        "path": "/privacy",
+        "sessions": 1,
+        "users": 1,
+        "engagementRate": 100
+      },
+      {
+        "path": "/support",
+        "sessions": 1,
+        "users": 1,
+        "engagementRate": 100
+      },
+      {
+        "path": "/support/index.html",
+        "sessions": 1,
+        "users": 1,
+        "engagementRate": 100
+      },
+      {
+        "path": "/terms",
+        "sessions": 1,
+        "users": 1,
+        "engagementRate": 100
+      }
+    ]
   },
   "posts": [
+    {
+      "slug": "what-can-i-make-with-canned-chicken",
+      "title": "What Can I Make With Canned Chicken? 6 Easy Dinners",
+      "date": "2026-12-24",
+      "liveDays": 1,
+      "url": "https://wiskrchef.com/cook/what-can-i-make-with-canned-chicken/",
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "position": null,
+      "sessions": 1,
+      "users": 1,
+      "indexed": true,
+      "coverage": "Submitted and indexed",
+      "topQueries": [],
+      "attention": []
+    },
     {
       "slug": "pantry-meals",
       "title": "Pantry Meals: 6 Easy Dinners From Staples",
       "date": "2026-12-23",
-      "liveDays": 1,
+      "liveDays": 2,
       "url": "https://wiskrchef.com/cook/pantry-meals/",
       "clicks": 0,
       "impressions": 0,
       "ctr": 0,
       "position": null,
-      "sessions": 0,
-      "users": 0,
-      "indexed": false,
-      "coverage": "Discovered - currently not indexed",
+      "sessions": 2,
+      "users": 2,
+      "indexed": true,
+      "coverage": "Submitted and indexed",
       "topQueries": [],
       "attention": []
     },
@@ -141,16 +319,16 @@
       "slug": "what-to-cook-with-salmon",
       "title": "What to Cook With Salmon: 6 Easy Dinners for Tonight",
       "date": "2026-12-22",
-      "liveDays": 2,
+      "liveDays": 3,
       "url": "https://wiskrchef.com/cook/what-to-cook-with-salmon/",
       "clicks": 0,
       "impressions": 0,
       "ctr": 0,
       "position": null,
-      "sessions": 0,
-      "users": 0,
-      "indexed": false,
-      "coverage": "URL is unknown to Google",
+      "sessions": 1,
+      "users": 1,
+      "indexed": true,
+      "coverage": "Submitted and indexed",
       "topQueries": [],
       "attention": []
     },
@@ -158,16 +336,16 @@
       "slug": "what-to-cook-with-leftover-rotisserie-chicken",
       "title": "What to Cook With Leftover Rotisserie Chicken: 6 Dinners",
       "date": "2026-12-21",
-      "liveDays": 3,
+      "liveDays": 4,
       "url": "https://wiskrchef.com/cook/what-to-cook-with-leftover-rotisserie-chicken/",
       "clicks": 0,
       "impressions": 0,
       "ctr": 0,
       "position": null,
-      "sessions": 0,
-      "users": 0,
-      "indexed": false,
-      "coverage": "Discovered - currently not indexed",
+      "sessions": 1,
+      "users": 1,
+      "indexed": true,
+      "coverage": "Submitted and indexed",
       "topQueries": [],
       "attention": []
     },
@@ -175,16 +353,16 @@
       "slug": "what-to-cook-with-ground-turkey",
       "title": "What to Cook With Ground Turkey: 6 Easy Dinners",
       "date": "2026-12-20",
-      "liveDays": 4,
+      "liveDays": 5,
       "url": "https://wiskrchef.com/cook/what-to-cook-with-ground-turkey/",
       "clicks": 0,
       "impressions": 0,
       "ctr": 0,
       "position": null,
-      "sessions": 0,
-      "users": 0,
-      "indexed": false,
-      "coverage": "URL is unknown to Google",
+      "sessions": 1,
+      "users": 1,
+      "indexed": true,
+      "coverage": "Submitted and indexed",
       "topQueries": [],
       "attention": []
     },
@@ -192,7 +370,7 @@
       "slug": "what-can-i-make-with-ground-chicken",
       "title": "What Can I Make With Ground Chicken? 6 Easy Dinners",
       "date": "2026-12-19",
-      "liveDays": 5,
+      "liveDays": 6,
       "url": "https://wiskrchef.com/cook/what-can-i-make-with-ground-chicken/",
       "clicks": 0,
       "impressions": 0,
@@ -200,8 +378,8 @@
       "position": null,
       "sessions": 0,
       "users": 0,
-      "indexed": false,
-      "coverage": "URL is unknown to Google",
+      "indexed": true,
+      "coverage": "Submitted and indexed",
       "topQueries": [],
       "attention": []
     },
@@ -209,7 +387,7 @@
       "slug": "easy-chicken-recipes-for-dinner-with-few-ingredients",
       "title": "Easy Chicken Recipes for Dinner With Few Ingredients: 6 Dinners",
       "date": "2026-12-18",
-      "liveDays": 6,
+      "liveDays": 7,
       "url": "https://wiskrchef.com/cook/easy-chicken-recipes-for-dinner-with-few-ingredients/",
       "clicks": 0,
       "impressions": 0,
@@ -217,8 +395,8 @@
       "position": null,
       "sessions": 0,
       "users": 0,
-      "indexed": false,
-      "coverage": "URL is unknown to Google",
+      "indexed": true,
+      "coverage": "Submitted and indexed",
       "topQueries": [],
       "attention": []
     },
@@ -226,7 +404,7 @@
       "slug": "easy-ground-beef-recipes-with-few-ingredients",
       "title": "Easy Ground Beef Recipes With Few Ingredients: 8 Dinners",
       "date": "2026-12-17",
-      "liveDays": 7,
+      "liveDays": 8,
       "url": "https://wiskrchef.com/cook/easy-ground-beef-recipes-with-few-ingredients/",
       "clicks": 0,
       "impressions": 0,
@@ -234,37 +412,33 @@
       "position": null,
       "sessions": 0,
       "users": 0,
-      "indexed": false,
-      "coverage": "Discovered - currently not indexed",
+      "indexed": true,
+      "coverage": "Submitted and indexed",
       "topQueries": [],
-      "attention": [
-        "not indexed after 7 days (Discovered - currently not indexed)"
-      ]
+      "attention": []
     },
     {
       "slug": "what-to-cook-with-shredded-chicken",
       "title": "What to Cook With Shredded Chicken: 6 Easy Dinners",
       "date": "2026-12-16",
-      "liveDays": 8,
+      "liveDays": 9,
       "url": "https://wiskrchef.com/cook/what-to-cook-with-shredded-chicken/",
       "clicks": 0,
       "impressions": 0,
       "ctr": 0,
       "position": null,
-      "sessions": 0,
-      "users": 0,
-      "indexed": false,
-      "coverage": "Discovered - currently not indexed",
+      "sessions": 1,
+      "users": 1,
+      "indexed": true,
+      "coverage": "Submitted and indexed",
       "topQueries": [],
-      "attention": [
-        "not indexed after 8 days (Discovered - currently not indexed)"
-      ]
+      "attention": []
     },
     {
       "slug": "what-to-cook-with-ground-beef",
       "title": "What to Cook With Ground Beef: 7 Easy Dinners",
       "date": "2026-12-15",
-      "liveDays": 9,
+      "liveDays": 10,
       "url": "https://wiskrchef.com/cook/what-to-cook-with-ground-beef/",
       "clicks": 0,
       "impressions": 0,
@@ -272,18 +446,16 @@
       "position": null,
       "sessions": 0,
       "users": 0,
-      "indexed": false,
-      "coverage": "URL is unknown to Google",
+      "indexed": true,
+      "coverage": "Submitted and indexed",
       "topQueries": [],
-      "attention": [
-        "not indexed after 9 days (URL is unknown to Google)"
-      ]
+      "attention": []
     },
     {
       "slug": "what-to-cook-with-chicken-breast",
       "title": "What to Cook With Chicken Breast: 6 Easy Dinners",
       "date": "2026-12-15",
-      "liveDays": 9,
+      "liveDays": 10,
       "url": "https://wiskrchef.com/cook/what-to-cook-with-chicken-breast/",
       "clicks": 0,
       "impressions": 0,
@@ -291,18 +463,16 @@
       "position": null,
       "sessions": 0,
       "users": 0,
-      "indexed": false,
-      "coverage": "Discovered - currently not indexed",
+      "indexed": true,
+      "coverage": "Submitted and indexed",
       "topQueries": [],
-      "attention": [
-        "not indexed after 9 days (Discovered - currently not indexed)"
-      ]
+      "attention": []
     },
     {
       "slug": "what-to-cook-with-eggs",
       "title": "What to Cook With Eggs: 7 Easy Dinners for Tonight",
       "date": "2026-12-14",
-      "liveDays": 10,
+      "liveDays": 11,
       "url": "https://wiskrchef.com/cook/what-to-cook-with-eggs/",
       "clicks": 0,
       "impressions": 0,
@@ -310,16 +480,129 @@
       "position": null,
       "sessions": 0,
       "users": 0,
-      "indexed": false,
-      "coverage": "Discovered - currently not indexed",
+      "indexed": true,
+      "coverage": "Submitted and indexed",
       "topQueries": [],
-      "attention": [
-        "not indexed after 10 days (Discovered - currently not indexed)"
-      ]
+      "attention": []
     }
   ],
   "queueHints": [],
   "newQueryIdeas": [],
   "brandQueries": [],
+  "migration": {
+    "previousHost": "misocooks.org",
+    "liveSince": "2026-12-24",
+    "totals": {
+      "previous": {
+        "clicks": 1,
+        "impressions": 128
+      },
+      "current": {
+        "clicks": 0,
+        "impressions": 0
+      }
+    },
+    "daily": [
+      {
+        "date": "2026-12-14",
+        "previous": {
+          "clicks": 0,
+          "impressions": 1
+        },
+        "current": {
+          "clicks": 0,
+          "impressions": 0
+        }
+      },
+      {
+        "date": "2026-12-15",
+        "previous": {
+          "clicks": 0,
+          "impressions": 4
+        },
+        "current": {
+          "clicks": 0,
+          "impressions": 0
+        }
+      },
+      {
+        "date": "2026-12-16",
+        "previous": {
+          "clicks": 0,
+          "impressions": 1
+        },
+        "current": {
+          "clicks": 0,
+          "impressions": 0
+        }
+      },
+      {
+        "date": "2026-12-17",
+        "previous": {
+          "clicks": 0,
+          "impressions": 8
+        },
+        "current": {
+          "clicks": 0,
+          "impressions": 0
+        }
+      },
+      {
+        "date": "2026-12-18",
+        "previous": {
+          "clicks": 0,
+          "impressions": 8
+        },
+        "current": {
+          "clicks": 0,
+          "impressions": 0
+        }
+      },
+      {
+        "date": "2026-12-19",
+        "previous": {
+          "clicks": 1,
+          "impressions": 27
+        },
+        "current": {
+          "clicks": 0,
+          "impressions": 0
+        }
+      },
+      {
+        "date": "2026-12-20",
+        "previous": {
+          "clicks": 0,
+          "impressions": 34
+        },
+        "current": {
+          "clicks": 0,
+          "impressions": 0
+        }
+      },
+      {
+        "date": "2026-12-21",
+        "previous": {
+          "clicks": 0,
+          "impressions": 18
+        },
+        "current": {
+          "clicks": 0,
+          "impressions": 0
+        }
+      },
+      {
+        "date": "2026-12-22",
+        "previous": {
+          "clicks": 0,
+          "impressions": 27
+        },
+        "current": {
+          "clicks": 0,
+          "impressions": 0
+        }
+      }
+    ]
+  },
   "notes": []
 }

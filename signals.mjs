@@ -17,7 +17,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { createSign } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { HOST, ORIGIN } from "./site.mjs";
+import { HOST, LIVE_SINCE, ORIGIN, PREVIOUS_HOST } from "./site.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const SITE = process.env.MISO_GSC_SITE || `sc-domain:${HOST}`;
@@ -145,7 +145,7 @@ const pageRows = await safe("search console pages", async () => (await gscQuery(
 const queryRows = await safe("search console queries", async () => (await gscQuery(["query", "page"], 1000)).rows || [], []);
 const sitemaps = await safe("search console sitemaps", async () => (await api(`${gscBase}/sitemaps`, token)).sitemap || [], []);
 
-const toInspect = [`${ORIGIN}/`, `${ORIGIN}/cook/`, ...posts.map((p) => p.url)].slice(0, MAX_INSPECTIONS);
+const toInspect = [`${ORIGIN}/`, `${ORIGIN}/ai-recipe-generator/`, `${ORIGIN}/cook/`, ...posts.map((p) => p.url)].slice(0, MAX_INSPECTIONS);
 const inspections = new Map();
 for (const url of toInspect) {
   const r = await safe(`inspect ${url}`, () =>
@@ -153,6 +153,21 @@ for (const url of toInspect) {
   const s = r?.inspectionResult?.indexStatusResult;
   if (s) inspections.set(url, { verdict: s.verdict, coverage: s.coverageState, lastCrawl: s.lastCrawlTime || null, canonical: s.googleCanonical || null });
 }
+
+// The domain move: the old property should fall as the new one rises. An error here stays out
+// of `notes`, because the workflow fails on those and this comparison is only background.
+const byDay = async (site) => (await api(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/searchAnalytics/query`, token,
+  { startDate: gscStart, endDate: gscEnd, dimensions: ["date"], rowLimit: 100, dataState: "final" })).rows || [];
+const migration = { previousHost: PREVIOUS_HOST, liveSince: LIVE_SINCE };
+try {
+  const [before, after] = await Promise.all([byDay(`sc-domain:${PREVIOUS_HOST}`), byDay(SITE)]);
+  const pick = (rows) => Object.fromEntries(rows.map((r) => [r.keys[0], { clicks: r.clicks, impressions: r.impressions }]));
+  const sum = (rows) => rows.reduce((t, r) => ({ clicks: t.clicks + r.clicks, impressions: t.impressions + r.impressions }), { clicks: 0, impressions: 0 });
+  const zero = { clicks: 0, impressions: 0 }, was = pick(before), now = pick(after);
+  migration.totals = { previous: sum(before), current: sum(after) };
+  migration.daily = [...new Set([...Object.keys(was), ...Object.keys(now)])].sort()
+    .map((date) => ({ date, previous: was[date] || zero, current: now[date] || zero }));
+} catch (e) { migration.error = e.message; }
 
 // GA4
 const gaBase = `https://analyticsdata.googleapis.com/v1beta/properties/${PROPERTY}:runReport`;
@@ -186,6 +201,8 @@ const queries = [...aggregated.values()].map((a) => ({
 const postRows = posts.map((p) => {
   const g = pageMap.get(p.url); const ga = gaMap.get(p.path); const ins = inspections.get(p.url);
   const liveDays = Math.max(0, Math.floor((today - new Date(p.date)) / DAY));
+  // Google starts over on a new domain, so older posts count from the move.
+  const indexDays = Math.max(0, Math.floor((today - new Date(p.date > LIVE_SINCE ? p.date : LIVE_SINCE)) / DAY));
   const row = {
     slug: p.slug, title: p.title, date: p.date, liveDays, url: p.url,
     clicks: g?.clicks || 0, impressions: g?.impressions || 0,
@@ -195,7 +212,7 @@ const postRows = posts.map((p) => {
     topQueries: queries.filter((q) => q.pages.includes(p.url)).slice(0, 5).map((q) => q.query),
     attention: [],
   };
-  if (ins && ins.verdict !== "PASS" && liveDays >= 7) row.attention.push(`not indexed after ${liveDays} days (${ins.coverage})`);
+  if (ins && ins.verdict !== "PASS" && indexDays >= 7) row.attention.push(`not indexed after ${indexDays} days (${ins.coverage})`);
   if (row.impressions >= 100 && row.ctr < 2) row.attention.push("low click-through: rework the title and description");
   if (row.impressions >= 30 && row.position > 7 && row.position <= 20) row.attention.push("page 2: strengthen the post and link to it from newer posts");
   return row;
@@ -234,7 +251,7 @@ const out = {
     channels: gaChannels.map((r) => ({ channel: r.keys[0], sessions: r.values[0], users: r.values[1] })),
     pages: gaPages.map((r) => ({ path: r.keys[0], sessions: r.values[0], users: r.values[1], engagementRate: round(r.values[2] * 100) })),
   },
-  posts: postRows, queueHints, newQueryIdeas, brandQueries, notes,
+  posts: postRows, queueHints, newQueryIdeas, brandQueries, migration, notes,
 };
 writeFileSync(OUT, JSON.stringify(out, null, 2) + "\n");
 
@@ -244,6 +261,8 @@ console.log(`signals: Search Console ${gscStart}..${gscEnd}: ${t.clicks} clicks,
   (sitemapSummary ? `; sitemap ${sitemapSummary.submitted} submitted / ${sitemapSummary.indexed} indexed` : ""));
 console.log(`signals: GA4 ${gaStart}..today: ${gaTotals.sessions} sessions, ${gaTotals.users} users` +
   (gaChannels.length ? `; channels: ${gaChannels.map((r) => `${r.keys[0]} ${r.values[0]}`).join(", ")}` : ""));
+console.log(`signals: move: ` + (migration.error ? `comparison unavailable (${migration.error})` :
+  `${PREVIOUS_HOST} ${migration.totals.previous.impressions} impressions, ${HOST} ${migration.totals.current.impressions}`));
 for (const p of postRows) {
   const idx = p.indexed === null ? "index status unknown" : p.indexed ? "indexed" : `not indexed (${p.coverage})`;
   console.log(`signals: post ${p.slug} live ${p.liveDays}d: ${p.clicks} clicks / ${p.impressions} impr, ${p.sessions} sessions, ${idx}` +

@@ -1,31 +1,31 @@
 {
-  "generatedAt": "2026-12-25T09:34:11.376Z",
+  "generatedAt": "2026-12-26T09:35:01.557Z",
   "credentials": "GOOGLE_SERVICE_ACCOUNT_KEY",
   "origin": "https://wiskrchef.com",
   "searchProperty": "sc-domain:wiskrchef.com",
   "windows": {
     "searchConsole": {
-      "start": "2026-11-26",
-      "end": "2026-12-23"
+      "start": "2026-11-27",
+      "end": "2026-12-24"
     },
     "analytics": {
-      "start": "2026-11-28",
-      "end": "2026-12-25"
+      "start": "2026-11-29",
+      "end": "2026-12-26"
     }
   },
   "searchConsole": {
     "totals": {
       "clicks": 0,
-      "impressions": 0,
+      "impressions": 12,
       "ctr": 0,
-      "position": 0
+      "position": 37.7
     },
     "sitemap": {
       "path": "https://wiskrchef.com/sitemap.xml",
-      "lastDownloaded": "2026-12-25T04:38:26.047Z",
+      "lastDownloaded": "2026-12-26T07:55:35.112Z",
       "errors": 0,
       "warnings": 0,
-      "submitted": 19,
+      "submitted": 20,
       "indexed": 0
     },
     "inspections": {
@@ -46,6 +46,12 @@
         "coverage": "Submitted and indexed",
         "lastCrawl": "2026-12-24T13:52:11Z",
         "canonical": "https://wiskrchef.com/cook/"
+      },
+      "https://wiskrchef.com/cook/what-to-cook-with-potatoes/": {
+        "verdict": "NEUTRAL",
+        "coverage": "Discovered - currently not indexed",
+        "lastCrawl": null,
+        "canonical": null
       },
       "https://wiskrchef.com/cook/what-can-i-make-with-canned-chicken/": {
         "verdict": "PASS",
@@ -120,24 +126,135 @@
         "canonical": "https://wiskrchef.com/cook/what-to-cook-with-eggs/"
       }
     },
-    "pages": [],
-    "queries": []
+    "pages": [
+      {
+        "url": "https://wiskrchef.com/",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 4.7
+      },
+      {
+        "url": "https://wiskrchef.com/cook/",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 58
+      },
+      {
+        "url": "https://wiskrchef.com/cook/easy-ground-beef-recipes-with-few-ingredients/",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 2.5
+      },
+      {
+        "url": "https://wiskrchef.com/cook/what-can-i-make-with-canned-chicken/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 9
+      },
+      {
+        "url": "https://wiskrchef.com/cook/what-can-i-make-with-ground-chicken/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 10
+      },
+      {
+        "url": "https://wiskrchef.com/cook/what-to-cook-with-eggs/",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 5
+      },
+      {
+        "url": "https://wiskrchef.com/cook/what-to-cook-with-ground-beef/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 4
+      },
+      {
+        "url": "https://wiskrchef.com/cook/what-to-cook-with-ground-turkey/",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 3.3
+      },
+      {
+        "url": "https://wiskrchef.com/cook/what-to-cook-with-leftover-rotisserie-chicken/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 76
+      },
+      {
+        "url": "https://wiskrchef.com/cook/what-to-cook-with-salmon/",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 3.3
+      },
+      {
+        "url": "https://wiskrchef.com/cook/what-to-cook-with-shredded-chicken/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 7
+      },
+      {
+        "url": "https://wiskrchef.com/featured-in/",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 13.7
+      },
+      {
+        "url": "https://wiskrchef.com/privacy/",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 32.7
+      }
+    ],
+    "queries": [
+      {
+        "query": "wiskr",
+        "clicks": 0,
+        "impressions": 2,
+        "position": 6.5,
+        "pages": [
+          "https://wiskrchef.com/"
+        ]
+      },
+      {
+        "query": "rotisserie chicken recipes leftover",
+        "clicks": 0,
+        "impressions": 1,
+        "position": 76,
+        "pages": [
+          "https://wiskrchef.com/cook/what-to-cook-with-leftover-rotisserie-chicken/"
+        ]
+      }
+    ]
   },
   "analytics": {
     "totals": {
-      "sessions": 55,
-      "users": 53
+      "sessions": 94,
+      "users": 90
     },
     "channels": [
       {
         "channel": "Direct",
-        "sessions": 43,
-        "users": 42
+        "sessions": 78,
+        "users": 76
       },
       {
         "channel": "Unassigned",
-        "sessions": 9,
-        "users": 8
+        "sessions": 12,
+        "users": 10
       },
       {
         "channel": "Organic Social",
@@ -148,26 +265,43 @@
         "channel": "Organic Search",
         "sessions": 1,
         "users": 1
+      },
+      {
+        "channel": "Referral",
+        "sessions": 1,
+        "users": 1
       }
     ],
     "pages": [
       {
         "path": "/",
-        "sessions": 46,
-        "users": 44,
-        "engagementRate": 23.9
+        "sessions": 80,
+        "users": 76,
+        "engagementRate": 20
       },
       {
         "path": "/privacy/",
         "sessions": 6,
         "users": 6,
-        "engagementRate": 83.3
+        "engagementRate": 100
       },
       {
         "path": "/ai-recipe-generator/",
+        "sessions": 5,
+        "users": 4,
+        "engagementRate": 0
+      },
+      {
+        "path": "/terms/",
+        "sessions": 5,
+        "users": 5,
+        "engagementRate": 80
+      },
+      {
+        "path": "/cook/pantry-meals/",
         "sessions": 4,
         "users": 3,
-        "engagementRate": 0
+        "engagementRate": 50
       },
       {
         "path": "/support/",
@@ -176,22 +310,28 @@
         "engagementRate": 75
       },
       {
-        "path": "/terms/",
-        "sessions": 4,
-        "users": 4,
-        "engagementRate": 100
-      },
-      {
         "path": "/cook/pantry-meals",
-        "sessions": 2,
+        "sessions": 3,
         "users": 2,
-        "engagementRate": 100
+        "engagementRate": 66.7
       },
       {
-        "path": "/cook/pantry-meals/",
+        "path": "/cook/",
         "sessions": 2,
         "users": 2,
-        "engagementRate": 100
+        "engagementRate": 50
+      },
+      {
+        "path": "/cook/what-can-i-make-with-canned-chicken/",
+        "sessions": 2,
+        "users": 2,
+        "engagementRate": 50
+      },
+      {
+        "path": "/support/index.html",
+        "sessions": 2,
+        "users": 1,
+        "engagementRate": 50
       },
       {
         "path": "/cook",
@@ -200,19 +340,7 @@
         "engagementRate": 100
       },
       {
-        "path": "/cook/",
-        "sessions": 1,
-        "users": 1,
-        "engagementRate": 100
-      },
-      {
         "path": "/cook/what-can-i-make-with-canned-chicken",
-        "sessions": 1,
-        "users": 1,
-        "engagementRate": 100
-      },
-      {
-        "path": "/cook/what-can-i-make-with-canned-chicken/",
         "sessions": 1,
         "users": 1,
         "engagementRate": 100
@@ -240,6 +368,12 @@
         "sessions": 1,
         "users": 1,
         "engagementRate": 100
+      },
+      {
+        "path": "/cook/what-to-cook-with-potatoes/",
+        "sessions": 1,
+        "users": 1,
+        "engagementRate": 0
       },
       {
         "path": "/cook/what-to-cook-with-salmon",
@@ -284,12 +418,6 @@
         "engagementRate": 100
       },
       {
-        "path": "/support/index.html",
-        "sessions": 1,
-        "users": 1,
-        "engagementRate": 100
-      },
-      {
         "path": "/terms",
         "sessions": 1,
         "users": 1,
@@ -299,15 +427,32 @@
   },
   "posts": [
     {
-      "slug": "what-can-i-make-with-canned-chicken",
-      "title": "What Can I Make With Canned Chicken? 6 Easy Dinners",
-      "date": "2026-12-24",
+      "slug": "what-to-cook-with-potatoes",
+      "title": "What to Cook With Potatoes: 7 Easy Dinners",
+      "date": "2026-12-25",
       "liveDays": 1,
-      "url": "https://wiskrchef.com/cook/what-can-i-make-with-canned-chicken/",
+      "url": "https://wiskrchef.com/cook/what-to-cook-with-potatoes/",
       "clicks": 0,
       "impressions": 0,
       "ctr": 0,
       "position": null,
+      "sessions": 1,
+      "users": 1,
+      "indexed": false,
+      "coverage": "Discovered - currently not indexed",
+      "topQueries": [],
+      "attention": []
+    },
+    {
+      "slug": "what-can-i-make-with-canned-chicken",
+      "title": "What Can I Make With Canned Chicken? 6 Easy Dinners",
+      "date": "2026-12-24",
+      "liveDays": 2,
+      "url": "https://wiskrchef.com/cook/what-can-i-make-with-canned-chicken/",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9,
       "sessions": 1,
       "users": 1,
       "indexed": true,
@@ -319,13 +464,13 @@
       "slug": "pantry-meals",
       "title": "Pantry Meals: 6 Easy Dinners From Staples",
       "date": "2026-12-23",
-      "liveDays": 2,
+      "liveDays": 3,
       "url": "https://wiskrchef.com/cook/pantry-meals/",
       "clicks": 0,
       "impressions": 0,
       "ctr": 0,
       "position": null,
-      "sessions": 2,
+      "sessions": 3,
       "users": 2,
       "indexed": true,
       "coverage": "Submitted and indexed",
@@ -336,12 +481,12 @@
       "slug": "what-to-cook-with-salmon",
       "title": "What to Cook With Salmon: 6 Easy Dinners for Tonight",
       "date": "2026-12-22",
-      "liveDays": 3,
+      "liveDays": 4,
       "url": "https://wiskrchef.com/cook/what-to-cook-with-salmon/",
       "clicks": 0,
-      "impressions": 0,
+      "impressions": 3,
       "ctr": 0,
-      "position": null,
+      "position": 3.3,
       "sessions": 1,
       "users": 1,
       "indexed": true,
@@ -353,29 +498,31 @@
       "slug": "what-to-cook-with-leftover-rotisserie-chicken",
       "title": "What to Cook With Leftover Rotisserie Chicken: 6 Dinners",
       "date": "2026-12-21",
-      "liveDays": 4,
+      "liveDays": 5,
       "url": "https://wiskrchef.com/cook/what-to-cook-with-leftover-rotisserie-chicken/",
       "clicks": 0,
-      "impressions": 0,
+      "impressions": 1,
       "ctr": 0,
-      "position": null,
+      "position": 76,
       "sessions": 1,
       "users": 1,
       "indexed": true,
       "coverage": "Submitted and indexed",
-      "topQueries": [],
+      "topQueries": [
+        "rotisserie chicken recipes leftover"
+      ],
       "attention": []
     },
     {
       "slug": "what-to-cook-with-ground-turkey",
       "title": "What to Cook With Ground Turkey: 6 Easy Dinners",
       "date": "2026-12-20",
-      "liveDays": 5,
+      "liveDays": 6,
       "url": "https://wiskrchef.com/cook/what-to-cook-with-ground-turkey/",
       "clicks": 0,
-      "impressions": 0,
+      "impressions": 3,
       "ctr": 0,
-      "position": null,
+      "position": 3.3,
       "sessions": 1,
       "users": 1,
       "indexed": true,
@@ -387,12 +534,12 @@
       "slug": "what-can-i-make-with-ground-chicken",
       "title": "What Can I Make With Ground Chicken? 6 Easy Dinners",
       "date": "2026-12-19",
-      "liveDays": 6,
+      "liveDays": 7,
       "url": "https://wiskrchef.com/cook/what-can-i-make-with-ground-chicken/",
       "clicks": 0,
-      "impressions": 0,
+      "impressions": 1,
       "ctr": 0,
-      "position": null,
+      "position": 10,
       "sessions": 0,
       "users": 0,
       "indexed": true,
@@ -404,7 +551,7 @@
       "slug": "easy-chicken-recipes-for-dinner-with-few-ingredients",
       "title": "Easy Chicken Recipes for Dinner With Few Ingredients: 6 Ideas",
       "date": "2026-12-18",
-      "liveDays": 7,
+      "liveDays": 8,
       "url": "https://wiskrchef.com/cook/easy-chicken-recipes-for-dinner-with-few-ingredients/",
       "clicks": 0,
       "impressions": 0,
@@ -421,12 +568,12 @@
       "slug": "easy-ground-beef-recipes-with-few-ingredients",
       "title": "Easy Ground Beef Recipes With Few Ingredients: 8 Dinners",
       "date": "2026-12-17",
-      "liveDays": 8,
+      "liveDays": 9,
       "url": "https://wiskrchef.com/cook/easy-ground-beef-recipes-with-few-ingredients/",
       "clicks": 0,
-      "impressions": 0,
+      "impressions": 2,
       "ctr": 0,
-      "position": null,
+      "position": 2.5,
       "sessions": 0,
       "users": 0,
       "indexed": true,
@@ -438,12 +585,12 @@
       "slug": "what-to-cook-with-shredded-chicken",
       "title": "What to Cook With Shredded Chicken: 6 Easy Dinners",
       "date": "2026-12-16",
-      "liveDays": 9,
+      "liveDays": 10,
       "url": "https://wiskrchef.com/cook/what-to-cook-with-shredded-chicken/",
       "clicks": 0,
-      "impressions": 0,
+      "impressions": 1,
       "ctr": 0,
-      "position": null,
+      "position": 7,
       "sessions": 1,
       "users": 1,
       "indexed": true,
@@ -455,12 +602,12 @@
       "slug": "what-to-cook-with-ground-beef",
       "title": "What to Cook With Ground Beef: 7 Easy Dinners",
       "date": "2026-12-15",
-      "liveDays": 10,
+      "liveDays": 11,
       "url": "https://wiskrchef.com/cook/what-to-cook-with-ground-beef/",
       "clicks": 0,
-      "impressions": 0,
+      "impressions": 1,
       "ctr": 0,
-      "position": null,
+      "position": 4,
       "sessions": 0,
       "users": 0,
       "indexed": true,
@@ -472,7 +619,7 @@
       "slug": "what-to-cook-with-chicken-breast",
       "title": "What to Cook With Chicken Breast: 6 Easy Dinners",
       "date": "2026-12-15",
-      "liveDays": 10,
+      "liveDays": 11,
       "url": "https://wiskrchef.com/cook/what-to-cook-with-chicken-breast/",
       "clicks": 0,
       "impressions": 0,
@@ -489,12 +636,12 @@
       "slug": "what-to-cook-with-eggs",
       "title": "What to Cook With Eggs: 7 Easy Dinners for Tonight",
       "date": "2026-12-14",
-      "liveDays": 11,
+      "liveDays": 12,
       "url": "https://wiskrchef.com/cook/what-to-cook-with-eggs/",
       "clicks": 0,
-      "impressions": 0,
+      "impressions": 2,
       "ctr": 0,
-      "position": null,
+      "position": 5,
       "sessions": 0,
       "users": 0,
       "indexed": true,
@@ -505,18 +652,28 @@
   ],
   "queueHints": [],
   "newQueryIdeas": [],
-  "brandQueries": [],
+  "brandQueries": [
+    {
+      "query": "wiskr",
+      "clicks": 0,
+      "impressions": 2,
+      "position": 6.5,
+      "pages": [
+        "https://wiskrchef.com/"
+      ]
+    }
+  ],
   "migration": {
     "previousHost": "misocooks.org",
     "liveSince": "2026-12-24",
     "totals": {
       "previous": {
-        "clicks": 2,
-        "impressions": 184
+        "clicks": 3,
+        "impressions": 212
       },
       "current": {
         "clicks": 0,
-        "impressions": 0
+        "impressions": 12
       }
     },
     "daily": [
@@ -628,6 +785,17 @@
         "current": {
           "clicks": 0,
           "impressions": 0
+        }
+      },
+      {
+        "date": "2026-12-24",
+        "previous": {
+          "clicks": 1,
+          "impressions": 28
+        },
+        "current": {
+          "clicks": 0,
+          "impressions": 12
         }
       }
     ]
